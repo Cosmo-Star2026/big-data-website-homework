@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <linearGradient id="bgCanvas2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="emeraldAccent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <pattern id="techGrid2" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#1e293b"/>
+    </pattern>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <!-- Opaque Obsidian Tech Canvas -->
+  <rect width="1280" height="720" fill="url(#bgCanvas2)"/>
+  <rect width="1280" height="720" fill="url(#techGrid2)"/>
+
+  <!-- Header Card -->
+  <rect x="36" y="28" width="1208" height="98" rx="14" fill="#111827" stroke="#334155" stroke-width="1"/>
+  <rect x="48" y="42" width="5" height="70" rx="2.5" fill="url(#emeraldAccent)"/>
+  <rect x="66" y="42" width="178" height="24" rx="12" fill="#064e3b" stroke="#34d399" stroke-width="1"/>
+  <text x="155" y="58" font-size="12" font-weight="700" fill="#34d399" text-anchor="middle">第二篇 · 存储与数据管理</text>
+  <rect x="976" y="42" width="248" height="24" rx="12" fill="#162033" stroke="#334155" stroke-width="1"/>
+  <text x="1100" y="58" font-size="11.5" font-weight="600" fill="#94a3b8" text-anchor="middle">《大数据技术原理与应用（第3版）》</text>
+  <text x="66" y="90" font-size="24" font-weight="800" fill="#f8fafc">分布式存储与多模数据管理全景</text>
+  <text x="66" y="114" font-size="12.5" fill="#cbd5e1">覆盖第3章 HDFS · 第4章 HBase · 第5章 NoSQL 与 CAP/BASE · 第6章 云数据库 UMP · 实验 2 至 实验 4</text>
+
+  <!-- Card 1 (Top-Left): Ch3 HDFS -->
+  <rect x="36" y="144" width="594" height="250" rx="14" fill="#111827" stroke="#334155" stroke-width="1"/>
+  <rect x="56" y="144" width="554" height="2.5" rx="1.25" fill="url(#emeraldAccent)"/>
+  <rect x="56" y="160" width="58" height="22" rx="11" fill="#064e3b" stroke="#34d399" stroke-width="1"/>
+  <text x="85" y="175" font-size="11.5" font-weight="700" fill="#34d399" text-anchor="middle">第3章</text>
+  <text x="124" y="177" font-size="16" font-weight="700" fill="#f8fafc">HDFS 分布式文件系统</text>
+  <rect x="548" y="160" width="62" height="22" rx="11" fill="#162033" stroke="#34d399" stroke-width="1"/>
+  <text x="579" y="175" font-size="11" font-weight="700" fill="#34d399" text-anchor="middle">实验 2</text>
+  <line x1="56" y1="192" x2="610" y2="192" stroke="#334155" stroke-width="1"/>
+
+  <!-- HDFS Left: NN & SNN -->
+  <rect x="56" y="202" width="206" height="110" rx="10" fill="#162033" stroke="#334155"/>
+  <rect x="68" y="210" width="182" height="36" rx="7" fill="#064e3b" stroke="#34d399" stroke-width="1"/>
+  <text x="159" y="226" font-size="12" font-weight="700" fill="#f8fafc" text-anchor="middle">NameNode (主节点)</text>
+  <text x="159" y="241" font-size="10.5" fill="#a7f3d0" text-anchor="middle">FsImage + EditLog 元数据</text>
+  <line x1="159" y1="248" x2="159" y2="266" stroke="#34d399" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#arrowEmerald)"/>
+  <rect x="68" y="268" width="182" height="36" rx="7" fill="#111827" stroke="#334155"/>
+  <text x="159" y="284" font-size="11.5" font-weight="700" fill="#cbd5e1" text-anchor="middle">SecondaryNameNode</text>
+  <text x="159" y="299" font-size="10.5" fill="#94a3b8" text-anchor="middle">定期检查点 · 合并 ckpt</text>
+
+  <!-- HDFS Right: 3-Replica Pipeline -->
+  <rect x="274" y="202" width="336" height="110" rx="10" fill="#162033" stroke="#334155"/>
+  <text x="288" y="220" font-size="11.5" font-weight="700" fill="#34d399">机架感知三副本流水线写入 (Pipeline)</text>
+  <rect x="286" y="232" width="56" height="40" rx="7" fill="#111827" stroke="#334155"/>
+  <text x="314" y="256" font-size="11.5" font-weight="700" fill="#f8fafc" text-anchor="middle">Client</text>
+  <line x1="342" y1="252" x2="356" y2="252" stroke="#34d399" stroke-width="1.4" marker-end="url(#arrowEmerald)"/>
+
+  <rect x="358" y="232" width="68" height="40" rx="7" fill="#111827" stroke="#34d399" stroke-opacity="0.7"/>
+  <text x="392" y="249" font-size="11.5" font-weight="700" fill="#f8fafc" text-anchor="middle">DN1</text>
+  <text x="392" y="264" font-size="10" fill="#94a3b8" text-anchor="middle">机架A·本地</text>
+  <line x1="426" y1="252" x2="440" y2="252" stroke="#34d399" stroke-width="1.4" marker-end="url(#arrowEmerald)"/>
+
+  <rect x="442" y="232" width="68" height="40" rx="7" fill="#111827" stroke="#34d399" stroke-opacity="0.7"/>
+  <text x="476" y="249" font-size="11.5" font-weight="700" fill="#f8fafc" text-anchor="middle">DN2</text>
+  <text x="476" y="264" font-size="10" fill="#94a3b8" text-anchor="middle">机架A·同架</text>
+  <line x1="510" y1="252" x2="524" y2="252" stroke="#34d399" stroke-width="1.4" marker-end="url(#arrowEmerald)"/>
+
+  <rect x="526" y="232" width="70" height="40" rx="7" fill="#111827" stroke="#34d399" stroke-opacity="0.7"/>
+  <text x="561" y="249" font-size="11.5" font-weight="700" fill="#f8fafc" text-anchor="middle">DN3</text>
+  <text x="561" y="264" font-size="10" fill="#94a3b8" text-anchor="middle">机架B·异架</text>
+
+  <line x1="561" y1="284" x2="316" y2="284" stroke="#34d399" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrowEmerald)"/>
+  <text x="442" y="301" font-size="10.5" fill="#cbd5e1" text-anchor="middle">ACK 确认包沿 DN3 → DN2 → DN1 → Client 逆向回传</text>
+
+  <text x="56" y="335" font-size="11.5" fill="#cbd5e1">• 大块流式：教材默认 64MB / 3.x 为 128MB，一次写入多次读取，不适于海量小文件</text>
+  <text x="56" y="357" font-size="11.5" fill="#cbd5e1">• 容错校验：DataNode 心跳超时自动补齐副本，校验和（MD5/SHA-1）防块损坏</text>
+  <text x="56" y="379" font-size="11.5" fill="#cbd5e1">• 交互接口：提供 hadoop fs Shell、9870 Web 控制台及 FileSystem Java API</text>
+
+  <!-- Card 2 (Top-Right): Ch4 HBase -->
+  <rect x="650" y="144" width="594" height="250" rx="14" fill="#111827" stroke="#334155" stroke-width="1"/>
+  <rect x="670" y="144" width="554" height="2.5" rx="1.25" fill="url(#emeraldAccent)"/>
+  <rect x="670" y="160" width="58" height="22" rx="11" fill="#064e3b" stroke="#34d399" stroke-width="1"/>
+  <text x="699" y="175" font-size="11.5" font-weight="700" fill="#34d399" text-anchor="middle">第4章</text>
+  <text x="738" y="177" font-size="16" font-weight="700" fill="#f8fafc">HBase 分布式列族数据库</text>
+  <rect x="1162" y="160" width="62" height="22" rx="11" fill="#162033" stroke="#34d399" stroke-width="1"/>
+  <text x="1193" y="175" font-size="11" font-weight="700" fill="#34d399" text-anchor="middle">实验 3</text>
+  <line x1="670" y1="192" x2="1224" y2="192" stroke="#334155" stroke-width="1"/>
+
+  <!-- HBase Left: 3-Tier Addressing -->
+  <rect x="670" y="202" width="268" height="110" rx="10" fill="#162033" stroke="#334155"/>
+  <text x="684" y="221" font-size="11.5" font-weight="700" fill="#34d399">三层寻址定位（容量 2³⁴ Region）</text>
+  <rect x="682" y="234" width="48" height="36" rx="6" fill="#111827" stroke="#334155"/>
+  <text x="706" y="256" font-size="11" font-weight="700" fill="#f8fafc" text-anchor="middle">Client</text>
+  <line x1="730" y1="252" x2="740" y2="252" stroke="#34d399" stroke-width="1.3" marker-end="url(#arrowEmerald)"/>
+
+  <rect x="742" y="234" width="40" height="36" rx="6" fill="#111827" stroke="#34d399" stroke-opacity="0.7"/>
+  <text x="762" y="256" font-size="11" font-weight="700" fill="#f8fafc" text-anchor="middle">ZK</text>
+  <line x1="782" y1="252" x2="792" y2="252" stroke="#34d399" stroke-width="1.3" marker-end="url(#arrowEmerald)"/>
+
+  <rect x="794" y="234" width="58" height="36" rx="6" fill="#111827" stroke="#34d399" stroke-opacity="0.7"/>
+  <text x="823" y="256" font-size="11" font-weight="700" fill="#f8fafc" text-anchor="middle">-ROOT-</text>
+  <line x1="852" y1="252" x2="862" y2="252" stroke="#34d399" stroke-width="1.3" marker-end="url(#arrowEmerald)"/>
+
+  <rect x="864" y="234" width="60" height="36" rx="6" fill="#111827" stroke="#34d399" stroke-opacity="0.7"/>
+  <text x="894" y="256" font-size="11" font-weight="700" fill="#f8fafc" text-anchor="middle">.META.</text>
+  <text x="804" y="294" font-size="10.5" fill="#94a3b8" text-anchor="middle">直连目标 RegionServer（不经过 HMaster）</text>
+
+  <!-- HBase Right: LSM Write -->
+  <rect x="950" y="202" width="274" height="110" rx="10" fill="#162033" stroke="#334155"/>
+  <text x="964" y="221" font-size="11.5" font-weight="700" fill="#34d399">LSM 树写入与刷盘链路</text>
+  <rect x="960" y="234" width="46" height="36" rx="6" fill="#111827" stroke="#334155"/>
+  <text x="983" y="256" font-size="10.5" font-weight="700" fill="#f8fafc" text-anchor="middle">Put</text>
+  <line x1="1006" y1="252" x2="1016" y2="252" stroke="#34d399" stroke-width="1.3" marker-end="url(#arrowEmerald)"/>
+
+  <rect x="1018" y="234" width="114" height="36" rx="6" fill="#064e3b" stroke="#34d399"/>
+  <text x="1075" y="250" font-size="10.5" font-weight="700" fill="#f8fafc" text-anchor="middle">HLog + MemStore</text>
+  <text x="1075" y="264" font-size="9.5" fill="#a7f3d0" text-anchor="middle">WAL追加 + 内存有序</text>
+  <line x1="1132" y1="252" x2="1142" y2="252" stroke="#34d399" stroke-width="1.3" marker-end="url(#arrowEmerald)"/>
+
+  <rect x="1144" y="234" width="68" height="36" rx="6" fill="#111827" stroke="#334155"/>
+  <text x="1178" y="250" font-size="10.5" font-weight="700" fill="#f8fafc" text-anchor="middle">HFile</text>
+  <text x="1178" y="264" font-size="9.5" fill="#94a3b8" text-anchor="middle">HDFS 落盘</text>
+  <text x="1087" y="294" font-size="10.5" fill="#94a3b8" text-anchor="middle">按列族分 Store · 满阈值 Flush 与合并分裂</text>
+
+  <text x="670" y="335" font-size="11.5" fill="#cbd5e1">• 四维模型：〈RowKey, 列族:限定符, 时间戳〉→ Value，物理视图空单元格不存储</text>
+  <text x="670" y="357" font-size="11.5" fill="#cbd5e1">• 分片扩展：按 RowKey 字典序切分 Region 自动等分，HMaster 管建表与负载均衡</text>
+  <text x="670" y="379" font-size="11.5" fill="#cbd5e1">• 宕机恢复：同 RegionServer 共用 HLog，故障时按 Region 拆分重放恢复内存数据</text>
+
+  <!-- Card 3 (Bottom-Left): Ch5 NoSQL -->
+  <rect x="36" y="414" width="594" height="252" rx="14" fill="#111827" stroke="#334155" stroke-width="1"/>
+  <rect x="56" y="414" width="554" height="2.5" rx="1.25" fill="url(#emeraldAccent)"/>
+  <rect x="56" y="430" width="58" height="22" rx="11" fill="#064e3b" stroke="#34d399" stroke-width="1"/>
+  <text x="85" y="445" font-size="11.5" font-weight="700" fill="#34d399" text-anchor="middle">第5章</text>
+  <text x="124" y="447" font-size="16" font-weight="700" fill="#f8fafc">NoSQL 四大谱系与 CAP / BASE 理论</text>
+  <rect x="548" y="430" width="62" height="22" rx="11" fill="#162033" stroke="#34d399" stroke-width="1"/>
+  <text x="579" y="445" font-size="11" font-weight="700" fill="#34d399" text-anchor="middle">实验 4</text>
+  <line x1="56" y1="462" x2="610" y2="462" stroke="#334155" stroke-width="1"/>
+
+  <!-- 4 NoSQL Types -->
+  <rect x="56" y="474" width="131" height="76" rx="9" fill="#162033" stroke="#334155"/>
+  <text x="121.5" y="497" font-size="12.5" font-weight="700" fill="#f8fafc" text-anchor="middle">键值型 (KV)</text>
+  <text x="121.5" y="517" font-size="11" fill="#34d399" text-anchor="middle">Redis / Memcached</text>
+  <text x="121.5" y="536" font-size="10.5" fill="#94a3b8" text-anchor="middle">高并发极速缓存</text>
+
+  <rect x="197" y="474" width="131" height="76" rx="9" fill="#162033" stroke="#334155"/>
+  <text x="262.5" y="497" font-size="12.5" font-weight="700" fill="#f8fafc" text-anchor="middle">列族型</text>
+  <text x="262.5" y="517" font-size="11" fill="#34d399" text-anchor="middle">HBase / Cassandra</text>
+  <text x="262.5" y="536" font-size="10.5" fill="#94a3b8" text-anchor="middle">海量稀疏宽表</text>
+
+  <rect x="338" y="474" width="131" height="76" rx="9" fill="#162033" stroke="#334155"/>
+  <text x="403.5" y="497" font-size="12.5" font-weight="700" fill="#f8fafc" text-anchor="middle">文档型</text>
+  <text x="403.5" y="517" font-size="11" fill="#34d399" text-anchor="middle">MongoDB / CouchDB</text>
+  <text x="403.5" y="536" font-size="10.5" fill="#94a3b8" text-anchor="middle">JSON 嵌套索引</text>
+
+  <rect x="479" y="474" width="131" height="76" rx="9" fill="#162033" stroke="#334155"/>
+  <text x="544.5" y="497" font-size="12.5" font-weight="700" fill="#f8fafc" text-anchor="middle">图数据库</text>
+  <text x="544.5" y="517" font-size="11" fill="#34d399" text-anchor="middle">Neo4j / OrientDB</text>
+  <text x="544.5" y="536" font-size="10.5" fill="#94a3b8" text-anchor="middle">多跳关系遍历</text>
+
+  <!-- CAP & BASE -->
+  <rect x="56" y="562" width="270" height="88" rx="9" fill="#162033" stroke="#334155"/>
+  <text x="70" y="582" font-size="12" font-weight="700" fill="#34d399">CAP 定理（分布式必选 P）</text>
+  <text x="70" y="603" font-size="11" fill="#cbd5e1">• CP 路线：HBase / BigTable / Neo4j</text>
+  <text x="70" y="621" font-size="11" fill="#cbd5e1">• AP 路线：Dynamo / Cassandra</text>
+  <text x="70" y="639" font-size="11" fill="#94a3b8">• CA 边界：单机传统关系数据库</text>
+
+  <rect x="340" y="562" width="270" height="88" rx="9" fill="#162033" stroke="#334155"/>
+  <text x="354" y="582" font-size="12" font-weight="700" fill="#34d399">BASE 柔性事务与 NewSQL</text>
+  <text x="354" y="603" font-size="11" fill="#cbd5e1">• 基本可用 (BA) + 软状态 + 最终一致</text>
+  <text x="354" y="621" font-size="11" fill="#cbd5e1">• 5 变体：因果 / 读己所写 / 会话 / 单调</text>
+  <text x="354" y="639" font-size="11" fill="#94a3b8">• NewSQL：Spanner / VoltDB 融合扩展</text>
+
+  <!-- Card 4 (Bottom-Right): Ch6 Cloud DB -->
+  <rect x="650" y="414" width="594" height="252" rx="14" fill="#111827" stroke="#334155" stroke-width="1"/>
+  <rect x="670" y="414" width="554" height="2.5" rx="1.25" fill="url(#emeraldAccent)"/>
+  <rect x="670" y="430" width="58" height="22" rx="11" fill="#064e3b" stroke="#34d399" stroke-width="1"/>
+  <text x="699" y="445" font-size="11.5" font-weight="700" fill="#34d399" text-anchor="middle">第6章</text>
+  <text x="738" y="447" font-size="16" font-weight="700" fill="#f8fafc">云数据库 DBaaS 与 UMP 分布式架构</text>
+  <rect x="1162" y="430" width="62" height="22" rx="11" fill="#162033" stroke="#34d399" stroke-width="1"/>
+  <text x="1193" y="445" font-size="11" font-weight="700" fill="#34d399" text-anchor="middle">DBaaS</text>
+  <line x1="670" y1="462" x2="1224" y2="462" stroke="#334155" stroke-width="1"/>
+
+  <!-- UMP Architecture -->
+  <rect x="670" y="474" width="554" height="108" rx="10" fill="#162033" stroke="#334155"/>
+  <rect x="684" y="486" width="160" height="38" rx="7" fill="#064e3b" stroke="#34d399"/>
+  <text x="764" y="502" font-size="11.5" font-weight="700" fill="#f8fafc" text-anchor="middle">Controller (Erlang)</text>
+  <text x="764" y="517" font-size="10" fill="#a7f3d0" text-anchor="middle">Mnesia 元数据与路由表</text>
+  <line x1="844" y1="505" x2="862" y2="505" stroke="#34d399" stroke-width="1.3" marker-end="url(#arrowEmerald)"/>
+
+  <rect x="864" y="486" width="166" height="38" rx="7" fill="#111827" stroke="#34d399" stroke-opacity="0.7"/>
+  <text x="947" y="502" font-size="11.5" font-weight="700" fill="#f8fafc" text-anchor="middle">ZooKeeper</text>
+  <text x="947" y="517" font-size="10" fill="#94a3b8" text-anchor="middle">选主与主库故障检测</text>
+  <line x1="1030" y1="505" x2="1048" y2="505" stroke="#34d399" stroke-width="1.3" marker-end="url(#arrowEmerald)"/>
+
+  <rect x="1050" y="486" width="160" height="38" rx="7" fill="#111827" stroke="#334155"/>
+  <text x="1130" y="502" font-size="11.5" font-weight="700" fill="#f8fafc" text-anchor="middle">RabbitMQ</text>
+  <text x="1130" y="517" font-size="10" fill="#94a3b8" text-anchor="middle">无感切换状态通知</text>
+
+  <rect x="684" y="534" width="250" height="38" rx="7" fill="#111827" stroke="#34d399" stroke-opacity="0.7"/>
+  <text x="809" y="550" font-size="11.5" font-weight="700" fill="#f8fafc" text-anchor="middle">Proxy 集群</text>
+  <text x="809" y="565" font-size="10" fill="#94a3b8" text-anchor="middle">SQL 重写 · 读写分离 · QPS 限流</text>
+  <line x1="934" y1="553" x2="954" y2="553" stroke="#34d399" stroke-width="1.4" marker-end="url(#arrowEmerald)"/>
+
+  <rect x="956" y="534" width="254" height="38" rx="7" fill="#111827" stroke="#334155"/>
+  <text x="1083" y="550" font-size="11.5" font-weight="700" fill="#f8fafc" text-anchor="middle">Agent + 双主 MySQL</text>
+  <text x="1083" y="565" font-size="10" fill="#94a3b8" text-anchor="middle">cgroup 隔离 · 愚公不停机扩缩容</text>
+
+  <text x="670" y="604" font-size="11.5" fill="#cbd5e1">• 读写分离防延迟：写操作后 300ms 计时窗口内读请求强制路由至主库执行</text>
+  <text x="670" y="626" font-size="11.5" fill="#cbd5e1">• 七大特性：动态扩展、双主多副本容灾、多租户按需低成本、免运维与安全隔离</text>
+  <text x="670" y="648" font-size="11.5" fill="#cbd5e1">• 主流云库：Amazon RDS/DynamoDB、Google Cloud SQL、SQL Azure、阿里云 RDS</text>
+
+  <!-- Footer -->
+  <text x="640" y="694" font-size="12" fill="#94a3b8" text-anchor="middle">《大数据技术原理与应用（第 3 版）》交互式课程站 · 第二篇 分布式存储与管理蓝图</text>
+</svg>

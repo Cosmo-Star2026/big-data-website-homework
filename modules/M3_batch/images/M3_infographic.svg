@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <linearGradient id="bgCanvas3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="indigoAccent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+    <pattern id="techGrid3" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#1e293b"/>
+    </pattern>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#818cf8"/>
+    </marker>
+  </defs>
+
+  <!-- Opaque Obsidian Tech Canvas -->
+  <rect width="1280" height="720" fill="url(#bgCanvas3)"/>
+  <rect width="1280" height="720" fill="url(#techGrid3)"/>
+
+  <!-- Header Card -->
+  <rect x="36" y="28" width="1208" height="98" rx="14" fill="#111827" stroke="#334155" stroke-width="1"/>
+  <rect x="48" y="42" width="5" height="70" rx="2.5" fill="url(#indigoAccent)"/>
+  <rect x="66" y="42" width="196" height="24" rx="12" fill="#1e1b4b" stroke="#818cf8" stroke-width="1"/>
+  <text x="164" y="58" font-size="12" font-weight="700" fill="#818cf8" text-anchor="middle">第三篇（上）· 批处理与数仓</text>
+  <rect x="976" y="42" width="248" height="24" rx="12" fill="#162033" stroke="#334155" stroke-width="1"/>
+  <text x="1100" y="58" font-size="11.5" font-weight="600" fill="#94a3b8" text-anchor="middle">《大数据技术原理与应用（第3版）》</text>
+  <text x="66" y="90" font-size="24" font-weight="800" fill="#f8fafc">批处理、统一调度、数仓与 Spark 内存计算全景</text>
+  <text x="66" y="114" font-size="12.5" fill="#cbd5e1">覆盖第7章 MapReduce Shuffle · 第8章 HDFS HA/联邦与 YARN · 第9章 Hive/Impala · 第10章 Spark RDD/DAG · 实验 5 至 实验 7</text>
+
+  <!-- Card 1 (Top-Left): Ch7 MapReduce -->
+  <rect x="36" y="144" width="594" height="250" rx="14" fill="#111827" stroke="#334155" stroke-width="1"/>
+  <rect x="56" y="144" width="554" height="2.5" rx="1.25" fill="url(#indigoAccent)"/>
+  <rect x="56" y="160" width="58" height="22" rx="11" fill="#1e1b4b" stroke="#818cf8" stroke-width="1"/>
+  <text x="85" y="175" font-size="11.5" font-weight="700" fill="#818cf8" text-anchor="middle">第7章</text>
+  <text x="124" y="177" font-size="16" font-weight="700" fill="#f8fafc">MapReduce 与 Shuffle 核心机制</text>
+  <rect x="548" y="160" width="62" height="22" rx="11" fill="#162033" stroke="#818cf8" stroke-width="1"/>
+  <text x="579" y="175" font-size="11" font-weight="700" fill="#818cf8" text-anchor="middle">实验 5</text>
+  <line x1="56" y1="192" x2="610" y2="192" stroke="#334155" stroke-width="1"/>
+
+  <!-- MR Pipeline -->
+  <rect x="56" y="202" width="554" height="110" rx="10" fill="#162033" stroke="#334155"/>
+  <text x="70" y="220" font-size="11.5" font-weight="700" fill="#818cf8">Map - Shuffle - Reduce 全链路流水线</text>
+
+  <rect x="68" y="230" width="82" height="48" rx="7" fill="#111827" stroke="#334155"/>
+  <text x="109" y="251" font-size="11.5" font-weight="700" fill="#f8fafc" text-anchor="middle">InputSplit</text>
+  <text x="109" y="268" font-size="10" fill="#94a3b8" text-anchor="middle">逻辑切分RR</text>
+  <line x1="150" y1="254" x2="162" y2="254" stroke="#818cf8" stroke-width="1.3" marker-end="url(#arrowIndigo)"/>
+
+  <rect x="164" y="230" width="84" height="48" rx="7" fill="#111827" stroke="#334155"/>
+  <text x="206" y="251" font-size="11.5" font-weight="700" fill="#f8fafc" text-anchor="middle">Map 任务</text>
+  <text x="206" y="268" font-size="10" fill="#94a3b8" text-anchor="middle">就近映射</text>
+  <line x1="248" y1="254" x2="260" y2="254" stroke="#818cf8" stroke-width="1.3" marker-end="url(#arrowIndigo)"/>
+
+  <rect x="262" y="230" width="118" height="48" rx="7" fill="#1e1b4b" stroke="#818cf8"/>
+  <text x="321" y="251" font-size="11.5" font-weight="700" fill="#f8fafc" text-anchor="middle">Map Shuffle</text>
+  <text x="321" y="268" font-size="10" fill="#c7d2fe" text-anchor="middle">100MB/80% 溢写</text>
+  <line x1="380" y1="254" x2="392" y2="254" stroke="#818cf8" stroke-width="1.3" marker-end="url(#arrowIndigo)"/>
+
+  <rect x="394" y="230" width="110" height="48" rx="7" fill="#1e1b4b" stroke="#818cf8"/>
+  <text x="449" y="251" font-size="11.5" font-weight="700" fill="#f8fafc" text-anchor="middle">Reduce Shuffle</text>
+  <text x="449" y="268" font-size="10" fill="#c7d2fe" text-anchor="middle">拉取·多路归并</text>
+  <line x1="504" y1="254" x2="516" y2="254" stroke="#818cf8" stroke-width="1.3" marker-end="url(#arrowIndigo)"/>
+
+  <rect x="518" y="230" width="80" height="48" rx="7" fill="#111827" stroke="#334155"/>
+  <text x="558" y="251" font-size="11.5" font-weight="700" fill="#f8fafc" text-anchor="middle">Reduce</text>
+  <text x="558" y="268" font-size="10" fill="#94a3b8" text-anchor="middle">写回 HDFS</text>
+
+  <text x="333" y="299" font-size="10.5" fill="#cbd5e1" text-anchor="middle">分区哈希 · 按键排序 · 可选 Combiner 合并 · io.sort.factor=10 多轮归并</text>
+
+  <text x="56" y="335" font-size="11.5" fill="#cbd5e1">• 分而治之：遵循“计算向数据靠拢”就近调度 Map，Map 与 Reduce 间仅通过 Shuffle 通信</text>
+  <text x="56" y="357" font-size="11.5" fill="#cbd5e1">• Combiner 约束：局部预聚合可大幅削减网络带宽，但绝不能改变 Reduce 最终计算语义</text>
+  <text x="56" y="379" font-size="11.5" fill="#cbd5e1">• 典型应用：分布式词频统计、关系代数（选择/投影/自然连接/聚合）及矩阵乘法</text>
+
+  <!-- Card 2 (Top-Right): Ch8 HDFS HA & YARN -->
+  <rect x="650" y="144" width="594" height="250" rx="14" fill="#111827" stroke="#334155" stroke-width="1"/>
+  <rect x="670" y="144" width="554" height="2.5" rx="1.25" fill="url(#indigoAccent)"/>
+  <rect x="670" y="160" width="58" height="22" rx="11" fill="#1e1b4b" stroke="#818cf8" stroke-width="1"/>
+  <text x="699" y="175" font-size="11.5" font-weight="700" fill="#818cf8" text-anchor="middle">第8章</text>
+  <text x="738" y="177" font-size="16" font-weight="700" fill="#f8fafc">HDFS HA/联邦与 YARN 统一调度</text>
+  <rect x="1150" y="160" width="74" height="22" rx="11" fill="#162033" stroke="#818cf8" stroke-width="1"/>
+  <text x="1187" y="175" font-size="11" font-weight="700" fill="#818cf8" text-anchor="middle">架构演进</text>
+  <line x1="670" y1="192" x2="1224" y2="192" stroke="#334155" stroke-width="1"/>
+
+  <!-- Left: HDFS HA & Federation -->
+  <rect x="670" y="202" width="234" height="110" rx="10" fill="#162033" stroke="#334155"/>
+  <text x="684" y="221" font-size="11.5" font-weight="700" fill="#818cf8">HDFS HA 双活与联邦</text>
+  <rect x="682" y="233" width="68" height="38" rx="6" fill="#1e1b4b" stroke="#818cf8"/>
+  <text x="716" y="250" font-size="10.5" font-weight="700" fill="#f8fafc" text-anchor="middle">Active</text>
+  <text x="716" y="264" font-size="9.5" fill="#c7d2fe" text-anchor="middle">主 NN</text>
+  <line x1="750" y1="252" x2="760" y2="252" stroke="#818cf8" stroke-width="1.3"/>
+
+  <rect x="760" y="233" width="54" height="38" rx="6" fill="#111827" stroke="#334155"/>
+  <text x="787" y="250" font-size="10.5" font-weight="700" fill="#cbd5e1" text-anchor="middle">QJM</text>
+  <text x="787" y="264" font-size="9.5" fill="#94a3b8" text-anchor="middle">ZK 同步</text>
+  <line x1="814" y1="252" x2="824" y2="252" stroke="#818cf8" stroke-width="1.3"/>
+
+  <rect x="824" y="233" width="68" height="38" rx="6" fill="#111827" stroke="#334155"/>
+  <text x="858" y="250" font-size="10.5" font-weight="700" fill="#f8fafc" text-anchor="middle">Standby</text>
+  <text x="858" y="264" font-size="9.5" fill="#94a3b8" text-anchor="middle">热备 NN</text>
+  <text x="787" y="294" font-size="10.5" fill="#94a3b8" text-anchor="middle">联邦：多命名空间 + 块池扩容</text>
+
+  <!-- Right: YARN -->
+  <rect x="916" y="202" width="308" height="110" rx="10" fill="#162033" stroke="#334155"/>
+  <text x="930" y="221" font-size="11.5" font-weight="700" fill="#818cf8">YARN 三组件解耦（替代 JobTracker）</text>
+  <rect x="928" y="233" width="84" height="38" rx="6" fill="#1e1b4b" stroke="#818cf8"/>
+  <text x="970" y="250" font-size="10.5" font-weight="700" fill="#f8fafc" text-anchor="middle">RM</text>
+  <text x="970" y="264" font-size="9.5" fill="#c7d2fe" text-anchor="middle">全局资源管</text>
+  <line x1="1012" y1="252" x2="1024" y2="252" stroke="#818cf8" stroke-width="1.3" marker-end="url(#arrowIndigo)"/>
+
+  <rect x="1026" y="233" width="84" height="38" rx="6" fill="#111827" stroke="#818cf8" stroke-opacity="0.7"/>
+  <text x="1068" y="250" font-size="10.5" font-weight="700" fill="#f8fafc" text-anchor="middle">AM</text>
+  <text x="1068" y="264" font-size="9.5" fill="#94a3b8" text-anchor="middle">单作业调度</text>
+  <line x1="1110" y1="252" x2="1122" y2="252" stroke="#818cf8" stroke-width="1.3" marker-end="url(#arrowIndigo)"/>
+
+  <rect x="1124" y="233" width="88" height="38" rx="6" fill="#111827" stroke="#334155"/>
+  <text x="1168" y="250" font-size="10.5" font-weight="700" fill="#f8fafc" text-anchor="middle">NM + 容器</text>
+  <text x="1168" y="264" font-size="9.5" fill="#94a3b8" text-anchor="middle">Container</text>
+  <text x="1070" y="294" font-size="10.5" fill="#94a3b8" text-anchor="middle">容器封装 CPU/内存 · 实现一集群多框架</text>
+
+  <text x="670" y="335" font-size="11.5" fill="#cbd5e1">• 破除 1.0 瓶颈：消除 JobTracker 单点与固定槽位闲置，支撑多计算引擎混部共享</text>
+  <text x="670" y="357" font-size="11.5" fill="#cbd5e1">• 生态引擎优化：Pig（数据流脚本编译 MR）、Tez（DAG 算子组装消除多余落盘）</text>
+  <text x="670" y="379" font-size="11.5" fill="#cbd5e1">• Kafka 消息枢纽：高吞吐发布/订阅日志系统，兼顾在线低延迟与离线削峰填谷</text>
+
+  <!-- Card 3 (Bottom-Left): Ch9 Hive & Impala -->
+  <rect x="36" y="414" width="594" height="252" rx="14" fill="#111827" stroke="#334155" stroke-width="1"/>
+  <rect x="56" y="414" width="554" height="2.5" rx="1.25" fill="url(#indigoAccent)"/>
+  <rect x="56" y="430" width="58" height="22" rx="11" fill="#1e1b4b" stroke="#818cf8" stroke-width="1"/>
+  <text x="85" y="445" font-size="11.5" font-weight="700" fill="#818cf8" text-anchor="middle">第9章</text>
+  <text x="124" y="447" font-size="16" font-weight="700" fill="#f8fafc">Hive 数据仓库与 Impala 交互引擎</text>
+  <rect x="548" y="430" width="62" height="22" rx="11" fill="#162033" stroke="#818cf8" stroke-width="1"/>
+  <text x="579" y="445" font-size="11" font-weight="700" fill="#818cf8" text-anchor="middle">实验 6</text>
+  <line x1="56" y1="462" x2="610" y2="462" stroke="#334155" stroke-width="1"/>
+
+  <!-- HiveQL Compile Chain -->
+  <rect x="56" y="474" width="554" height="80" rx="10" fill="#162033" stroke="#334155"/>
+  <text x="70" y="492" font-size="11.5" font-weight="700" fill="#818cf8">HiveQL 编译优化与执行链路</text>
+  <rect x="68" y="502" width="74" height="38" rx="6" fill="#111827" stroke="#334155"/>
+  <text x="105" y="525" font-size="11.5" font-weight="700" fill="#f8fafc" text-anchor="middle">HiveQL</text>
+  <line x1="142" y1="521" x2="154" y2="521" stroke="#818cf8" stroke-width="1.3" marker-end="url(#arrowIndigo)"/>
+
+  <rect x="156" y="502" width="84" height="38" rx="6" fill="#111827" stroke="#334155"/>
+  <text x="198" y="525" font-size="11" font-weight="700" fill="#f8fafc" text-anchor="middle">Antlr AST</text>
+  <line x1="240" y1="521" x2="252" y2="521" stroke="#818cf8" stroke-width="1.3" marker-end="url(#arrowIndigo)"/>
+
+  <rect x="254" y="502" width="92" height="38" rx="6" fill="#111827" stroke="#334155"/>
+  <text x="300" y="525" font-size="11" font-weight="700" fill="#f8fafc" text-anchor="middle">QueryBlock</text>
+  <line x1="346" y1="521" x2="358" y2="521" stroke="#818cf8" stroke-width="1.3" marker-end="url(#arrowIndigo)"/>
+
+  <rect x="360" y="502" width="100" height="38" rx="6" fill="#111827" stroke="#334155"/>
+  <text x="410" y="525" font-size="11" font-weight="700" fill="#f8fafc" text-anchor="middle">OperatorTree</text>
+  <line x1="460" y1="521" x2="472" y2="521" stroke="#818cf8" stroke-width="1.3" marker-end="url(#arrowIndigo)"/>
+
+  <rect x="474" y="502" width="124" height="38" rx="6" fill="#1e1b4b" stroke="#818cf8"/>
+  <text x="536" y="519" font-size="11" font-weight="700" fill="#f8fafc" text-anchor="middle">逻辑/物理优化</text>
+  <text x="536" y="534" font-size="9.5" fill="#c7d2fe" text-anchor="middle">MR / Tez / Spark 执行</text>
+
+  <!-- Hive vs Impala Split -->
+  <rect x="56" y="564" width="270" height="86" rx="9" fill="#162033" stroke="#334155"/>
+  <text x="70" y="584" font-size="12" font-weight="700" fill="#818cf8">Hive 表管理与 HA 高可用</text>
+  <text x="70" y="604" font-size="11" fill="#cbd5e1">• Metastore (MySQL) 存模式，HDFS 存表</text>
+  <text x="70" y="622" font-size="11" fill="#cbd5e1">• 内部表删数据 vs 外部表仅删元数据</text>
+  <text x="70" y="640" font-size="11" fill="#94a3b8">• 分区裁剪 + HAProxy 代理资源池容错</text>
+
+  <rect x="340" y="564" width="270" height="86" rx="9" fill="#162033" stroke="#334155"/>
+  <text x="354" y="584" font-size="12" font-weight="700" fill="#818cf8">Impala 内存 MPP 交互查询</text>
+  <text x="354" y="604" font-size="11" fill="#cbd5e1">• Impalad + State Store + CLI 协同执行</text>
+  <text x="354" y="622" font-size="11" fill="#cbd5e1">• 复用 Hive Metastore 与 HDFS/HBase</text>
+  <text x="354" y="640" font-size="11" fill="#94a3b8">• 绕开 MR 落盘达秒级，不溢写外存</text>
+
+  <!-- Card 4 (Bottom-Right): Ch10 Spark -->
+  <rect x="650" y="414" width="594" height="252" rx="14" fill="#111827" stroke="#334155" stroke-width="1"/>
+  <rect x="670" y="414" width="554" height="2.5" rx="1.25" fill="url(#indigoAccent)"/>
+  <rect x="670" y="430" width="58" height="22" rx="11" fill="#1e1b4b" stroke="#818cf8" stroke-width="1"/>
+  <text x="699" y="445" font-size="11.5" font-weight="700" fill="#818cf8" text-anchor="middle">第10章</text>
+  <text x="738" y="447" font-size="16" font-weight="700" fill="#f8fafc">Spark 内存计算、RDD 与 DAG 引擎</text>
+  <rect x="1162" y="430" width="62" height="22" rx="11" fill="#162033" stroke="#818cf8" stroke-width="1"/>
+  <text x="1193" y="445" font-size="11" font-weight="700" fill="#818cf8" text-anchor="middle">实验 7</text>
+  <line x1="670" y1="462" x2="1224" y2="462" stroke="#334155" stroke-width="1"/>
+
+  <!-- Spark DAG Pipeline -->
+  <rect x="670" y="474" width="554" height="86" rx="10" fill="#162033" stroke="#334155"/>
+  <text x="684" y="492" font-size="11.5" font-weight="700" fill="#818cf8">DAG 宽窄依赖阶段切分与执行架构</text>
+
+  <rect x="682" y="502" width="96" height="44" rx="7" fill="#111827" stroke="#334155"/>
+  <text x="730" y="521" font-size="11.5" font-weight="700" fill="#f8fafc" text-anchor="middle">Driver</text>
+  <text x="730" y="537" font-size="10" fill="#94a3b8" text-anchor="middle">SparkContext</text>
+  <line x1="778" y1="524" x2="792" y2="524" stroke="#818cf8" stroke-width="1.3" marker-end="url(#arrowIndigo)"/>
+
+  <rect x="794" y="502" width="136" height="44" rx="7" fill="#1e1b4b" stroke="#818cf8"/>
+  <text x="862" y="521" font-size="11.5" font-weight="700" fill="#f8fafc" text-anchor="middle">DAGScheduler</text>
+  <text x="862" y="537" font-size="10" fill="#c7d2fe" text-anchor="middle">遇宽依赖切分 Stage</text>
+  <line x1="930" y1="524" x2="944" y2="524" stroke="#818cf8" stroke-width="1.3" marker-end="url(#arrowIndigo)"/>
+
+  <rect x="946" y="502" width="116" height="44" rx="7" fill="#111827" stroke="#334155"/>
+  <text x="1004" y="521" font-size="11.5" font-weight="700" fill="#f8fafc" text-anchor="middle">TaskScheduler</text>
+  <text x="1004" y="537" font-size="10" fill="#94a3b8" text-anchor="middle">本地性延时调度</text>
+  <line x1="1062" y1="524" x2="1076" y2="524" stroke="#818cf8" stroke-width="1.3" marker-end="url(#arrowIndigo)"/>
+
+  <rect x="1078" y="502" width="134" height="44" rx="7" fill="#111827" stroke="#818cf8" stroke-opacity="0.7"/>
+  <text x="1145" y="521" font-size="11.5" font-weight="700" fill="#f8fafc" text-anchor="middle">Executor</text>
+  <text x="1145" y="537" font-size="10" fill="#94a3b8" text-anchor="middle">多线程 + 内存缓存</text>
+
+  <!-- Spark Bottom Split -->
+  <rect x="670" y="570" width="270" height="80" rx="9" fill="#162033" stroke="#334155"/>
+  <text x="684" y="590" font-size="12" font-weight="700" fill="#818cf8">RDD 血统与 Shuffle 改进</text>
+  <text x="684" y="611" font-size="11" fill="#cbd5e1">• 惰性转换 + Lineage 血统分区重算</text>
+  <text x="684" y="631" font-size="11" fill="#cbd5e1">• 单文件带索引 + HashMap 边拉边聚</text>
+
+  <rect x="954" y="570" width="270" height="80" rx="9" fill="#162033" stroke="#334155"/>
+  <text x="968" y="590" font-size="12" font-weight="700" fill="#818cf8">BDAS 一体化栈与五种部署</text>
+  <text x="968" y="611" font-size="11" fill="#cbd5e1">• SQL / Streaming / MLlib / GraphX</text>
+  <text x="968" y="631" font-size="10.5" fill="#cbd5e1">• Local / Standalone / YARN / Mesos / K8s</text>
+
+  <!-- Footer -->
+  <text x="640" y="694" font-size="12" fill="#94a3b8" text-anchor="middle">《大数据技术原理与应用（第 3 版）》交互式课程站 · 第三篇（上）批处理与数仓蓝图</text>
+</svg>

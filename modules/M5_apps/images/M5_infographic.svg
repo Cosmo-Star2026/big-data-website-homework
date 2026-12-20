@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <linearGradient id="canvasGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="amberVert" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <pattern id="techGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1e293b"/>
+    </pattern>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <!-- Opaque Obsidian Tech Canvas & Dot Grid -->
+  <rect width="1280" height="720" fill="url(#canvasGrad)"/>
+  <rect width="1280" height="720" fill="url(#techGrid)"/>
+
+  <!-- Header Blueprint Card -->
+  <rect x="40" y="28" width="1200" height="104" rx="14" fill="#111827" stroke="#334155" stroke-width="1"/>
+  <rect x="40" y="28" width="6" height="104" rx="3" fill="url(#amberVert)"/>
+
+  <rect x="66" y="44" width="182" height="24" rx="12" fill="#162033" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="157" y="60" font-size="12" font-weight="700" fill="#fbbf24" text-anchor="middle">第四篇 · 行业应用蓝图</text>
+
+  <rect x="966" y="44" width="250" height="24" rx="12" fill="#162033" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="1091" y="60" font-size="11.5" font-weight="700" fill="#f59e0b" text-anchor="middle">推荐引擎 · 生物医学 · 12大行业</text>
+
+  <text x="66" y="94" font-size="25" font-weight="800" fill="#f8fafc">大数据行业应用与个性化推荐引擎全景</text>
+  <text x="66" y="118" font-size="13" fill="#94a3b8">第15章 互联网推荐系统 (长尾价值 / UserCF &amp; ItemCF)  ·  第16章 生物医学与智慧健康  ·  第17章 12 大重点行业数智化落地</text>
+
+  <!-- Top Section: Ch15 Recommendation System -->
+  <rect x="40" y="148" width="1200" height="236" rx="14" fill="#111827" stroke="#334155" stroke-width="1"/>
+  <rect x="64" y="164" width="56" height="22" rx="11" fill="#451a03" stroke="#f59e0b" stroke-opacity="0.65" stroke-width="1"/>
+  <text x="92" y="179" font-size="11.5" font-weight="700" fill="#fbbf24" text-anchor="middle">第15章</text>
+  <text x="132" y="181" font-size="17" font-weight="700" fill="#f8fafc">互联网推荐系统：破解信息过载与发掘长尾商品价值</text>
+
+  <rect x="942" y="164" width="274" height="22" rx="11" fill="#162033" stroke="#334155" stroke-width="1"/>
+  <text x="1079" y="179" font-size="11" font-weight="600" fill="#fbbf24" text-anchor="middle">五大方法：专家 · 统计 · 内容 · 协同 · 混合</text>
+  <line x1="64" y1="198" x2="1216" y2="198" stroke="#334155" stroke-width="1"/>
+
+  <!-- Stage 1 -->
+  <rect x="64" y="212" width="256" height="154" rx="10" fill="#162033" stroke="#334155" stroke-width="1"/>
+  <text x="192" y="238" font-size="14" font-weight="700" fill="#fbbf24" text-anchor="middle">1. 长尾发掘与双端建模</text>
+  <text x="192" y="264" font-size="11.5" fill="#cbd5e1" text-anchor="middle">主动挖掘潜在兴趣，释放长尾价值</text>
+  <text x="192" y="286" font-size="11.5" fill="#cbd5e1" text-anchor="middle">用户建模：行为记录 + 属性特征</text>
+  <text x="192" y="308" font-size="11.5" fill="#cbd5e1" text-anchor="middle">对象建模：物品属性 + 交互矩阵</text>
+  <rect x="82" y="326" width="220" height="26" rx="6" fill="#0f172a" stroke="#f59e0b" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="192" y="343" font-size="11" fill="#f59e0b" text-anchor="middle">离线高准度 + 实时低延迟混合架构</text>
+
+  <line x1="320" y1="289" x2="344" y2="289" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+
+  <!-- Stage 2A: UserCF -->
+  <rect x="350" y="212" width="274" height="154" rx="10" fill="#162033" stroke="#f59e0b" stroke-opacity="0.5" stroke-width="1"/>
+  <text x="487" y="238" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">2A. UserCF 近邻用户协同过滤</text>
+  <text x="487" y="264" font-size="11.5" fill="#cbd5e1" text-anchor="middle">构建「物品 → 用户」倒排索引表</text>
+  <text x="487" y="286" font-size="11.5" fill="#cbd5e1" text-anchor="middle">余弦相似度发掘兴趣相投 K 近邻</text>
+  <text x="487" y="308" font-size="11.5" fill="#cbd5e1" text-anchor="middle">偏社会化热点发现，适合新闻资讯</text>
+  <rect x="370" y="326" width="234" height="26" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="487" y="343" font-size="11" fill="#94a3b8" text-anchor="middle">注意：新用户冷启动与平方级开销</text>
+
+  <line x1="624" y1="289" x2="648" y2="289" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+
+  <!-- Stage 2B: ItemCF -->
+  <rect x="654" y="212" width="274" height="154" rx="10" fill="#162033" stroke="#f59e0b" stroke-opacity="0.5" stroke-width="1"/>
+  <text x="791" y="238" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">2B. ItemCF 物品共现协同过滤</text>
+  <text x="791" y="264" font-size="11.5" fill="#cbd5e1" text-anchor="middle">构建「用户 → 物品」倒排共现矩阵</text>
+  <text x="791" y="286" font-size="11.5" fill="#cbd5e1" text-anchor="middle">W[i][j] 归一化衡量物品相似度</text>
+  <text x="791" y="308" font-size="11.5" fill="#cbd5e1" text-anchor="middle">偏个性化且可解释，适合电商影视</text>
+  <rect x="674" y="326" width="234" height="26" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="791" y="343" font-size="11" fill="#fbbf24" text-anchor="middle">实战：MovieLens 100k Top-N 推荐</text>
+
+  <line x1="928" y1="289" x2="952" y2="289" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+
+  <!-- Stage 3: Ranking & Feedback -->
+  <rect x="958" y="212" width="258" height="154" rx="10" fill="#162033" stroke="#334155" stroke-width="1"/>
+  <text x="1087" y="238" font-size="14" font-weight="700" fill="#fbbf24" text-anchor="middle">3. 过滤重排与闭环迭代</text>
+  <text x="1087" y="264" font-size="11.5" fill="#cbd5e1" text-anchor="middle">多路召回融合 + 内容画像破冷启动</text>
+  <text x="1087" y="286" font-size="11.5" fill="#cbd5e1" text-anchor="middle">过滤已交互物品，输出 Top-N 列表</text>
+  <text x="1087" y="308" font-size="11.5" fill="#cbd5e1" text-anchor="middle">评估：准确率 / 召回率 / 覆盖率</text>
+  <rect x="976" y="326" width="222" height="26" rx="6" fill="#0f172a" stroke="#f59e0b" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="1087" y="343" font-size="11" fill="#f59e0b" text-anchor="middle">曝光点击行为实时回流更新</text>
+
+  <!-- Bottom Left Card: Ch16 Biomedicine & Smart Health -->
+  <rect x="40" y="400" width="476" height="276" rx="14" fill="#111827" stroke="#334155" stroke-width="1"/>
+  <rect x="64" y="416" width="56" height="22" rx="11" fill="#451a03" stroke="#f59e0b" stroke-opacity="0.65" stroke-width="1"/>
+  <text x="92" y="431" font-size="11.5" font-weight="700" fill="#fbbf24" text-anchor="middle">第16章</text>
+  <text x="132" y="433" font-size="17" font-weight="700" fill="#f8fafc">生物医学、流行病预测与智慧健康</text>
+  <line x1="64" y1="450" x2="492" y2="450" stroke="#334155" stroke-width="1"/>
+
+  <rect x="64" y="462" width="208" height="92" rx="8" fill="#162033" stroke="#334155" stroke-width="1"/>
+  <text x="78" y="484" font-size="13" font-weight="700" fill="#fbbf24">流行病时空预测</text>
+  <text x="78" y="507" font-size="11" fill="#cbd5e1">• 搜索词条提前预警流感</text>
+  <text x="78" y="527" font-size="11" fill="#cbd5e1">• 通信 CDR 追踪埃博拉传播</text>
+  <text x="78" y="545" font-size="10.5" fill="#94a3b8">• 突破传统疾控 1~2 周滞后</text>
+
+  <rect x="284" y="462" width="208" height="92" rx="8" fill="#162033" stroke="#334155" stroke-width="1"/>
+  <text x="298" y="484" font-size="13" font-weight="700" fill="#fbbf24">智慧医疗与基因组学</text>
+  <text x="298" y="507" font-size="11" fill="#cbd5e1">• 区域健康档案六大基础库</text>
+  <text x="298" y="527" font-size="11" fill="#cbd5e1">• PACS 影像与 LIS 检验共享</text>
+  <text x="298" y="545" font-size="10.5" fill="#94a3b8">• 全基因组与 NCBI / EBI 中心</text>
+
+  <!-- 5-Layer Health Service Platform -->
+  <rect x="64" y="566" width="428" height="94" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="78" y="586" font-size="12" font-weight="700" fill="#f8fafc">综合健康服务平台五层闭环（治未病 · 去标识化脱敏与联邦学习）</text>
+
+  <rect x="76" y="598" width="72" height="48" rx="6" fill="#162033" stroke="#334155" stroke-width="1"/>
+  <text x="112" y="618" font-size="11" font-weight="700" fill="#fbbf24" text-anchor="middle">数据源层</text>
+  <text x="112" y="635" font-size="10" fill="#cbd5e1" text-anchor="middle">医院/穿戴</text>
+
+  <line x1="148" y1="622" x2="155" y2="622" stroke="#f59e0b" stroke-width="1.4" marker-end="url(#arrowAmber)"/>
+
+  <rect x="159" y="598" width="76" height="48" rx="6" fill="#162033" stroke="#334155" stroke-width="1"/>
+  <text x="197" y="618" font-size="11" font-weight="700" fill="#fbbf24" text-anchor="middle">技术支撑层</text>
+  <text x="197" y="635" font-size="10" fill="#cbd5e1" text-anchor="middle">脱敏/评估</text>
+
+  <line x1="235" y1="622" x2="242" y2="622" stroke="#f59e0b" stroke-width="1.4" marker-end="url(#arrowAmber)"/>
+
+  <rect x="246" y="598" width="72" height="48" rx="6" fill="#162033" stroke="#334155" stroke-width="1"/>
+  <text x="282" y="618" font-size="11" font-weight="700" fill="#fbbf24" text-anchor="middle">业务层</text>
+  <text x="282" y="635" font-size="10" fill="#cbd5e1" text-anchor="middle">循证/诊疗</text>
+
+  <line x1="318" y1="622" x2="325" y2="622" stroke="#f59e0b" stroke-width="1.4" marker-end="url(#arrowAmber)"/>
+
+  <rect x="329" y="598" width="72" height="48" rx="6" fill="#162033" stroke="#334155" stroke-width="1"/>
+  <text x="365" y="618" font-size="11" font-weight="700" fill="#fbbf24" text-anchor="middle">交互层</text>
+  <text x="365" y="635" font-size="10" fill="#cbd5e1" text-anchor="middle">多端/API</text>
+
+  <line x1="401" y1="622" x2="408" y2="622" stroke="#f59e0b" stroke-width="1.4" marker-end="url(#arrowAmber)"/>
+
+  <rect x="412" y="598" width="68" height="48" rx="6" fill="#162033" stroke="#334155" stroke-width="1"/>
+  <text x="446" y="618" font-size="11" font-weight="700" fill="#fbbf24" text-anchor="middle">用户层</text>
+  <text x="446" y="635" font-size="10" fill="#cbd5e1" text-anchor="middle">个人/机构</text>
+
+  <!-- Bottom Right Card: Ch17 12 Industry Domains Matrix -->
+  <rect x="532" y="400" width="708" height="276" rx="14" fill="#111827" stroke="#334155" stroke-width="1"/>
+  <rect x="556" y="416" width="56" height="22" rx="11" fill="#451a03" stroke="#f59e0b" stroke-opacity="0.65" stroke-width="1"/>
+  <text x="584" y="431" font-size="11.5" font-weight="700" fill="#fbbf24" text-anchor="middle">第17章</text>
+  <text x="624" y="433" font-size="17" font-weight="700" fill="#f8fafc">12 大重点行业大数据数智化闭环应用全景</text>
+  <line x1="556" y1="450" x2="1216" y2="450" stroke="#334155" stroke-width="1"/>
+
+  <!-- Row 1 -->
+  <rect x="556" y="460" width="156" height="62" rx="8" fill="#162033" stroke="#334155" stroke-width="1"/>
+  <text x="634" y="484" font-size="12.5" font-weight="700" fill="#fbbf24" text-anchor="middle">1. 智能物流</text>
+  <text x="634" y="505" font-size="10.5" fill="#cbd5e1" text-anchor="middle">菜鸟天网地网 · 预发货</text>
+
+  <rect x="724" y="460" width="156" height="62" rx="8" fill="#162033" stroke="#334155" stroke-width="1"/>
+  <text x="802" y="484" font-size="12.5" font-weight="700" fill="#fbbf24" text-anchor="middle">2. 智慧城市</text>
+  <text x="802" y="505" font-size="10.5" fill="#cbd5e1" text-anchor="middle">交通感知 · IC卡规划</text>
+
+  <rect x="892" y="460" width="156" height="62" rx="8" fill="#162033" stroke="#334155" stroke-width="1"/>
+  <text x="970" y="484" font-size="12.5" font-weight="700" fill="#fbbf24" text-anchor="middle">3. 生态环保</text>
+  <text x="970" y="505" font-size="10.5" fill="#cbd5e1" text-anchor="middle">卫星遥感 · 污染监测</text>
+
+  <rect x="1060" y="460" width="156" height="62" rx="8" fill="#162033" stroke="#334155" stroke-width="1"/>
+  <text x="1138" y="484" font-size="12.5" font-weight="700" fill="#fbbf24" text-anchor="middle">4. 智慧安防</text>
+  <text x="1138" y="505" font-size="10.5" fill="#cbd5e1" text-anchor="middle">高清视频 · 跨区检索</text>
+
+  <!-- Row 2 -->
+  <rect x="556" y="532" width="156" height="62" rx="8" fill="#162033" stroke="#334155" stroke-width="1"/>
+  <text x="634" y="556" font-size="12.5" font-weight="700" fill="#f8fafc" text-anchor="middle">5. 金融风控</text>
+  <text x="634" y="577" font-size="10.5" fill="#cbd5e1" text-anchor="middle">高频交易 · 阿里小贷</text>
+
+  <rect x="724" y="532" width="156" height="62" rx="8" fill="#162033" stroke="#334155" stroke-width="1"/>
+  <text x="802" y="556" font-size="12.5" font-weight="700" fill="#f8fafc" text-anchor="middle">6. 无人驾驶</text>
+  <text x="802" y="577" font-size="10.5" fill="#cbd5e1" text-anchor="middle">多传感器 · 1GB/s决策</text>
+
+  <rect x="892" y="532" width="156" height="62" rx="8" fill="#162033" stroke="#334155" stroke-width="1"/>
+  <text x="970" y="556" font-size="12.5" font-weight="700" fill="#f8fafc" text-anchor="middle">7. 零售洞察</text>
+  <text x="970" y="577" font-size="10.5" fill="#cbd5e1" text-anchor="middle">啤酒尿布 · 怀孕指数</text>
+
+  <rect x="1060" y="532" width="156" height="62" rx="8" fill="#162033" stroke="#334155" stroke-width="1"/>
+  <text x="1138" y="556" font-size="12.5" font-weight="700" fill="#f8fafc" text-anchor="middle">8. 餐饮 O2O</text>
+  <text x="1138" y="577" font-size="10.5" fill="#cbd5e1" text-anchor="middle">团购选址 · 线上线下</text>
+
+  <!-- Row 3 -->
+  <rect x="556" y="604" width="156" height="62" rx="8" fill="#162033" stroke="#334155" stroke-width="1"/>
+  <text x="634" y="628" font-size="12.5" font-weight="700" fill="#fbbf24" text-anchor="middle">9. 电信运营</text>
+  <text x="634" y="649" font-size="10.5" fill="#cbd5e1" text-anchor="middle">五步离网分析与留存</text>
+
+  <rect x="724" y="604" width="156" height="62" rx="8" fill="#162033" stroke="#334155" stroke-width="1"/>
+  <text x="802" y="628" font-size="12.5" font-weight="700" fill="#fbbf24" text-anchor="middle">10. 智能电网</text>
+  <text x="802" y="649" font-size="10.5" fill="#cbd5e1" text-anchor="middle">细粒度电表负荷消纳</text>
+
+  <rect x="892" y="604" width="156" height="62" rx="8" fill="#162033" stroke="#334155" stroke-width="1"/>
+  <text x="970" y="628" font-size="12.5" font-weight="700" fill="#fbbf24" text-anchor="middle">11. 文体娱乐</text>
+  <text x="970" y="649" font-size="10.5" fill="#cbd5e1" text-anchor="middle">纸牌屋选材 · 赛事预测</text>
+
+  <rect x="1060" y="604" width="156" height="62" rx="8" fill="#162033" stroke="#334155" stroke-width="1"/>
+  <text x="1138" y="628" font-size="12.5" font-weight="700" fill="#fbbf24" text-anchor="middle">12. 安全与个人</text>
+  <text x="1138" y="649" font-size="10.5" fill="#cbd5e1" text-anchor="middle">云杀毒0day · 隐私边界</text>
+
+  <!-- Footer -->
+  <text x="640" y="698" font-size="12" fill="#64748b" text-anchor="middle">《大数据技术原理与应用（第3版）》交互式课程站  ·  第四篇技术架构蓝图</text>
+</svg>

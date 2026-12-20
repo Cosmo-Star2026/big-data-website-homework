@@ -1,0 +1,617 @@
+{
+  "id": "M2",
+  "isPlaceholder": false,
+  "title": "分布式存储与数据管理",
+  "summary": "深入大数据存储与管理核心技术：涵盖 HDFS 大块流式多副本存储、HBase 四维稀疏模型与 LSM 树引擎、四大类 NoSQL 与 CAP/BASE 理论权衡，以及云原生数据库 UMP 分布式架构。",
+  "infographic": "images/M2_infographic.svg",
+  "gallery": [],
+  "slides": [
+    {
+      "title": "第二篇：分布式存储与管理（HDFS / HBase / NoSQL / 云数据库）",
+      "pdf": "M2_slides.pdf",
+      "pptx": "M2_slides.pptx"
+    }
+  ],
+  "aiMedia": [],
+  "chapters": [
+    {
+      "id": "ch3",
+      "name": "第3章 分布式文件系统HDFS",
+      "overview": "面对单机存储容量与吞吐瓶颈，HDFS 开源实现了 GFS，面向廉价集群提供“一次写入、多次流式读取”的海量文件分布式存储能力，重点解析数据块设计、NameNode 元数据管理、三副本放置与容错机制。",
+      "keyPoints": [
+        {
+          "title": "大块设计与流式读取",
+          "summary": "采用远大于本地磁盘块的数据块（教材默认 64MB，Hadoop 3.x 为 128MB）分摊寻址与定位开销，支持超大文件切分与高吞吐流式扫描，但不适于低延迟或海量小文件。"
+        },
+        {
+          "title": "主从架构与命名空间",
+          "summary": "采用单 NameNode 主从结构维护目录树与块映射，更新先写 EditLog 再结合 FsImage 启动重构；DataNode 在本地保存块并定期发送心跳。"
+        },
+        {
+          "title": "第二名称节点检查点机制",
+          "summary": "第二名称节点定期触发切换 EditLog.new，拉取 FsImage 与 EditLog 合并生成 FsImage.ckpt 回传替换，仅起检查点作用而非热备。"
+        },
+        {
+          "title": "机架感知三副本放置策略",
+          "summary": "默认冗余因子为 3：第 1 副本就近放在写节点，第 2 副本置于不同机架节点，第 3 副本置于与第 1 副本同机架的另一节点，兼顾跨机架容灾、就近读取与写带宽。"
+        },
+        {
+          "title": "流水线复制与客户端读写",
+          "summary": "读文件时通过 DFSInputStream 就近直连 DataNode；写文件时 DFSOutputStream 按分包沿三副本流水线转发并逆向回传 ACK。"
+        },
+        {
+          "title": "硬件容错与编程接口实践",
+          "summary": "依靠心跳超时检测宕机并补齐副本，借助 MD5/SHA-1 校验块错误；提供 hadoop fs Shell、9870 端口 Web 界面及 FileSystem Java API。"
+        }
+      ]
+    },
+    {
+      "id": "ch4",
+      "name": "第4章 分布式数据库HBase",
+      "overview": "为解决海量非结构化与半结构化稀疏数据的实时随机读写难题，HBase 作为 BigTable 开源实现，构建于 HDFS 与 ZooKeeper 之上，提供四维列族模型、Region 自动分片与 LSM 树高速写入机制。",
+      "keyPoints": [
+        {
+          "title": "四维稀疏数据模型",
+          "summary": "以〈行键, 列族, 列限定符, 时间戳〉四维坐标索引字节数组，行键按字典序排列；概念视图呈稀疏二维表，物理视图按列族分离存储且不保存空单元格，节省空间与 I/O。"
+        },
+        {
+          "title": "分区分裂与三层寻址",
+          "summary": "表按行键切分为 Region 并自动等分；客户端依次经 ZooKeeper、-ROOT- 与 .META. 完成三级寻址（容量达 2^34 个 Region）并缓存路由。"
+        },
+        {
+          "title": "三大功能组件协同架构",
+          "summary": "Client 通过 RPC 直连 RegionServer 读写；ZooKeeper 负责 Master 选主、状态监控与根表定位；HMaster 专注建表、负载均衡与迁移。"
+        },
+        {
+          "title": "Store 刷写与文件合并",
+          "summary": "每个 Region 按列族分设 Store，内含内存 MemStore 与磁盘 StoreFile（HDFS 压缩 HFile）；满阈值 Flush 落盘，过多时触发合并分裂。"
+        },
+        {
+          "title": "HLog 预写日志容错恢复",
+          "summary": "同一 RegionServer 上所有 Region 共用单个 HLog 顺序追加写以减少寻址；宕机时由 Master 按 Region 拆分并交新节点重放恢复。"
+        },
+        {
+          "title": "多元访问接口与局限权衡",
+          "summary": "支持 Java API、Shell、Thrift/REST 与 Pig/Hive；具备高伸缩与多版本特性，但仅支持行键索引与单行原子性，不支持多表连接。"
+        }
+      ]
+    },
+    {
+      "id": "ch5",
+      "name": "第5章 NoSQL数据库",
+      "overview": "面对 Web 2.0 时代海量数据、高并发读写与弹性扩展对传统关系数据库的冲击，NoSQL 以无固定模式和横向扩展能力兴起，本章系统阐释四大类非关系数据模型、CAP/BASE 理论基石及 NewSQL 融合演进。",
+      "keyPoints": [
+        {
+          "title": "四大类非关系模型",
+          "summary": "典型 NoSQL 分为键值型（Redis）、列族型（HBase）、文档型（MongoDB）与图数据库（Neo4j），分别适配高速缓存、海量宽表、半结构化文档索引与复杂关联遍历。"
+        },
+        {
+          "title": "CAP定理三选二权衡",
+          "summary": "分布式系统无法兼得强一致性、可用性与分区容忍性。因分区必然发生，设计常在 CP（HBase、Neo4j）与 AP（Dynamo、Cassandra）间取舍。"
+        },
+        {
+          "title": "关系数据库在 Web 2.0 局限",
+          "summary": "关系库难以应对十亿级记录查询、每秒万级并发及突发流量横向扩展，且 ACID 强事务、严格实时读写与复杂多表连接在多数互联网场景下代价高昂，反而成为性能负担。"
+        },
+        {
+          "title": "BASE 柔性事务模型",
+          "summary": "与 ACID 刚性事务相对，BASE 倡导基本可用（允许局部节点故障仍服务）、软状态（副本同步存在短暂滞后）与最终一致性，以短暂一致性窗口换取高可用与横向扩展。"
+        },
+        {
+          "title": "最终一致性五种变体",
+          "summary": "依据不一致性窗口内进程读取规则，最终一致性细分为因果一致性、读己之所写一致性、会话一致性、单调读一致性与单调写一致性，满足不同并发场景的读写语义需求。"
+        },
+        {
+          "title": "从 NoSQL 到 NewSQL 演进",
+          "summary": "大数据时代形成 OldSQL、NoSQL 与 NewSQL 三阵营共存格局；NewSQL（如 Spanner、VoltDB）兼具 SQL/ACID 事务与分布式横向扩展。"
+        }
+      ]
+    },
+    {
+      "id": "ch6",
+      "name": "第6章 云数据库",
+      "overview": "针对企业自建数据库初期投入高、运维复杂与弹性不足的痛点，云数据库将虚拟化数据库以服务形式部署于云端，本章解析其核心特性、主流云厂商产品及阿里 UMP 分布式系统架构与工程实践。",
+      "keyPoints": [
+        {
+          "title": "云数据库概念与特性",
+          "summary": "云数据库以 SaaS 模式提供透明云端数据服务，具备动态可扩展、多节点冗余高可用、多租户按需付费低成本、兼容标准协议易用性、高性能、免维护与安全隔离七大特性。"
+        },
+        {
+          "title": "UMP系统架构与组件",
+          "summary": "UMP 采用 Erlang 与 Mnesia，以 Controller 管元数据、Proxy 路由限流、Agent 管实例，借 ZooKeeper 与 RabbitMQ 协同。"
+        },
+        {
+          "title": "与传统及 NoSQL 数据库关系",
+          "summary": "云数据库并非全新数据模型，而是服务化交付形态，后端可采用关系模型（MySQL、SQL Server）或非关系模型（MongoDB、Redis），以低成本满足中小企业与弹性业务需求。"
+        },
+        {
+          "title": "主流云数据库产品矩阵",
+          "summary": "含 Amazon（SimpleDB、DynamoDB、RDS）、Google Cloud SQL、基于 VM 簇与 Fabric 的 SQL Azure 及阿里云 RDS、腾讯云。"
+        },
+        {
+          "title": "UMP 容灾与读写分离机制",
+          "summary": "UMP 配双主 MySQL，ZooKeeper 测故障并由 Controller 经 RabbitMQ 通知 Proxy 无感切换；读写分离时写后 300ms 内读走主库。"
+        },
+        {
+          "title": "分库分表与资源隔离安全",
+          "summary": "Proxy 支持 SQL 重写与分库分表结果合并；借愚公系统不停机迁库扩缩容，以 cgroup 和 QPS 限流隔离租户，辅以 SSL、白名单与 SQL 拦截。"
+        }
+      ]
+    }
+  ],
+  "stepDemos": [
+    {
+      "chapterId": "ch3",
+      "demoTitle": "HDFS 文件切块与三副本流水线写入机制",
+      "nodes": [
+        { "id": "client", "label": "HDFS Client", "x": 16, "y": 28 },
+        { "id": "nn", "label": "NameNode", "x": 52, "y": 18 },
+        { "id": "dn1", "label": "DN1 (机架A)", "x": 20, "y": 76 },
+        { "id": "dn2", "label": "DN2 (机架A)", "x": 52, "y": 76 },
+        { "id": "dn3", "label": "DN3 (机架B)", "x": 84, "y": 76 }
+      ],
+      "edges": [
+        { "id": "e_req", "from": "client", "to": "nn", "label": "1.申请创建文件" },
+        { "id": "e_res", "from": "nn", "to": "client", "label": "2.返回副本节点" },
+        { "id": "e_p1", "from": "client", "to": "dn1", "label": "3.推送数据包" },
+        { "id": "e_p2", "from": "dn1", "to": "dn2", "label": "4.同机架转发" },
+        { "id": "e_p3", "from": "dn2", "to": "dn3", "label": "5.跨机架复制" },
+        { "id": "e_ack3", "from": "dn3", "to": "dn2", "label": "6.副本回传ACK" },
+        { "id": "e_ack2", "from": "dn2", "to": "dn1", "label": "7.汇聚转发ACK" },
+        { "id": "e_ack1", "from": "dn1", "to": "client", "label": "8.确认写入完成" },
+        { "id": "e_done", "from": "client", "to": "nn", "label": "9.complete提交" }
+      ],
+      "steps": [
+        {
+          "stepTitle": "客户端通过 RPC 向 NameNode 申请创建文件与数据块",
+          "activeNodes": ["client", "nn"],
+          "activeEdges": ["e_req", "e_res"],
+          "caption": "Client 调用 FileSystem.create() 创建 DFSOutputStream，并通过 RPC 请求 NameNode；NameNode 校验权限与重名后，按机架感知策略（2 个同机架、1 个异机架）返回 [DN1, DN2, DN3] 管道节点列表。"
+        },
+        {
+          "stepTitle": "建立三副本串联数据流管道（Pipeline）",
+          "activeNodes": ["client", "dn1", "dn2", "dn3"],
+          "activeEdges": ["e_p1", "e_p2", "e_p3"],
+          "caption": "DFSOutputStream 将数据切分为分包并打包成数据包（Packet），仅发往首节点 DN1；DN1 写入本地的同时转发给同机架 DN2，DN2 再跨机架转发给 DN3，流水线重叠传输提升带宽利用率。"
+        },
+        {
+          "stepTitle": "逆向 ACK 确认数据包逐级落盘",
+          "activeNodes": ["dn3", "dn2", "dn1", "client"],
+          "activeEdges": ["e_ack3", "e_ack2", "e_ack1"],
+          "caption": "确认包（ACK Packet）沿 DN3 -> DN2 -> DN1 -> Client 逆流而上；仅当全部副本确认无误后，客户端才将该分包从内部等待队列中安全移除。"
+        },
+        {
+          "stepTitle": "关闭输出流并通知 NameNode 完成元数据提交",
+          "activeNodes": ["client", "nn"],
+          "activeEdges": ["e_done"],
+          "caption": "所有数据块写入并确认完毕后，客户端调用 close() 关闭输出流，并通过 ClientProtocol.complete() 通知 NameNode 正式关闭文件、持久化命名空间状态。"
+        }
+      ]
+    },
+    {
+      "chapterId": "ch4",
+      "demoTitle": "HBase 三级寻址定位与 LSM 树写入流程",
+      "nodes": [
+        { "id": "client", "label": "HBase Client", "x": 16, "y": 24 },
+        { "id": "zk", "label": "ZooKeeper", "x": 50, "y": 18 },
+        { "id": "root", "label": "-ROOT- 表", "x": 84, "y": 24 },
+        { "id": "meta", "label": ".META. 表", "x": 84, "y": 74 },
+        { "id": "rs", "label": "RegionServer", "x": 50, "y": 76 },
+        { "id": "hdfs", "label": "HDFS (HFile)", "x": 16, "y": 76 }
+      ],
+      "edges": [
+        { "id": "hb_e1", "from": "client", "to": "zk", "label": "1.查-ROOT-位置" },
+        { "id": "hb_e2", "from": "client", "to": "root", "label": "2.查.META.位置" },
+        { "id": "hb_e3", "from": "client", "to": "meta", "label": "3.查目标Region" },
+        { "id": "hb_e4", "from": "client", "to": "rs", "label": "4.写WAL与内存" },
+        { "id": "hb_e5", "from": "rs", "to": "hdfs", "label": "5.刷写为HFile" }
+      ],
+      "steps": [
+        {
+          "stepTitle": "访问 ZooKeeper 获取 -ROOT- 表所在位置",
+          "activeNodes": ["client", "zk"],
+          "activeEdges": ["hb_e1"],
+          "caption": "客户端首次访问且本地路由缓存未命中时，先向 ZooKeeper 协同服务查询存储 -ROOT- 表唯一 Region 的 RegionServer 地址（全程不经过 HMaster）。"
+        },
+        {
+          "stepTitle": "查询 -ROOT- 表定位 .META. 元数据表分区",
+          "activeNodes": ["client", "root"],
+          "activeEdges": ["hb_e2"],
+          "caption": "-ROOT- 表不可分裂、仅含单个 Region，记录了 .META. 表各 Region 的分布位置；客户端据此锁定目标行键区间所属的 .META. 分区。"
+        },
+        {
+          "stepTitle": "读取 .META. 表确定目标 Region 并更新缓存",
+          "activeNodes": ["client", "meta"],
+          "activeEdges": ["hb_e3"],
+          "caption": ".META. 表保存所有用户数据表 Region 与 RegionServer 的映射（三层结构可寻址 2^34 个 Region）；客户端获取目标地址并缓存以加速后续访问（现代版本精简为直接查询 hbase:meta）。"
+        },
+        {
+          "stepTitle": "直连 RegionServer 顺序写 HLog 与 MemStore",
+          "activeNodes": ["client", "rs"],
+          "activeEdges": ["hb_e4"],
+          "caption": "客户端向对应 RegionServer 发起 Put 写入，数据先追加写入预写日志 HLog（WAL）确保宕机可恢复，再写入对应 Store 的内存有序缓冲区 MemStore 后即刻返回成功。"
+        },
+        {
+          "stepTitle": "MemStore 阈值刷写为不可变 HFile 并后台合并",
+          "activeNodes": ["rs", "hdfs"],
+          "activeEdges": ["hb_e5"],
+          "caption": "当 MemStore 缓存满时，Region.flushcache() 将有序数据顺序刷写为 HDFS 上新的 StoreFile（底层为压缩 HFile）并清理 HLog 标记；小文件累积后触发 Compact 合并与分裂。"
+        }
+      ]
+    },
+    {
+      "chapterId": "ch5",
+      "demoTitle": "CAP 定理分布式系统三选二权衡推演",
+      "nodes": [
+        { "id": "cap_c", "label": "C 强一致性", "x": 50, "y": 18 },
+        { "id": "hub", "label": "CAP 架构权衡", "x": 50, "y": 50 },
+        { "id": "cap_a", "label": "A 高可用性", "x": 18, "y": 76 },
+        { "id": "cap_p", "label": "P 分区容忍性", "x": 82, "y": 76 }
+      ],
+      "edges": [
+        { "id": "ec1", "from": "hub", "to": "cap_p", "label": "分布式必选P" },
+        { "id": "ec2", "from": "cap_p", "to": "hub", "label": "网络分区常态" },
+        { "id": "ec3", "from": "hub", "to": "cap_c", "label": "牺牲A保强一致" },
+        { "id": "ec4", "from": "cap_c", "to": "cap_p", "label": "CP:HBase等" },
+        { "id": "ec5", "from": "hub", "to": "cap_a", "label": "牺牲C保高可用" },
+        { "id": "ec6", "from": "cap_a", "to": "cap_p", "label": "AP:Dynamo等" },
+        { "id": "ec7", "from": "cap_c", "to": "cap_a", "label": "CA:单机RDBMS" }
+      ],
+      "steps": [
+        {
+          "stepTitle": "前提约束：分布式环境下分区容忍性 P 不可放弃",
+          "activeNodes": ["hub", "cap_p"],
+          "activeEdges": ["ec1", "ec2"],
+          "caption": "多节点跨网络通信必然面临断网或脑裂等网络分区（P）场景，因此分布式数据库只能在 P 成立的前提下在 C 与 A 之间权衡。"
+        },
+        {
+          "stepTitle": "CP 路线：牺牲局部可用性以捍卫强一致性",
+          "activeNodes": ["hub", "cap_c", "cap_p"],
+          "activeEdges": ["ec1", "ec3", "ec4"],
+          "caption": "网络分区发生时等待状态同步或拒绝受影响分区服务，确保读操作总能读到最新已提交值，避免脏读。典型代表：HBase、BigTable、MongoDB、Redis、Neo4j。"
+        },
+        {
+          "stepTitle": "AP 路线：容忍短暂不一致以换取持续高可用",
+          "activeNodes": ["hub", "cap_a", "cap_p"],
+          "activeEdges": ["ec1", "ec5", "ec6"],
+          "caption": "分区期间各节点继续快速响应读写请求，允许存在短暂的“不一致性窗口”与软状态，待网络恢复后达到 BASE 最终一致性。典型代表：Dynamo、Cassandra、CouchDB、Riak。"
+        },
+        {
+          "stepTitle": "CA 边界：无网络分区的单机或紧耦合环境",
+          "activeNodes": ["cap_c", "cap_a"],
+          "activeEdges": ["ec7"],
+          "caption": "传统单机关系数据库（如单节点 MySQL、SQL Server、PostgreSQL）将事务置于同一主机，放弃跨分区扩展（P），从而同时兼顾 ACID 强一致与本地可用性。"
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "chapterId": "ch5",
+      "title": "四大类 NoSQL 数据库核心特性对比",
+      "dimensions": [
+        "核心数据模型",
+        "代表产品",
+        "查询与索引能力",
+        "核心优势",
+        "主要局限与典型场景"
+      ],
+      "items": [
+        {
+          "name": "键值数据库 (Key-Value)",
+          "values": [
+            "哈希表 Key-Value 键值对（Value 对库透明不可见）",
+            "Redis、Memcached、Riak、BerkeleyDB、SimpleDB",
+            "仅支持按 Key 精确存取，条件查询与范围扫描弱",
+            "扩展性与灵活性好，大量高并发读写性能极高",
+            "无法存储复杂结构化关联；适合会话缓存、购物车、配置与排行榜"
+          ]
+        },
+        {
+          "name": "列族数据库 (Column-Family)",
+          "values": [
+            "行键 + 列族 + 列限定符 + 时间戳多维稀疏表",
+            "HBase、BigTable、Cassandra、Hypertable、PNUTS",
+            "支持按 RowKey 单点查询与区间扫描，列族内压缩率高",
+            "查找速度快、横向扩展性强、适合分布式海量存储管理",
+            "功能相对简单，大都不支持跨行强事务；适合海量宽表与日志详单"
+          ]
+        },
+        {
+          "name": "文档数据库 (Document)",
+          "values": [
+            "无固定模式的嵌套版本化文档（JSON / BSON / XML）",
+            "MongoDB、CouchDB、RavenDB、Couchbase",
+            "既可按 Key 索引，也可针对文档内部字段建立二级索引",
+            "读写性能好、模式灵活、数据结构表达力强且复杂度低",
+            "缺乏跨产品统一的查询语法；适合半结构化内容管理与历史订单归档"
+          ]
+        },
+        {
+          "name": "图数据库 (Graph)",
+          "values": [
+            "基于图论的顶点（Vertex）、有向边（Edge）与属性模型",
+            "Neo4j、OrientDB、InfiniteGraph、InfoGrid、GraphDB",
+            "擅长多跳图遍历与复杂路径算法，部分兼容 ACID（如 Neo4j）",
+            "高度关联实体关系处理效率远超多表 JOIN，灵活性高",
+            "架构复杂、超大规模分布式切分受限；适合社交网络、风控图谱与推荐"
+          ]
+        }
+      ]
+    },
+    {
+      "chapterId": "ch5",
+      "title": "传统关系数据库 vs HBase vs 通用 NoSQL 综合对比",
+      "dimensions": [
+        "理论基础与数据模式",
+        "存储结构与索引机制",
+        "事务与一致性模型",
+        "扩展性与可用性",
+        "代表系统与适用场景"
+      ],
+      "items": [
+        {
+          "name": "传统关系数据库 (RDBMS)",
+          "values": [
+            "完备的关系代数理论，严格预定义二维表 Schema 与主外键约束",
+            "面向行存储（NSM），支持丰富 B+ 树多列索引与复杂多表 JOIN",
+            "严格遵循 ACID 四性，保障强一致性与实体/参照完整性",
+            "纵向扩展受限、横向分库分表难；一致性优先下大规模可用性较弱",
+            "MySQL、Oracle、PostgreSQL；银行账务、ERP 与强事务 OLTP"
+          ]
+        },
+        {
+          "name": "分布式列族库 (HBase)",
+          "values": [
+            "无固定模式，数据存为未解释字节数组，动态扩展列限定符",
+            "按列族分离存储（借鉴 DSM），仅保留 RowKey 字典序唯一索引",
+            "不支持跨行事务，保证行级原子性与多版本时间戳（CP 原则）",
+            "依托 Region 自动分裂与 HDFS 存储，轻松线性扩展至数千节点",
+            "Apache HBase、Google BigTable；十亿行级实时随机读写与宽表检索"
+          ]
+        },
+        {
+          "name": "通用 NoSQL 数据库",
+          "values": [
+            "无统一数学理论与行业标准（无统一 SQL），模式自由灵活",
+            "依类型采用哈希、文档或图存储，简单查询快而复杂分析较弱",
+            "多放松 ACID 约束而遵循 BASE 模型，支持可调或最终一致性",
+            "原生面向廉价服务器横向扩展设计，多数系统具备极高可用性",
+            "Redis、MongoDB、Cassandra、Neo4j；Web 2.0 高并发缓存与非结构化数据"
+          ]
+        }
+      ]
+    },
+    {
+      "chapterId": "ch6",
+      "title": "自建数据库 vs 云数据库（以 UMP / 腾讯云为例）对比",
+      "dimensions": [
+        "初期投入与获取速度",
+        "容灾备份与运维成本",
+        "扩展性与资源利用率",
+        "安全隔离与适用对象"
+      ],
+      "items": [
+        {
+          "name": "传统自建数据库",
+          "values": [
+            "需自建机房、采购服务器与软件授权，安装调试周期长、初期投入高",
+            "需自配双机容灾与备份脚本，聘请专职 DBA 团队 7×24h 排障维护",
+            "容量受本地硬件上限制约，高峰扩容慢、低谷设备闲置导致利用率低",
+            "物理环境自控，适合资金雄厚且核心数据高度涉密的大型企业自用"
+          ]
+        },
+        {
+          "name": "云数据库 (DBaaS)",
+          "values": [
+            "零硬件前期投入，按需租赁购买即刻可用，兼容 MySQL 等协议零改造迁移",
+            "平台自动提供双主/多副本容灾、多时间点自动备份及 7×24h 专业运维",
+            "多租户共享资源池，支持分钟级在线平滑扩缩容（如愚公系统），利用率高",
+            "通过 cgroup、Proxy QPS 限流、SSL 与 IP 白名单隔离，适配弹性业务与中小企业"
+          ]
+        }
+      ]
+    }
+  ],
+  "labs": [
+    {
+      "chapterId": "ch3",
+      "labId": "实验2",
+      "title": "熟悉常用的HDFS操作",
+      "goal": "理解 HDFS 在 Hadoop 体系中的角色，熟练使用 hadoop fs Shell 命令及 FileSystem/FSDataInputStream 等 Java API 完成文件上传、下载、查看、合并与过滤操作。",
+      "commands": [
+        "# 启动 HDFS 守护进程并创建目录",
+        "start-dfs.sh",
+        "hadoop fs -mkdir -p /user/hadoop/input",
+        "# 上传本地文本文件并查看目录与内容",
+        "hadoop fs -put ./student_scores.txt /user/hadoop/input/",
+        "hadoop fs -ls /user/hadoop/input",
+        "hadoop fs -cat /user/hadoop/input/student_scores.txt",
+        "hadoop fs -get /user/hadoop/input/student_scores.txt ./download.txt",
+        "hadoop fs -getmerge /user/hadoop/input ./merged_scores.txt",
+        "hadoop fs -rm /user/hadoop/input/student_scores.txt"
+      ]
+    },
+    {
+      "chapterId": "ch4",
+      "labId": "实验3",
+      "title": "熟悉常用的HBase操作",
+      "goal": "掌握 HBase 集群启停及 HBase Shell 常用 DDL/DML 指令（建表、插入、单点 Get、全表 Scan、统计与删表），并能基于 Java API 完成表结构转换与单元格增删改查。",
+      "commands": [
+        "# 启动 HBase 集群并进入交互式 Shell",
+        "start-hbase.sh",
+        "hbase shell",
+        "create 'student', 'score'",
+        "put 'student', 'zhangsan', 'score:English', '69'",
+        "put 'student', 'zhangsan', 'score:Math', '86'",
+        "scan 'student'",
+        "get 'student', 'zhangsan', {COLUMN => 'score:English'}",
+        "describe 'student'",
+        "count 'student'"
+      ]
+    },
+    {
+      "chapterId": "ch5",
+      "labId": "实验4",
+      "title": "NoSQL和关系数据库的操作比较",
+      "goal": "针对同一份学生成绩数据，分别使用 MySQL、HBase、Redis 与 MongoDB 的 Shell 及 Java 客户端完成建表/写入、查询与更新操作，深入体会四类数据模型的差异。",
+      "commands": [
+        "# MySQL 与 Redis 键值对操作示例",
+        "mysql -u root -p -e \"USE bigdata_lab; SELECT Computer FROM student WHERE Name='zhangsan';\"",
+        "redis-cli HSET student.zhangsan English 69 Math 86 Computer 77",
+        "redis-cli HGETALL student.zhangsan",
+        "redis-cli HGET student.zhangsan Computer",
+        "# MongoDB 文档集合插入、投影查询与更新",
+        "mongosh --eval \"use bigdata_lab; db.student.insertOne({name:'zhangsan', score:{English:69, Math:86, Computer:77}})\"",
+        "mongosh --eval \"use bigdata_lab; db.student.find({name:'zhangsan'}, {score:1, _id:0})\"",
+        "mongosh --eval \"use bigdata_lab; db.student.updateOne({name:'lisi'}, {$set:{'score.Math':95}})\""
+      ]
+    }
+  ],
+  "quizzes": [
+    {
+      "chapterId": "ch3",
+      "question": "HDFS 采用远大于传统操作系统磁盘块的数据块设计，其最核心的设计目的不包括以下哪一项？",
+      "options": [
+        "最小化磁盘寻道与数据块定位的寻址时间占比",
+        "减少集群总块数以降低 NameNode 内存元数据开销",
+        "把大文件切分并分散至多个 DataNode 实现分布式存储与并发读写",
+        "让海量几 KB 级别的小文件合并保存在 NameNode 内存中直接计算"
+      ],
+      "answerIndex": 3,
+      "explanation": "大块设计可分摊寻址开销、简化存储管理并减轻 NameNode 元数据压力；但每个文件、目录和块在 NameNode 中均约占 150 字节元数据，海量小文件反而会耗尽 NameNode 内存。"
+    },
+    {
+      "chapterId": "ch3",
+      "question": "关于 HDFS 中 SecondaryNameNode（第二名称节点）的功能定位，下列哪项表述符合其设计原理？",
+      "options": [
+        "它是 NameNode 的实时热备份节点，NameNode 宕机后可毫秒级自动接管服务",
+        "它定期拉取 NameNode 的 FsImage 与 EditLog 合并生成 FsImage.ckpt，起“检查点”作用",
+        "它直接存储 DataNode 上的物理数据块副本，负责跨机架副本恢复",
+        "客户端每次写入数据前都必须先由 SecondaryNameNode 分配目标 DataNode 列表"
+      ],
+      "answerIndex": 1,
+      "explanation": "SecondaryNameNode 通过通知 NameNode 切换 EditLog.new 并合并 FsImage 与 EditLog 来压缩日志、缩短重启时间，但它无法同步切换期间的新增操作，不能替代 NameNode 作为热备份。"
+    },
+    {
+      "chapterId": "ch3",
+      "question": "按照教材所述的 HDFS 默认机架感知三副本放置策略（写操作从集群内部节点发起），三个副本的位置分布应为？",
+      "options": [
+        "全部 3 个副本均放置在同一机架的同一台 DataNode 上",
+        "3 个副本强制分散在 3 个互不相同的机架中",
+        "第 1 副本置于本地节点，第 2 副本置于不同机架节点，第 3 副本置于与第 1 副本同机架的另一节点",
+        "第 1 副本置于 NameNode 所在主机，其余 2 个副本随机分布"
+      ],
+      "answerIndex": 2,
+      "explanation": "两个副本位于同一机架不同节点、第 3 个副本位于另一机架，既保证了单个机架断电或交换机故障时数据仍可恢复，又减少了跨机架写传输带宽消耗。"
+    },
+    {
+      "chapterId": "ch4",
+      "question": "在 HBase 的逻辑数据模型与物理存储视图中，一个单元格（Cell）由哪四维坐标唯一定位，且空值如何处理？",
+      "options": [
+        "〈表名, 主键, 外键, 视图名〉；空值以 NULL 占位符写入磁盘",
+        "〈行键, 列族, 列限定符, 时间戳〉；物理视图中空单元格根本不予存储",
+        "〈命名空间, 块编号, 偏移量, 校验和〉；空值单独存放在独立索引表",
+        "〈数据库, 数据表, 行号, 列号〉；空值与非空值等长补零对齐存储"
+      ],
+      "answerIndex": 1,
+      "explanation": "HBase 是稀疏多维排序映射表，通过〈行键, 列族, 列限定符, 时间戳〉定位 byte[] 值；物理存储按列族分离，未赋值的空列不会占用任何物理存储空间。"
+    },
+    {
+      "chapterId": "ch4",
+      "question": "在教材阐述的 HBase 经典三层结构 Region 定位流程中，客户端在本地缓存未命中时依次访问的顺序是？",
+      "options": [
+        "HMaster -> HDFS NameNode -> 用户 RegionServer",
+        "ZooKeeper 文件 -> -ROOT- 表 -> .META. 表 -> 用户数据表所在 RegionServer",
+        ".META. 表 -> -ROOT- 表 -> ZooKeeper 文件 -> HMaster",
+        "HLog 预写日志 -> MemStore -> StoreFile -> HMaster"
+      ],
+      "answerIndex": 1,
+      "explanation": "客户端先读 ZooKeeper 获取不可分裂的 -ROOT- 表地址，再查 -ROOT- 表找到 .META. 表对应分区，最后从 .META. 表获得用户 Region 所在 RegionServer 地址并直连读写。"
+    },
+    {
+      "chapterId": "ch4",
+      "question": "关于 HBase RegionServer 内部存储与 HLog（WAL）容错机制，下列哪项说法是正确的？",
+      "options": [
+        "写入数据时直接随机覆盖 HDFS 上已有的 HFile 文件，无需内存缓冲",
+        "每个 Region 独立维护一个专属的 HLog 文件以避免宕机拆分",
+        "数据先写入同一 RegionServer 共用的 HLog 与 MemStore，MemStore 满后 Flush 为不可变 StoreFile（HFile）",
+        "MemStore 中的数据即使在 RegionServer 宕机后也不会丢失，无需任何日志重放"
+      ],
+      "answerIndex": 2,
+      "explanation": "同一 RegionServer 上所有 Region 共用单个 HLog 顺序追加以减少磁盘寻址；节点故障时 Master 按 Region 拆分遗留 HLog 并交由新 RegionServer 重放恢复未刷盘的 MemStore 数据。"
+    },
+    {
+      "chapterId": "ch5",
+      "question": "在四大类 NoSQL 数据库中，若业务需要针对半结构化 JSON/BSON 数据内部嵌套字段建立二级索引并灵活检索，最契合的类型及代表产品是？",
+      "options": [
+        "键值数据库（Memcached）",
+        "文档数据库（MongoDB / CouchDB）",
+        "图数据库（Neo4j）",
+        "传统行式关系数据库（SQL Server）"
+      ],
+      "answerIndex": 1,
+      "explanation": "键值数据库的 Value 对数据库透明不可见，无法基于内容建索引；文档数据库不仅能按 Key 定位，还能解析文档结构并基于内部字段构建索引和复杂查询。"
+    },
+    {
+      "chapterId": "ch5",
+      "question": "根据 CAP 定理与 BASE 理论，以下关于典型数据库产品设计取舍的对应关系，哪一项是正确的？",
+      "options": [
+        "MySQL 与 PostgreSQL 单机事务型设计属于 AP 架构，放弃强一致性",
+        "HBase、BigTable 与 Neo4j 选择 CP 架构，分区时优先保证一致性",
+        "Dynamo 与 Cassandra 选择 CA 架构，禁止跨节点网络分区",
+        "BASE 理论中的“软状态”要求系统任何时刻均保持强同步无滞后"
+      ],
+      "answerIndex": 1,
+      "explanation": "传统单机关系数据库属 CA（放弃 P）；HBase、BigTable、Neo4j 等属 CP（分区时宁可等待同步或暂停部分服务）；Dynamo、Cassandra 属 AP，依托软状态允许短暂异步滞后最终达到一致。"
+    },
+    {
+      "chapterId": "ch5",
+      "question": "关于最终一致性（Eventual Consistency）的五种细分变体，若“进程 A 更新某数据项后，进程 A 自己后续的读取绝不会看到更新前的旧值”，这被称为？",
+      "options": [
+        "单调写一致性（Monotonic Write）",
+        "会话一致性之外的强一致性",
+        "读己之所写一致性（Read-Your-Writes）",
+        "硬状态事务隔离性（Isolation）"
+      ],
+      "answerIndex": 2,
+      "explanation": "“读己之所写”一致性是因果一致性的特例，保证同一进程执行更新后自己总能读到最新写入值；而单调写一致性仅保证来自同一进程的写操作按序执行。"
+    },
+    {
+      "chapterId": "ch5",
+      "question": "面对传统关系数据库与 NoSQL 各自的局限，NewSQL 数据库（如 Google Spanner、VoltDB）最核心的共性特征是什么？",
+      "options": [
+        "完全摒弃 SQL 接口与关系数据模型，改用纯图遍历引擎",
+        "既具备 NoSQL 对海量数据的分布式横向扩展能力，又支持关系模型、SQL 接口与 ACID 事务",
+        "仅运行在单台物理机内存中，彻底放弃多节点容错与持久性",
+        "强迫用户手动编写 MapReduce 作业替代一切单表主键查询"
+      ],
+      "answerIndex": 1,
+      "explanation": "NewSQL 旨在融合传统关系数据库（OldSQL）的 ACID 强事务、关系模型及 SQL 生态，与 NoSQL 的高并发、分布式横向扩展能力。"
+    },
+    {
+      "chapterId": "ch6",
+      "question": "在阿里巴巴云数据库 UMP 系统中，为避免双主架构下“刚写入主库的数据尚未同步到从库就被读走”的延迟问题，采取了哪项工程策略？",
+      "options": [
+        "完全禁用所有从库的读服务，所有查询永久只走主库",
+        "每次写操作后开启计时器，300 ms 内的后续读请求强制路由至主库执行",
+        "要求客户端自行向 ZooKeeper 申请分布式读锁后再读取从库",
+        "每次写入后暂停业务并由愚公系统全量重建从库实例"
+      ],
+      "answerIndex": 1,
+      "explanation": "UMP 在写操作发生后开启计时器（默认 300 ms），窗口期内的读请求由 Proxy 强制转发至主库，窗口期外再均衡分发至主从库实现透明读写分离。"
+    },
+    {
+      "chapterId": "ch6",
+      "question": "在 UMP 云数据库系统架构中，负责“运行 Mnesia 存储系统元数据与路由表，并在主库故障时由 ZooKeeper 选主后协调主从切换”的组件，以及实现“多租户共享同一物理机进程级 CPU/内存/IOPS 隔离”的技术分别是？",
+      "options": [
+        "Agent 服务器；SSL 加密协议",
+        "Controller 服务器；Linux cgroup",
+        "LVS 调度器；IP 白名单机制",
+        "日志分析服务器；RRDtool 统计"
+      ],
+      "answerIndex": 1,
+      "explanation": "Controller 服务器依托 Mnesia 维护元数据与路由表并由 ZooKeeper 选出总管；物理机内多 MySQL 实例共存时采用 cgroup 限制进程组资源，而多用户共享同实例时在 Proxy 端限制 QPS。"
+    }
+  ]
+}

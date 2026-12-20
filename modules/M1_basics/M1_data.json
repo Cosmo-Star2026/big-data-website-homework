@@ -1,0 +1,493 @@
+{
+  "id": "M1",
+  "isPlaceholder": false,
+  "title": "基础与生态全景",
+  "summary": "围绕第三次信息化浪潮与大数据 4V 特征展开，系统建立大数据、云计算与物联网三位一体的技术坐标系，并深入剖析 Hadoop 开源生态系统的核心组件协同架构与集群部署实践。",
+  "infographic": "images/M1_infographic.svg",
+  "gallery": [],
+  "slides": [
+    {
+      "title": "第一篇：大数据概述与 Hadoop 分布式架构（第1–2章）",
+      "pdf": "M1_slides.pdf",
+      "pptx": "M1_slides.pptx"
+    }
+  ],
+  "aiMedia": [],
+  "chapters": [
+    {
+      "id": "ch1",
+      "name": "第1章 大数据概述",
+      "overview": "针对海量多源异构数据爆发带来的存储与分析挑战，阐述第三次信息化浪潮与数据产生方式变革，解析大数据 4V 特征、科学研究第四范式、四大计算模式及云数物协同架构。",
+      "keyPoints": [
+        {
+          "title": "第三次信息化浪潮",
+          "summary": "1980年PC、1995年互联网与2010年大数据、云计算、物联网构成三次浪潮；数据产生经历运营式、用户原创内容与感知式三个阶段。"
+        },
+        {
+          "title": "大数据四大核心特征",
+          "summary": "4V特征指数据量大（Volume，年增约50%）、类型繁多（Variety，非结构化约90%）、处理速度快（Velocity，秒级响应）与价值密度低（Value）。"
+        },
+        {
+          "title": "科学研究第四范式与思维转变",
+          "summary": "吉姆·格雷总结科研历经实验、理论、计算与数据密集型科学四范式；大数据推动思维转向全样而非抽样、效率而非精确、相关而非因果。"
+        },
+        {
+          "title": "关键技术栈与四大计算模式",
+          "summary": "大数据涵盖采集预处理、存储管理、处理分析与安全隐私层；计算模式分为批处理（MapReduce）、流计算（Flink）、图计算与查询分析。"
+        },
+        {
+          "title": "六层产业链与多行业典型应用",
+          "summary": "大数据广泛赋能制造、金融、交通、医疗与物流等行业；产业链由IT基础设施、数据源、数据管理、数据分析、数据平台与应用六层构成。"
+        },
+        {
+          "title": "云·数·物三位一体协同机制",
+          "summary": "云计算（IaaS/PaaS/SaaS）提供弹性算力与存储底座，物联网依托四层架构汇聚感知数据，大数据负责挖掘价值，三者融合共生。"
+        }
+      ]
+    },
+    {
+      "id": "ch2",
+      "name": "第2章 大数据处理架构Hadoop",
+      "overview": "针对单机系统难以应对 PB 级数据存储与处理的瓶颈，追溯 Hadoop 源自 Google 三大论文的开源演进史，剖析核心生态组件分工并掌握 Linux 下伪分布式集群部署。",
+      "keyPoints": [
+        {
+          "title": "谷歌三大论文渊源",
+          "summary": "源于 Apache Nutch，借鉴 Google 的 GFS、MapReduce 与 BigTable 论文开源实现 HDFS、MapReduce 与 HBase。"
+        },
+        {
+          "title": "核心特性与三代演进",
+          "summary": "具备高可靠、高效、高扩展、高容错与低成本特性；架构从 1.0 演进至引入 YARN 的 2.0，再到要求 JDK 1.8 与支持可擦除编码的 3.0。"
+        },
+        {
+          "title": "Hadoop 开源生态系统全景",
+          "summary": "以 HDFS 与 MapReduce 为核心，协同列式库 HBase、数仓 Hive、数据流 Pig、机器学习 Mahout、ZooKeeper、Flume 与 Sqoop。"
+        },
+        {
+          "title": "三种集群部署运行模式",
+          "summary": "单机模式使用本地文件系统适合调试；伪分布式在单机模拟多守护进程并启用 HDFS；完全分布式跨多节点部署，满足生产级海量计算。"
+        },
+        {
+          "title": "Linux 用户与 SSH 免密准备",
+          "summary": "创建 hadoop 用户并授权 sudo，使用 ssh-keygen 配置 SSH 无密码登录，安装 JDK 1.8 以上版本并在 ~/.bashrc 配置 JAVA_HOME。"
+        },
+        {
+          "title": "伪分布式 XML 配置与启停",
+          "summary": "配置 core-site.xml 与 hdfs-site.xml，经 hdfs namenode -format 格式化后用 start-dfs.sh 启动并访问 9870 端口。"
+        }
+      ]
+    }
+  ],
+  "stepDemos": [
+    {
+      "chapterId": "ch1",
+      "demoTitle": "大数据处理全流程与云·数·物协同演进",
+      "nodes": [
+        { "id": "iot", "label": "物联网与Web数据源", "x": 16, "y": 26 },
+        { "id": "etl", "label": "采集与预处理层", "x": 42, "y": 26 },
+        { "id": "cloud", "label": "云计算基础设施", "x": 42, "y": 74 },
+        { "id": "storage", "label": "分布式存储管理", "x": 68, "y": 26 },
+        { "id": "compute", "label": "四大计算模式引擎", "x": 68, "y": 74 },
+        { "id": "app", "label": "可视化与智能决策", "x": 86, "y": 50 }
+      ],
+      "edges": [
+        { "id": "e1", "from": "iot", "to": "etl", "label": "感知流与日志汇入" },
+        { "id": "e2", "from": "etl", "to": "storage", "label": "清洗集成后落盘" },
+        { "id": "e3", "from": "cloud", "to": "storage", "label": "提供弹性存储底座" },
+        { "id": "e4", "from": "cloud", "to": "compute", "label": "提供虚拟化算力池" },
+        { "id": "e5", "from": "storage", "to": "compute", "label": "供给多模异构数据集" },
+        { "id": "e6", "from": "compute", "to": "app", "label": "输出挖掘结果与洞见" }
+      ],
+      "steps": [
+        {
+          "stepTitle": "多源数据产生与自动感知接入",
+          "activeNodes": ["iot", "etl"],
+          "activeEdges": ["e1"],
+          "caption": "运营式系统、Web 2.0 用户原创内容与物联网传感器网络持续产生海量异构数据，经 Flume、Kafka 及 ETL 工具采集并完成去噪清洗与格式转换。"
+        },
+        {
+          "stepTitle": "云计算底座赋能分布式存储",
+          "activeNodes": ["etl", "cloud", "storage"],
+          "activeEdges": ["e2", "e3"],
+          "caption": "云计算通过虚拟化池化服务器与磁盘资源，支撑分布式文件系统、NoSQL 与云数据库高可靠地接管清洗后的结构化与非结构化海量数据。"
+        },
+        {
+          "stepTitle": "按场景匹配四大计算引擎",
+          "activeNodes": ["cloud", "storage", "compute"],
+          "activeEdges": ["e4", "e5"],
+          "caption": "依托云计算提供的分布式算力，系统按时效与数据结构分别调用批处理（MapReduce/Spark）、流计算（Flink）、图计算（Pregel）或交互式查询（Impala）引擎。"
+        },
+        {
+          "stepTitle": "相关规律挖掘与行业智能决策",
+          "activeNodes": ["compute", "app"],
+          "activeEdges": ["e6"],
+          "caption": "基于“全样而非抽样、效率而非精确、相关而非因果”的大数据思维输出秒级洞见与可视化视图，赋能医疗、金融、交通与智能制造等行业决策。"
+        }
+      ]
+    },
+    {
+      "chapterId": "ch2",
+      "demoTitle": "Hadoop 生态系统多组件协同流转演示",
+      "nodes": [
+        { "id": "source", "label": "业务库与系统日志", "x": 16, "y": 26 },
+        { "id": "ingest", "label": "Flume/Sqoop", "x": 42, "y": 26 },
+        { "id": "hdfs", "label": "HDFS 分布式存储", "x": 68, "y": 26 },
+        { "id": "zk", "label": "ZooKeeper 协调", "x": 38, "y": 74 },
+        { "id": "yarn", "label": "YARN 资源调度", "x": 68, "y": 74 },
+        { "id": "engine", "label": "MR / Hive 引擎", "x": 86, "y": 50 }
+      ],
+      "edges": [
+        { "id": "e1", "from": "source", "to": "ingest", "label": "日志采集与库表抽取" },
+        { "id": "e2", "from": "ingest", "to": "hdfs", "label": "分布式写入存储" },
+        { "id": "e3", "from": "hdfs", "to": "zk", "label": "状态同步与选主" },
+        { "id": "e4", "from": "zk", "to": "hdfs", "label": "配置与协调通知" },
+        { "id": "e5", "from": "engine", "to": "yarn", "label": "申请计算容器资源" },
+        { "id": "e6", "from": "yarn", "to": "engine", "label": "分配容器与任务调度" },
+        { "id": "e7", "from": "hdfs", "to": "engine", "label": "数据本地化分片读取" }
+      ],
+      "steps": [
+        {
+          "stepTitle": "异构数据源采集与关系库导入",
+          "activeNodes": ["source", "ingest"],
+          "activeEdges": ["e1"],
+          "caption": "Flume 持续采集并聚合分布式服务器日志，Sqoop 基于 JDBC 从 MySQL、Oracle 等关系数据库批量或增量抽取结构化业务数据。"
+        },
+        {
+          "stepTitle": "HDFS 可靠落盘与 ZooKeeper 协同",
+          "activeNodes": ["ingest", "hdfs", "zk"],
+          "activeEdges": ["e2", "e3", "e4"],
+          "caption": "采集数据以大块冗余副本方式存入 HDFS；ZooKeeper 提供分布式锁、统一命名与状态同步服务，协同保障集群主备高可用与配置一致。"
+        },
+        {
+          "stepTitle": "YARN 统一集群资源协商分配",
+          "activeNodes": ["yarn", "engine"],
+          "activeEdges": ["e5", "e6"],
+          "caption": "MapReduce、Hive（将 HiveQL 转为任务）或 Pig 等计算任务向 YARN 申请计算资源，由 YARN 统筹调度集群 CPU 与内存容器。"
+        },
+        {
+          "stepTitle": "数据本地化并行计算与列式读写",
+          "activeNodes": ["hdfs", "yarn", "engine"],
+          "activeEdges": ["e6", "e7"],
+          "caption": "遵循“移动计算比移动数据更经济”的原则，计算任务就近读取 HDFS 数据块完成并行分析，HBase 则依托 HDFS 支撑实时随机读写。"
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "chapterId": "ch1",
+      "title": "大数据 vs 云计算 vs 物联网 核心定位对比",
+      "dimensions": [
+        "核心技术定位",
+        "解决的关键问题",
+        "典型代表技术",
+        "在信息化体系中的角色",
+        "三者协同关系"
+      ],
+      "items": [
+        {
+          "name": "大数据 (Big Data)",
+          "values": [
+            "海量多源异构数据的存储、处理与价值挖掘",
+            "如何在合理时间内从低价值密度数据中提炼规律与辅助决策",
+            "Hadoop、Spark、Flink、HBase、数据仓库与机器学习",
+            "业务洞察中枢与智能决策大脑",
+            "依托云计算弹性算力处理物联网与互联网汇聚的海量数据"
+          ]
+        },
+        {
+          "name": "云计算 (Cloud Computing)",
+          "values": [
+            "硬件计算、存储与网络资源的虚拟化池化与按需供给",
+            "消除软硬件孤岛，实现高弹性、低成本的 IT 基础设施服务化",
+            "虚拟化、Docker 容器、IaaS/PaaS/SaaS、GFS/MapReduce",
+            "分布式弹性算力与存储底座",
+            "为大数据集群与物联网云平台提供底层弹性计算和存储支撑"
+          ]
+        },
+        {
+          "name": "物联网 (IoT)",
+          "values": [
+            "物理世界万物互联、状态实时感知与信息传输",
+            "打通物理实体与数字空间的数据采集与远程控制闭环",
+            "二维码、RFID、传感器网络、4G/5G 通信与边缘网关",
+            "全域实时数据感知触角",
+            "持续自动产生高密度感知流数据，构成大数据的重要数据源头"
+          ]
+        }
+      ]
+    },
+    {
+      "chapterId": "ch1",
+      "title": "四大类大数据计算模式与代表产品对比",
+      "dimensions": [
+        "核心解决的问题",
+        "数据时效与形态",
+        "代表技术产品",
+        "典型应用场景"
+      ],
+      "items": [
+        {
+          "name": "批处理计算",
+          "values": [
+            "针对大规模静态数据集的离线批量并行运算",
+            "TB/PB 级离线全量数据，吞吐优先、延迟较高",
+            "MapReduce、Spark 等",
+            "全量日志统计、数据仓库 ETL、离线模型训练"
+          ]
+        },
+        {
+          "name": "流计算",
+          "values": [
+            "针对连续到达动态数据流的低延迟实时计算",
+            "时间与数量上无限的动态流数据，要求秒级响应",
+            "Flink、Storm、Yahoo! S4、Spark Streaming 等",
+            "实时风控告警、交通路况监控、在线推荐更新"
+          ]
+        },
+        {
+          "name": "图计算",
+          "values": [
+            "针对大规模稀疏图结构数据的多轮迭代计算",
+            "顶点与边构成的大规模图模型，细粒度强关联",
+            "Pregel、GraphX、Flink Gelly、Giraph、PowerGraph",
+            "PageRank 网页排序、社交网络挖掘、最短路径遍历"
+          ]
+        },
+        {
+          "name": "查询分析计算",
+          "values": [
+            "超大规模数据集的存储管理与交互式即席查询",
+            "PB 级嵌套或列式结构表，要求数秒内聚合返回",
+            "Google Dremel、Cloudera Impala、Hive、Cassandra",
+            "商业智能报表、海量历史明细即席 SQL 检索"
+          ]
+        }
+      ]
+    },
+    {
+      "chapterId": "ch2",
+      "title": "Hadoop 三种集群部署运行模式对比",
+      "dimensions": [
+        "部署节点规模",
+        "底层存储系统",
+        "守护进程形态",
+        "典型适用场景"
+      ],
+      "items": [
+        {
+          "name": "单机模式 (Standalone)",
+          "values": [
+            "单台物理机或虚拟机",
+            "直接使用本地文件系统，不启用 HDFS",
+            "仅作为单个 Java 进程运行，无 HDFS/YARN 守护进程",
+            "本地开发编写与快速调试 MapReduce 程序逻辑"
+          ]
+        },
+        {
+          "name": "伪分布式模式 (Pseudo-Distributed)",
+          "values": [
+            "单台主机模拟分布式集群（仅 1 个节点）",
+            "启用分布式文件系统 HDFS（副本数通常设为 1）",
+            "同一主机运行 NameNode、DataNode、SecondaryNameNode 等独立进程",
+            "单机教学实验、验证 Hadoop 配置与 Shell 命令操作"
+          ]
+        },
+        {
+          "name": "完全分布式模式 (Fully Distributed)",
+          "values": [
+            "多台服务器（或同一主机上的多个独立 Linux 虚拟机）",
+            "跨多台节点分布存储的 HDFS 多副本集群",
+            "NameNode 与各节点 DataNode 等守护进程分散部署于不同主机",
+            "企业级生产环境与大规模海量数据并行存储计算"
+          ]
+        }
+      ]
+    },
+    {
+      "chapterId": "ch2",
+      "title": "Hadoop 生态系统核心组件职责分工对比",
+      "dimensions": [
+        "所属架构层次",
+        "技术渊源 / 核心模型",
+        "核心职责定位"
+      ],
+      "items": [
+        {
+          "name": "HDFS",
+          "values": [
+            "分布式存储层",
+            "Google GFS 开源实现，一次写入、多次读取流式模型",
+            "在廉价服务器集群上提供高容错、高吞吐的超大文件存储"
+          ]
+        },
+        {
+          "name": "HBase",
+          "values": [
+            "分布式数据库层",
+            "Google BigTable 开源实现，基于列的稀疏多维映射",
+            "构建于 HDFS 之上，支撑非结构化海量数据的实时随机读写"
+          ]
+        },
+        {
+          "name": "MapReduce",
+          "values": [
+            "分布式批处理层",
+            "Google MapReduce 开源实现，分而治之 Map/Reduce 抽象",
+            "面向 TB 级以上大规模数据集的离线并行计算编程框架"
+          ]
+        },
+        {
+          "name": "Hive / Pig",
+          "values": [
+            "高层查询与数据流层",
+            "类 SQL 语言 HiveQL / 过程式数据流脚本语言",
+            "将高层声明或脚本自动转换为 MapReduce 任务，降低编程门槛"
+          ]
+        },
+        {
+          "name": "ZooKeeper",
+          "values": [
+            "分布式协调层",
+            "Google Chubby 开源实现，类文件树形 znode 数据模型",
+            "提供分布式锁、统一命名、状态同步与集群配置管理服务"
+          ]
+        },
+        {
+          "name": "Flume / Sqoop",
+          "values": [
+            "数据采集与迁移层",
+            "分布式日志聚合传输 / 基于 JDBC 的 SQL-to-Hadoop 工具",
+            "分别负责海量实时日志汇聚及关系数据库与 Hadoop 双向导数"
+          ]
+        }
+      ]
+    }
+  ],
+  "labs": [
+    {
+      "chapterId": "ch2",
+      "labId": "实验1",
+      "title": "熟悉常用的Linux操作和Hadoop操作",
+      "goal": "掌握 Ubuntu 下 hadoop 用户权限、SSH 无密码登录与 JDK 1.8 环境变量配置，完成 Hadoop 3.1.3 伪分布式 XML 核心参数设置、NameNode 格式化、HDFS 启停及常用文件操作。",
+      "commands": [
+        "# 1. 配置本机 SSH 无密码登录（须先安装 openssh-server）",
+        "ssh-keygen -t rsa",
+        "cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys",
+        "# 2. 修改 ~/.bashrc 配置 JDK 1.8 并使其生效",
+        "export JAVA_HOME=/usr/lib/jvm/jdk1.8.0_162 && source ~/.bashrc",
+        "# 3. 核对 core-site.xml (fs.defaultFS=hdfs://localhost:9000) 与 hdfs-site.xml (dfs.replication=1) 后格式化",
+        "cd /usr/local/hadoop && ./bin/hdfs namenode -format",
+        "# 4. 启动 HDFS、核验守护进程（Web UI 为 http://localhost:9870）",
+        "./sbin/start-dfs.sh",
+        "jps",
+        "# 5. 在 HDFS 创建目录、上传文件、运行 Grep 示例并验证实验文件操作",
+        "./bin/hdfs dfs -mkdir -p /user/hadoop",
+        "./bin/hdfs dfs -mkdir input",
+        "./bin/hdfs dfs -put ./etc/hadoop/*.xml input",
+        "./bin/hadoop jar /usr/local/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.1.3.jar grep input output 'dfs[a-z.]+'",
+        "./bin/hdfs dfs -cat output/*",
+        "./bin/hdfs dfs -rm -r output",
+        "# 6. 关闭 HDFS 守护进程",
+        "./sbin/stop-dfs.sh"
+      ]
+    }
+  ],
+  "quizzes": [
+    {
+      "chapterId": "ch1",
+      "question": "在大数据经典的“4V”特征中，哪一项特征直接揭示了“监控视频连续录制数十小时，但真正具有破案价值的关键画面可能仅有几秒钟”这一现象？",
+      "options": [
+        "Volume（数据体量巨大）",
+        "Variety（数据类型繁多）",
+        "Velocity（处理速度要求高）",
+        "Value（价值密度低）"
+      ],
+      "answerIndex": 3,
+      "explanation": "大数据总体商业与科研价值高，但单位数据的价值密度较低（Value），必须通过高效的分布式筛选与挖掘才能从海量冗余中提炼关键信息。"
+    },
+    {
+      "chapterId": "ch1",
+      "question": "图灵奖得主吉姆·格雷（Jim Gray）提出的科学研究“第四范式”指的是以下哪一种范式？",
+      "options": [
+        "以经验观察为主的实验科学范式",
+        "以数学方程推演为主的理论科学范式",
+        "以超算仿真模拟为主的计算科学范式",
+        "以海量数据挖掘与关联探索为核心的数据密集型科学发现"
+      ],
+      "answerIndex": 3,
+      "explanation": "第四范式即“数据密集型科学发现”，计算机不再仅用于仿真验证已知公式，而是先有海量数据，再通过计算从中发现未知规律与理论。"
+    },
+    {
+      "chapterId": "ch1",
+      "question": "维克托·迈尔·舍恩伯格在《大数据时代》中指出，大数据时代带来了思维方式的三种深刻转变，下列哪一项表述准确？",
+      "options": [
+        "抽样而非全样、精确而非效率、因果而非相关",
+        "全样而非抽样、效率而非精确、相关而非因果",
+        "全样而非抽样、精确而非效率、因果而非相关",
+        "抽样而非全样、效率而非精确、相关而非因果"
+      ],
+      "answerIndex": 1,
+      "explanation": "借助分布式存储与并行计算，大数据分析可直接处理全集数据（避免抽样误差放大），更看重秒级响应效率以及数据间的相关性而非追问因果机理。"
+    },
+    {
+      "chapterId": "ch1",
+      "question": "针对社交网络、传染病传播路径等由顶点与边构成的稀疏结构数据，最适合选用的大数据计算模式及其代表框架是？",
+      "options": [
+        "图计算模式，如 Google Pregel、Spark GraphX",
+        "流计算模式，如 Apache Storm、Yahoo! S4",
+        "批处理计算模式，如单输入粗粒度的 MapReduce",
+        "查询分析计算模式，如 Google Dremel、Impala"
+      ],
+      "answerIndex": 0,
+      "explanation": "MapReduce 在表达多迭代、稀疏结构与细粒度图数据时效率较低；大规模图计算需采用 Pregel、GraphX、Flink Gelly 等专用图计算框架。"
+    },
+    {
+      "chapterId": "ch2",
+      "question": "Hadoop 生态核心组件 HDFS、MapReduce 与 HBase 的设计思想分别源自 Google 发布的哪三篇奠基性论文？",
+      "options": [
+        "GFS、BigTable、Chubby",
+        "GFS、MapReduce、BigTable",
+        "Dremel、Pregel、BigTable",
+        "GFS、MapReduce、Dremel"
+      ],
+      "answerIndex": 1,
+      "explanation": "Google 发布的 GFS、MapReduce 与 BigTable 三篇论文直接催生了开源生态中的 HDFS、Hadoop MapReduce 与 HBase；Chubby 则对应 ZooKeeper。"
+    },
+    {
+      "chapterId": "ch2",
+      "question": "与 Hadoop 2.0 相比，Apache Hadoop 3.0 在基础运行环境与存储特性上引入了哪项关键变化？",
+      "options": [
+        "最低 JDK 版本依赖降至 JDK 1.6，并移除 YARN",
+        "仅支持单机本地运行，取消了 HDFS 冗余机制",
+        "最低 JDK 版本要求提升至 JDK 1.8，并引入 HDFS 可擦除编码与多名称节点支持",
+        "放弃 Java 语言重构为纯 C++ 实现，不再支持 Linux"
+      ],
+      "answerIndex": 2,
+      "explanation": "因 JDK 1.7 停止更新，Hadoop 3.0 将最低依赖提升至 JDK 1.8，并新增 HDFS 可擦除编码、多 NameNode 支持、任务级本地优化及基于 cgroup 的隔离等特性。"
+    },
+    {
+      "chapterId": "ch2",
+      "question": "在 Hadoop 生态系统中，专门用于实现关系数据库（如 MySQL、Oracle）与 Hadoop（HDFS/HBase/Hive）之间高效批量双向数据迁移的组件是？",
+      "options": [
+        "Flume",
+        "ZooKeeper",
+        "Sqoop",
+        "Pig"
+      ],
+      "answerIndex": 2,
+      "explanation": "Sqoop（SQL-to-Hadoop）通过 JDBC 接口在关系数据库与 Hadoop 之间导入导出数据并支持增量更新；Flume 专用于海量日志采集，ZooKeeper 负责分布式协调。"
+    },
+    {
+      "chapterId": "ch2",
+      "question": "在 Hadoop 3.1.3 伪分布式部署实践中，通过 ./sbin/start-dfs.sh 成功启动 HDFS 后，执行 jps 命令正常情况下应看到的三个 HDFS 核心守护进程与 Web UI 监控端口分别是？",
+      "options": [
+        "NameNode、DataNode、SecondaryNameNode，Web 端口 9870",
+        "ResourceManager、NodeManager、JobTracker，Web 端口 8088",
+        "NameNode、TaskTracker、DataNode，Web 端口 50070",
+        "Master、RegionServer、QuorumPeerMain，Web 端口 16010"
+      ],
+      "answerIndex": 0,
+      "explanation": "Hadoop 3.x 启动 HDFS 后通过 jps 可看到 NameNode、DataNode 与 SecondaryNameNode 三个守护进程，默认 NameNode Web 管理页面端口由 2.x 的 50070 变更为 9870。"
+    }
+  ]
+}

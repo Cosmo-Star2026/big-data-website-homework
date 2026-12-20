@@ -1,0 +1,532 @@
+{
+  "id": "M4",
+  "isPlaceholder": false,
+  "title": "实时流、图计算与可视化",
+  "summary": "聚焦高时效动态流数据、大规模图结构与可视化认知呈现：系统讲解流计算架构（Storm 与 Spark Streaming）、批流统一引擎 Flink、基于 BSP 模型的图计算框架 Pregel，以及数据可视化工具与分析实践。",
+  "infographic": "images/M4_infographic.svg",
+  "gallery": [],
+  "slides": [
+    {
+      "title": "第三篇（下）：流计算、Apache Flink、图计算与数据可视化",
+      "pdf": "M4_slides.pdf",
+      "pptx": "M4_slides.pptx"
+    }
+  ],
+  "aiMedia": [],
+  "chapters": [
+    {
+      "id": "ch11",
+      "name": "第11章 流计算",
+      "overview": "针对持续到达的动态流数据难以用传统批处理满足实时响应的问题，阐明流计算特征、三阶段处理流程、Storm 拓扑元组模型及 Spark Streaming 微批处理机制。",
+      "keyPoints": [
+        {
+          "title": "流数据特征与实时计算",
+          "summary": "流数据具有持续快速到达、潜在无穷、顺序可控性差等特征，价值随时间流逝而降低；传统关系数据库与 MapReduce 离线批处理均无法满足秒级至毫秒级实时响应需求。"
+        },
+        {
+          "title": "流计算三阶段处理流程",
+          "summary": "流计算涵盖数据实时采集（Agent、Collector 与 Store 三层架构）、流处理引擎持续内存计算，以及实时查询服务主动向用户推送结果三个核心阶段。"
+        },
+        {
+          "title": "Storm 拓扑与元组抽象模型",
+          "summary": "Storm 将流数据抽象为无限 Tuple 序列，由 Spout 注入并经 Bolt 构成 Topology，支持 Shuffle 与 Fields 等 6 种分组路由。"
+        },
+        {
+          "title": "Storm 主从架构与无状态容错",
+          "summary": "Storm 采用 Master-Worker 架构，Nimbus 分发任务、Supervisor 启停进程；二者均快速失败且无状态，依赖 ZooKeeper 协调恢复。"
+        },
+        {
+          "title": "Spark Streaming 微批离散流",
+          "summary": "以固定时间片（通常 0.5 至 2 秒）将输入流切分为离散化数据流 DStream 并转换为 RDD 序列执行，兼容批流逻辑与 RDD 容错，但难以达到毫秒级延迟。"
+        }
+      ]
+    },
+    {
+      "id": "ch12",
+      "name": "第12章 Flink",
+      "overview": "为解决传统中心化数据库过载与 Lambda 架构双套引擎运维复杂的问题，系统解析新一代流处理引擎 Flink 的批流一体特性、三层技术栈、主从架构及编程实践。",
+      "keyPoints": [
+        {
+          "title": "流处理架构与批流一体",
+          "summary": "以共享消息队列和有状态流处理层替代集中式事务数据库，将有界批数据视作无界流的特殊子集，实现流批统一引擎并消除 Lambda 架构的多系统运维开销。"
+        },
+        {
+          "title": "高吞吐低延迟与窗口状态",
+          "summary": "实现 Google Dataflow 模型，兼具毫秒级延迟与高吞吐；提供时间与计数驱动的翻滚、滚动及会话窗口，并支持有状态计算与精确一次（Exactly-Once）容错。"
+        },
+        {
+          "title": "独立内存管理与增量迭代",
+          "summary": "Flink 通过二进制序列化自主管理 JVM 内存以规避垃圾回收导致的停顿与溢出；同时支持增量迭代优化，仅聚焦热点变化数据重算从而缩减后续迭代规模。"
+        },
+        {
+          "title": "三层技术栈与主从执行架构",
+          "summary": "技术栈分物理部署层、Runtime 核心层与 API&Libraries 层；运行时由 JobManager 协调资源并向 TaskManager 分发任务。"
+        },
+        {
+          "title": "四级分层编程模型抽象",
+          "summary": "提供从底层有状态数据流、核心 DataStream/DataSet API、关系 Table API 到最高层 SQL 接口的四级统一编程抽象。"
+        },
+        {
+          "title": "三大典型应用与检查点机制",
+          "summary": "涵盖事件驱动型应用（本地状态访问、异步增量检查点与保存点 Savepoint 升级）、批量与连续流式数据分析应用，以及低延迟持续数据流水线应用。"
+        }
+      ]
+    },
+    {
+      "id": "ch13",
+      "name": "第13章 图计算",
+      "overview": "针对大规模图数据存在内存局部性差、单机受限及 MapReduce 多轮落盘迭代低效的问题，深入讲解 BSP 同步并行模型、Pregel 顶点编程架构及 PageRank 对比。",
+      "keyPoints": [
+        {
+          "title": "图计算痛点与BSP模型",
+          "summary": "通用图计算软件分为实时图数据库与基于消息传递的并行批引擎；后者基于 BSP 整体同步并行模型，每个超步依次包含局部计算、消息通信与栅栏同步三组件。"
+        },
+        {
+          "title": "顶点中心超步迭代模型",
+          "summary": "采用以顶点为中心的纯消息传递模型，各顶点在超步中并行执行 Compute() 读取上一超步消息并更新状态，无需计算时调用 VoteToHalt() 转为非活跃态。"
+        },
+        {
+          "title": "Combiner与Aggregator协同",
+          "summary": "对于满足交换律与结合律的操作，可启用 Combiner 在发送前合并发往同顶点的消息以降低通信开销，并利用 Aggregator 在超步间完成全图局部归约与全局协同。"
+        },
+        {
+          "title": "拓扑冲突处理与主从容错机制",
+          "summary": "图拓扑修改遵循先删边后删点、先加点后加边的局部有序原则并支持自定义 Handler；Master 按哈希取模划分分区，通过 Ping 心跳与超步检查点恢复失效分区。"
+        },
+        {
+          "title": "PageRank在Pregel与MR对比",
+          "summary": "在 PageRank（0.15/N+0.85*sum）迭代中，MapReduce 将图视作键值对每轮传递整图链接产生大量 I/O，而 Pregel 驻留内存按顶点超步高效收敛。"
+        }
+      ]
+    },
+    {
+      "id": "ch14",
+      "name": "第14章 数据可视化",
+      "overview": "面对海量多维数据超出人类直接认知与快速决策能力的问题，介绍数据可视化的基本概念、四大核心作用、五大类主流工具矩阵及典型交互分析案例。",
+      "keyPoints": [
+        {
+          "title": "数据可视化概念与演进",
+          "summary": "将数据项映射为单个图元素并呈现多维属性值，从 1854 年霍乱地图、南丁格尔鸡冠花图演进至计算机图形学与大数据时代，助力高效洞察数据内在规律。"
+        },
+        {
+          "title": "大数据可视化的四大作用",
+          "summary": "承担实时观测跟踪动态参数、引导用户通过调整设置参与交互探索分析、借助关系图谱辅助理解复杂关联，以及以直观图表新闻增强数据吸引力四大职能。"
+        },
+        {
+          "title": "入门与信息图表可视化工具",
+          "summary": "入门工具以 Excel 为代表；信息图表工具包括在线制图接口 Google Chart API、支持复杂网页交互的 D3 库，以及拖拽式 BI 工具 Tableau 与大数据魔镜。"
+        },
+        {
+          "title": "地图时间线与高级分析工具",
+          "summary": "地图呈现选用 Fusion Tables 与 Leaflet；时序串联依托 Timetoast 与 Xtimeline；统计与图谱分析采用 R、Weka 与 Gephi。"
+        },
+        {
+          "title": "人机交互闭环与典型应用案例",
+          "summary": "遵循“数据—可视化—感知认知—设置探索”交互分析闭环，已广泛应用于全球实时攻击态势图、互联网网站关联地图、编程语言影响力网络与 3D 路由追踪。"
+        }
+      ]
+    }
+  ],
+  "stepDemos": [
+    {
+      "chapterId": "ch12",
+      "demoTitle": "Flink 作业调度与流式检查点容错机制",
+      "nodes": [
+        { "id": "client", "label": "Job Client", "x": 16, "y": 24 },
+        { "id": "jm", "label": "JobManager", "x": 46, "y": 24 },
+        { "id": "tm", "label": "TaskManager", "x": 80, "y": 24 },
+        { "id": "source", "label": "消息队列数据源", "x": 24, "y": 74 },
+        { "id": "state", "label": "远程持久化检查点", "x": 80, "y": 74 }
+      ],
+      "edges": [
+        { "id": "e1", "from": "client", "to": "jm", "label": "1.提交Flink作业" },
+        { "id": "e2", "from": "jm", "to": "tm", "label": "2.分配资源与任务" },
+        { "id": "e3", "from": "source", "to": "tm", "label": "3.流入实时事件流" },
+        { "id": "e4", "from": "tm", "to": "jm", "label": "4.回报状态变更" },
+        { "id": "e5", "from": "tm", "to": "state", "label": "5.异步写检查点" },
+        { "id": "e6", "from": "jm", "to": "client", "label": "6.返回执行结果" }
+      ],
+      "steps": [
+        {
+          "stepTitle": "客户端提交 Flink 作业至 JobManager",
+          "activeNodes": ["client", "jm"],
+          "activeEdges": ["e1"],
+          "caption": "应用程序首先提交至 Job Client，随后由 Job Client 将作业提交给作为 Master 节点的 JobManager 统筹执行。"
+        },
+        {
+          "stepTitle": "JobManager 分配资源并向 TaskManager 下发任务",
+          "activeNodes": ["jm", "tm"],
+          "activeEdges": ["e2"],
+          "caption": "JobManager 负责协调所需计算资源并将具体算子任务分发给作为 Slave 节点的各个 TaskManager。"
+        },
+        {
+          "stepTitle": "TaskManager 订阅事件流并执行本地有状态计算",
+          "activeNodes": ["source", "tm"],
+          "activeEdges": ["e3"],
+          "caption": "TaskManager 启动执行线程，从消息队列持续读取事件流并在本地内存维护中间状态，避免频繁远程查询事务数据库。"
+        },
+        {
+          "stepTitle": "周期异步写入检查点并向主节点回报状态",
+          "activeNodes": ["tm", "state", "jm"],
+          "activeEdges": ["e5", "e4"],
+          "caption": "TaskManager 以异步增量方式周期性将一致性状态快照写入远程持久化存储（检查点），同时向 JobManager 报告任务状态变更。"
+        },
+        {
+          "stepTitle": "保障精确一次语义并向客户端反馈结果",
+          "activeNodes": ["tm", "jm", "client"],
+          "activeEdges": ["e4", "e6"],
+          "caption": "故障发生时可依据检查点恢复到一致状态并实现精确一次容错；作业结果最终持续输出或返回给 Job Client。"
+        }
+      ]
+    },
+    {
+      "chapterId": "ch13",
+      "demoTitle": "Pregel 基于 BSP 模型的超步迭代与容错流程",
+      "nodes": [
+        { "id": "master", "label": "Master 协调节点", "x": 50, "y": 20 },
+        { "id": "w1", "label": "Worker 1 分区", "x": 20, "y": 52 },
+        { "id": "w2", "label": "Worker 2 分区", "x": 80, "y": 52 },
+        { "id": "ckpt", "label": "持久化检查点", "x": 50, "y": 82 }
+      ],
+      "edges": [
+        { "id": "p1", "from": "master", "to": "w1", "label": "划分分区与指令" },
+        { "id": "p2", "from": "master", "to": "w2", "label": "下发超步指令" },
+        { "id": "p3", "from": "w1", "to": "w2", "label": "异步批量发消息" },
+        { "id": "p4", "from": "w2", "to": "w1", "label": "跨分区投递消息" },
+        { "id": "p5", "from": "w1", "to": "master", "label": "栅栏同步汇报" },
+        { "id": "p6", "from": "w2", "to": "master", "label": "汇报活跃顶点数" },
+        { "id": "p7", "from": "w1", "to": "ckpt", "label": "超步初写检查点" },
+        { "id": "p8", "from": "ckpt", "to": "w2", "label": "加载检查点恢复" }
+      ],
+      "steps": [
+        {
+          "stepTitle": "Master 按顶点哈希划分图分区并启动超步",
+          "activeNodes": ["master", "w1", "w2"],
+          "activeEdges": ["p1", "p2"],
+          "caption": "Master 通过默认函数 hash(ID) mod N 将大图划分为多个分区分配给各 Worker，加载输入后所有顶点置为活跃状态并启动超步。"
+        },
+        {
+          "stepTitle": "超步开始时保存分区检查点以支持故障回滚",
+          "activeNodes": ["w1", "w2", "ckpt"],
+          "activeEdges": ["p7"],
+          "caption": "在超步开始阶段，Master 通知各 Worker 将所辖分区的顶点值、边值及接收到的消息写入持久化存储作为检查点。"
+        },
+        {
+          "stepTitle": "活跃顶点并行执行 Compute() 并异步传递消息",
+          "activeNodes": ["w1", "w2"],
+          "activeEdges": ["p3", "p4"],
+          "caption": "各分区为活跃顶点并行调用 Compute() 处理上一超步消息，在本地 Combiner 可选合并后将新消息异步批量发送至目标顶点，供下一超步读取。"
+        },
+        {
+          "stepTitle": "全局栅栏同步并汇总下一超步活跃顶点数量",
+          "activeNodes": ["w1", "w2", "master"],
+          "activeEdges": ["p5", "p6"],
+          "caption": "所有计算与消息发送在本超步栅栏同步前结束，Worker 向 Master 报告下一超步仍活跃的顶点数；若全图皆非活跃且无在途消息则计算终止。"
+        },
+        {
+          "stepTitle": "心跳检测失效节点并基于检查点恢复计算",
+          "activeNodes": ["master", "ckpt", "w2"],
+          "activeEdges": ["p2", "p8"],
+          "caption": "Master 周期性发送 Ping 检测 Worker 存活；若某 Worker 失效，Master 将其分区重分配给正常 Worker 并从最近超步检查点重新加载恢复。"
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "chapterId": "ch11",
+      "title": "批量计算与实时流计算模式对比",
+      "dimensions": [
+        "处理数据对象",
+        "数据到达特征",
+        "响应时延要求",
+        "数据存储策略",
+        "典型应用场景"
+      ],
+      "items": [
+        {
+          "name": "批量计算 (MapReduce)",
+          "values": [
+            "静态历史全量数据（数据仓库或 HDFS 归档）",
+            "数据预先存储到位后再启动批量作业处理",
+            "分钟级至小时级，重视总体数据吞吐量",
+            "先落盘持久化存储，再经离线计算分析",
+            "数据仓库周期性报表、离线全量统计分析"
+          ]
+        },
+        {
+          "name": "实时流计算 (Storm / Flink)",
+          "values": [
+            "持续到达的无界动态流数据（数据流元组或事件）",
+            "数据快速持续到达且顺序不可控，边到达边处理",
+            "秒级乃至毫秒级实时响应，强调低处理时延",
+            "不过分关注全量存储，处理后可入库或直接丢弃",
+            "实时交通导航调度、电商促销实时监控、点击流推荐"
+          ]
+        }
+      ]
+    },
+    {
+      "chapterId": "ch12",
+      "title": "主流流计算框架对比：Storm vs Spark Streaming vs Flink",
+      "dimensions": [
+        "核心执行模型",
+        "处理延迟",
+        "吞吐能力",
+        "状态与容错语义",
+        "批流统一能力",
+        "典型技术定位"
+      ],
+      "items": [
+        {
+          "name": "Apache Storm",
+          "values": [
+            "原生逐条事件驱动（Spout 与 Bolt 组成 Topology）",
+            "毫秒级极低延迟",
+            "单条处理模型下总体吞吐量相对受限",
+            "默认无状态计算，支持至少一次（At-Least-Once）消息可靠性",
+            "专注实时流计算，缺乏原生统一批处理能力",
+            "早期开源分布式实时流计算基准框架"
+          ]
+        },
+        {
+          "name": "Spark Streaming",
+          "values": [
+            "微批处理模型（按 0.5~2 秒时间片切分为 DStream/RDD 序列）",
+            "秒级至亚秒级，难以达到毫秒级响应",
+            "依托 Spark 引擎具备高吞吐能力",
+            "借助 RDD 血统与批调度实现精确一次容错",
+            "以批模拟流，便于历史静态数据与实时流数据联合分析",
+            "与 Spark 批处理及交互查询紧耦合的准实时流处理组件"
+          ]
+        },
+        {
+          "name": "Apache Flink",
+          "values": [
+            "原生流处理驱动（基于 Google Dataflow 分布式数据流模型）",
+            "毫秒级低延迟",
+            "兼具高吞吐量与独立内存管理高性能",
+            "支持精密有状态计算、事件时间、检查点与精确一次（Exactly-Once）容错",
+            "批流一体，将批处理视作流处理的特殊子集（DataStream/DataSet/SQL）",
+            "面向事件驱动、连续分析与数据流水线的新一代统一引擎"
+          ]
+        }
+      ]
+    },
+    {
+      "chapterId": "ch13",
+      "title": "大规模图计算实现对比：Pregel vs MapReduce（以 PageRank 为例）",
+      "dimensions": [
+        "数据抽象对象",
+        "迭代控制粒度",
+        "状态与拓扑传输开销",
+        "适用图计算特征"
+      ],
+      "items": [
+        {
+          "name": "MapReduce 实现",
+          "values": [
+            "将网页与链接关系抽象为 <URL, <PR, url_list>> 键值对",
+            "按批量作业任务级循环控制，每轮重启 Map 与 Reduce 阶段",
+            "每轮迭代均需通过网络与磁盘传递整张静态图链接关系，产生大量序列化与 I/O 开销",
+            "面向全量静态批处理，多轮迭代细粒度图算法效率偏低"
+          ]
+        },
+        {
+          "name": "Google Pregel 实现",
+          "values": [
+            "将网络直接视作有向连通图，围绕顶点及其出射边建模",
+            "将计算细化到单个顶点，在顶点 Compute() 内通过超步与 VoteToHalt() 控制迭代",
+            "图拓扑驻留 Worker 内存，各超步仅沿着出射边异步批量传递精简的 PR 贡献消息",
+            "专为多迭代、稀疏结构与细粒度消息传递的大规模图计算设计"
+          ]
+        }
+      ]
+    },
+    {
+      "chapterId": "ch14",
+      "title": "五大类大数据可视化工具特性对比",
+      "dimensions": [
+        "代表性工具",
+        "核心适用场景",
+        "主要优势特点"
+      ],
+      "items": [
+        {
+          "name": "入门级工具",
+          "values": [
+            "Microsoft Excel",
+            "日常统计表格整理与基础折线、柱状、饼状图制作",
+            "普及度高、上手门槛低，但样式与色彩定制相对有限"
+          ]
+        },
+        {
+          "name": "信息图表与自助 BI 工具",
+          "values": [
+            "Google Chart API、D3、Tableau、大数据魔镜",
+            "网页交互图表渲染、企业日常报表与拖曳式商业智能看板",
+            "支持 Voronoi 图与词云等丰富图表，兼顾编程灵活度与拖曳分析效率"
+          ]
+        },
+        {
+          "name": "地图与时间线工具",
+          "values": [
+            "Google Fusion Tables、Modest Maps、Leaflet；Timetoast、Xtimeline",
+            "地理空间区域分布展示与按时间轴串联的多维历史事件演变",
+            "轻量易嵌入网页与移动端，直观揭示空间聚类与时间演化脉络"
+          ]
+        },
+        {
+          "name": "高级分析与图谱工具",
+          "values": [
+            "R、Weka、Gephi",
+            "大数据集统计建模、机器学习挖掘结果呈现与社交图谱关系可视化",
+            "统计与图网络算法能力强大，适合深度科研与复杂网络结构洞察"
+          ]
+        }
+      ]
+    }
+  ],
+  "labs": [
+    {
+      "chapterId": "ch12",
+      "labId": "实验8",
+      "title": "Flink初级编程实践",
+      "goal": "在 Ubuntu 环境中启动 Flink 本地集群并校验进程状态，运行批处理 WordCount 样例，使用 Netcat 模拟实时单词流完成流式词频统计，并通过 Maven 编译打包自定义 Flink 工程提交运行。",
+      "commands": [
+        "# 1. 启动 Flink 集群并检查 JobManager / TaskManager 进程",
+        "/usr/local/flink/bin/start-cluster.sh",
+        "jps",
+        "# 2. 提交批处理 WordCount 与 Socket 流式词频统计作业",
+        "/usr/local/flink/bin/flink run /usr/local/flink/examples/batch/WordCount.jar",
+        "nc -lk 9999",
+        "/usr/local/flink/bin/flink run /usr/local/flink/examples/streaming/SocketWindowWordCount.jar --hostname localhost --port 9999",
+        "# 3. 使用 Maven 打包并提交自定义 WordCount JAR",
+        "/usr/local/maven/bin/mvn -f ~/flinkapp/pom.xml package",
+        "/usr/local/flink/bin/flink run --class cn.edu.xmu.WordCount ~/flinkapp/target/simple-project-1.0.jar"
+      ]
+    }
+  ],
+  "quizzes": [
+    {
+      "chapterId": "ch11",
+      "question": "流计算之所以强调对新到达事件立即执行内存计算而非先落盘批处理，其秉承的核心理念是？",
+      "options": [
+        "流数据必须全部持久化到传统关系数据库后才能索引",
+        "数据的价值随着时间的流逝而降低",
+        "流数据的到达顺序严格可控且数据总量有限",
+        "批量计算完全无法使用分布式集群架构"
+      ],
+      "answerIndex": 1,
+      "explanation": "流计算秉承“数据的价值随着时间的流逝而降低”的基本理念，因此事件出现时应立即计算，才能在秒级或毫秒级时延内发挥最大业务价值。"
+    },
+    {
+      "chapterId": "ch11",
+      "question": "在 Apache Storm 的单词统计 Topology 中，若需确保含有相同单词（word 字段相同）的所有 Tuple 被分发到同一个计数 Bolt 任务中以保证统计准确，应采用哪种 Stream Grouping？",
+      "options": [
+        "ShuffleGrouping（随机分组）",
+        "FieldsGrouping（按照字段分组）",
+        "AllGrouping（广播发送）",
+        "GlobalGrouping（全局分组）"
+      ],
+      "answerIndex": 1,
+      "explanation": "FieldsGrouping 按照指定字段（如 word）分组，能够保证具有相同字段值的 Tuple 必定分配到同一个 Task 中进行局部累加计数。"
+    },
+    {
+      "chapterId": "ch11",
+      "question": "在 Storm 集群框架设计中，Nimbus 与 Supervisor 后台进程在意外终止重启后仍能恢复原有状态继续工作，其根本原因在于？",
+      "options": [
+        "二者均为有状态进程并在本地关系数据库中实时锁定全局事务",
+        "二者均为快速失败且无状态设计，将状态信息存放在 ZooKeeper 或本地磁盘中",
+        "Master 节点通过点对点长连接直接把所有内存快照同步给客户端",
+        "Topology 运行一段时间后会自动退出并将状态写入 HDFS"
+      ],
+      "answerIndex": 1,
+      "explanation": "Nimbus 和 Supervisor 均采用快速失败（Fail-fast）和无状态（Stateless）设计，借助 ZooKeeper 进行协调并存放任务分配等状态信息，因此重启后可快速恢复。"
+    },
+    {
+      "chapterId": "ch11",
+      "question": "与 Storm 相比，Spark Streaming 难以实现毫秒级极低延迟流计算的主要原因是什么？",
+      "options": [
+        "Spark Streaming 不支持 Kafka、Flume 或 TCP 套接字等实时输入源",
+        "Spark Streaming 将流数据按 0.5~2 秒批处理窗口切分为 DStream 序列，每段数据均需经过 Spark DAG 分解与任务调度",
+        "Spark Streaming 每次计算都必须把全部历史静态数据重新写入关系数据库",
+        "Spark Streaming 只能运行在单机单线程模式下，无法分布式扩展"
+      ],
+      "answerIndex": 1,
+      "explanation": "Spark Streaming 采用微批处理方式将连续流拆分为时间片（0.5~2s），每个时间片转为一个 RDD 批次并触发 Spark 作业的 DAG 分解与调度开销，因此适合秒级准实时而非毫秒级响应。"
+    },
+    {
+      "chapterId": "ch12",
+      "question": "与大数据 Lambda 架构相比，Flink 所代表的流处理架构能够有效解决哪一项核心痛点？",
+      "options": [
+        "彻底取消消息队列，重新恢复单一中心化关系数据库存储所有业务状态",
+        "将批处理看作流处理的子集，用一套流处理架构统一处理流计算与批量计算，避免多套系统运维复杂",
+        "强制所有实时业务必须退回每天一次或每周一次的周期性离线加载",
+        "只支持无状态逐条消息处理，不再保存任何计算中间状态"
+      ],
+      "answerIndex": 1,
+      "explanation": "Lambda 架构同时维护批处理层和实时处理层导致平台复杂度与运维成本过高；流处理架构以消息队列和有状态流处理为核心，并用统一引擎覆盖流与批处理。"
+    },
+    {
+      "chapterId": "ch12",
+      "question": "在 Apache Flink 编程模型的四级抽象中，自底向上从最底层、最细粒度到最高层声明式接口的正确排列顺序是？",
+      "options": [
+        "SQL -> Table API -> DataStream/DataSet API -> 有状态数据流（Process Function）",
+        "DataStream/DataSet API -> SQL -> Table API -> 有状态数据流（Process Function）",
+        "有状态数据流（Process Function） -> DataStream/DataSet API -> Table API -> SQL",
+        "Table API -> 有状态数据流（Process Function） -> SQL -> DataStream/DataSet API"
+      ],
+      "answerIndex": 2,
+      "explanation": "Flink 编程模型自底向上依次为：最低级提供细粒度时间与状态控制的有状态数据流（Process Function）、核心 DataStream/DataSet API、关系型 Table API 以及最高层 SQL 接口。"
+    },
+    {
+      "chapterId": "ch12",
+      "question": "Flink 为事件驱动型应用提供了一种一致性的状态镜像机制，可作为相互兼容应用的初始化点以安全支持应用升级、扩容或 A/B 测试，该机制称为？",
+      "options": [
+        "保存点（Savepoint）",
+        "外键约束（Foreign Key）",
+        "哈希分组（HashPartitioner）",
+        "离散化流（DStream）"
+      ],
+      "answerIndex": 0,
+      "explanation": "Savepoint（保存点）是 Flink 中的一致性状态镜像，允许在不丢失状态的前提下对应用进行升级、扩容或启动多版本开展 A/B 测试。"
+    },
+    {
+      "chapterId": "ch13",
+      "question": "在 Google Pregel 图计算框架所遵循的 BSP（整体同步并行）模型中，一个完整超步（Superstep）依次包含哪三个核心组件？",
+      "options": [
+        "数据切块、三副本写入、块报告汇报",
+        "局部计算、通信（Put/Get 交换数据）、栅栏同步（Barrier Synchronization）",
+        "Map 映射、Shuffle 排序溢写、Reduce 归约",
+        "网页解析、外键 JOIN、定期增量快照"
+      ],
+      "answerIndex": 1,
+      "explanation": "BSP 模型每个超步由三个组件构成：各处理器独立异步执行局部计算、处理器群通过 Put/Get 通信交换数据，以及全局栅栏同步等待所有处理器完成当前超步。"
+    },
+    {
+      "chapterId": "ch13",
+      "question": "在 Pregel 同一超步中，当多个顶点发出的拓扑改变请求存在增加/删除边和顶点的操作顺序依赖时，“局部有序”机制规定的执行顺序是？",
+      "options": [
+        "先增加边，再增加顶点，最后同时删除顶点和边",
+        "先删除顶点，后删除边，再随机执行增加请求",
+        "先删除边、后删除顶点，再先增加顶点、后增加边",
+        "跳过拓扑删除请求，仅在下一超步结束时统一增加边"
+      ],
+      "answerIndex": 2,
+      "explanation": "由于删除顶点会连带删除其关联出射边，且新增出射边必须依附于已存在顶点，因此 Pregel 局部有序机制先删边后删点，再先加点后加边。"
+    },
+    {
+      "chapterId": "ch14",
+      "question": "在《大数据技术原理与应用》介绍的五大类数据可视化工具中，下列工具与其所属类别对应完全正确的是？",
+      "options": [
+        "D3 属于入门级办公工具，Excel 属于社交图谱高级分析工具",
+        "Leaflet 属于轻量级地图框架，Timetoast 属于时间线工具，Gephi 属于社交图谱高级分析工具",
+        "Tableau 属于命令行图数据库，Weka 属于移动卫星地图库",
+        "Modest Maps 属于时间轴社区网站，Google Chart API 属于离线批处理计算引擎"
+      ],
+      "answerIndex": 1,
+      "explanation": "教材将可视化工具分为五类：入门级（Excel）、信息图表（Google Chart API、D3、Tableau、大数据魔镜）、地图（Google Fusion Tables、Modest Maps、Leaflet）、时间线（Timetoast、Xtimeline）和高级分析（R、Weka、Gephi）。"
+    }
+  ]
+}

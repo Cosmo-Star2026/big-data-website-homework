@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>大数据技术原理与应用 · 交互式课程站</title>
+  <meta name="description" content="《大数据技术原理与应用（第 3 版）》交互式课程学习与展示平台：覆盖 4 篇 17 章知识体系、全景知识图谱、核心原理分步演示、课件资源与配套实验自测。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ccircle cx='11' cy='16' r='2.8' fill='%23fff'/%3E%3Ccircle cx='21' cy='10.5' r='2.5' fill='%23bfdbfe'/%3E%3Ccircle cx='21' cy='21.5' r='2.5' fill='%23fff'/%3E%3Cpath d='M13.5 14.6L18.6 11.8M13.5 17.4L18.6 20.2M21 13.2V18.8' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="css/styles.css?v=20261214c" />
+</head>
+<body>
+  <script>try{if(localStorage.getItem('bd_site_theme')==='dark'){document.body.classList.add('theme-obsidian');}}catch(e){}</script>
+  <!-- 极简悬浮顶栏 -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#/home" class="brand" aria-label="返回课程首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+            <rect x="2" y="2" width="24" height="24" rx="7" fill="url(#bdBrandGrad)" />
+            <circle cx="9.8" cy="14" r="2.3" fill="#ffffff" />
+            <circle cx="18.2" cy="9.4" r="2.1" fill="#dbeafe" />
+            <circle cx="18.2" cy="18.6" r="2.1" fill="#ffffff" />
+            <path d="M12 12.8L16.2 10.5M12 15.2L16.2 17.5M18.2 11.8V16.2" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="bdBrandGrad" x1="2" y1="2" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#2563eb" />
+                <stop offset="1" stop-color="#1d4ed8" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name" id="nav-course-title">大数据技术原理与应用</span>
+          <span class="brand-edition">第 3 版</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#/home" class="nav-link" data-nav="home">
+          <svg class="nav-svg" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3.5 9.5L10 4l6.5 5.5" />
+            <path d="M5.5 8.5V16a1 1 0 001 1h7a1 1 0 001-1V8.5" />
+          </svg>
+          <span>首页</span>
+        </a>
+        <a href="#/chapter/ch1" class="nav-link" data-nav="chapter" id="nav-chapter-link">
+          <svg class="nav-svg" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 4.5A1.5 1.5 0 015.5 3H16v14H5.5A1.5 1.5 0 014 15.5v-11z" />
+            <path d="M4 14.5A1.5 1.5 0 015.5 13H16" />
+          </svg>
+          <span>课程章节</span>
+        </a>
+        <a href="#/graph" class="nav-link" data-nav="graph">
+          <svg class="nav-svg" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="5" cy="10" r="2.2" />
+            <circle cx="15" cy="5.5" r="2.2" />
+            <circle cx="15" cy="14.5" r="2.2" />
+            <path d="M7.1 9.1l5.8-2.7M7.1 10.9l5.8 2.7" />
+          </svg>
+          <span>知识图谱</span>
+        </a>
+        <a href="#/resources" class="nav-link" data-nav="resources">
+          <svg class="nav-svg" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="14" height="12" rx="2" />
+            <path d="M7 8h6M7 12h4" />
+          </svg>
+          <span>资源与实验</span>
+        </a>
+      </nav>
+
+      <div class="header-right">
+        <button type="button" class="search-trigger" id="search-trigger" aria-label="快速搜索章节与知识点">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="9" r="5.5" />
+            <path d="M13.5 13.5L17 17" />
+          </svg>
+          <span class="search-placeholder">检索章节、实验...</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="切换亮色 / 黑曜石主题" title="切换明暗主题">
+          <svg class="icon-sun" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="10" cy="10" r="3.6" />
+            <path d="M10 2.2v1.6M10 16.2v1.6M3.8 3.8l1.1 1.1M15.1 15.1l1.1 1.1M2.2 10h1.6M16.2 10h1.6M3.8 16.2l1.1-1.1M15.1 4.9l1.1-1.1" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16.2 12.2A6.5 6.5 0 017.8 3.8a6.8 6.8 0 108.4 8.4z" />
+          </svg>
+        </button>
+
+        <button type="button" class="mobile-drawer-btn" id="mobile-drawer-btn" aria-label="打开章节目录" aria-expanded="false" hidden>
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M3.5 5.5h13M3.5 10h9.5M3.5 14.5h13" />
+          </svg>
+          <span>目录</span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
+  </header>
+
+  <!-- 移动端章节抽屉遮罩 -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+  <!-- 主应用舞台 -->
+  <div class="app-root" id="app-root">
+    <noscript>
+      <div class="noscript-box">
+        <h2>需要启用 JavaScript</h2>
+        <p>本课程网站使用浏览器本地脚本渲染章节目录、知识图谱与交互演示，请启用 JavaScript 后刷新页面。</p>
+      </div>
+    </noscript>
+  </div>
+
+  <!-- 克制页脚 -->
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong id="footer-book-title">《大数据技术原理与应用—概念、存储、处理、分析与应用（第 3 版）》</strong>
+      </div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="#/home">首页</a>
+        <a href="#/chapter/ch1">课程章节</a>
+        <a href="#/graph">知识图谱</a>
+        <a href="#/resources">资源与实验</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- 快速检索命令面板 (Ctrl + K) -->
+  <div class="cmd-overlay" id="cmd-overlay" role="dialog" aria-modal="true" aria-label="快速检索课程内容" hidden>
+    <div class="cmd-dialog">
+      <div class="cmd-input-row">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="9" r="5.5" />
+          <path d="M13.5 13.5L17 17" />
+        </svg>
+        <input type="text" id="cmd-input" class="cmd-input" placeholder="输入章名、技术词或实验名，如 HDFS、Spark、Flink、实验5..." autocomplete="off" />
+        <button type="button" class="cmd-esc" id="cmd-close-btn">ESC</button>
+      </div>
+      <div class="cmd-results" id="cmd-results"></div>
+    </div>
+  </div>
+
+  <!-- 高清图与 16:9 课件预览弹窗 -->
+  <div class="modal-overlay" id="app-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-heading">
+          <span class="modal-tag" id="modal-badge">预览</span>
+          <h3 class="modal-title" id="modal-title">资源预览</h3>
+        </div>
+        <div class="modal-actions" id="modal-header-actions"></div>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="关闭弹窗">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M5 5l10 10M15 5L5 15" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 轻提示容器 -->
+  <div class="toast-stack" id="toast-container" aria-live="polite"></div>
+
+  <!-- 离线兼容传统脚本顺序加载 -->
+  <script src="data/site_data.js"></script>
+  <script src="data/graph_links.js"></script>
+  <script src="js/step_player.js"></script>
+  <script src="js/knowledge_graph.js"></script>
+  <script src="js/pipeline_stage.js"></script>
+  <script src="js/app.js?v=20261214c"></script>
+</body>
+</html>
