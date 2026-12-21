@@ -336,6 +336,7 @@
           question: q.question,
           options: Array.isArray(q.options) ? q.options : [],
           answerIndex: typeof q.answerIndex === 'number' ? q.answerIndex : 0,
+          difficulty: q.difficulty || '基础',
           explanation: q.explanation || ''
         };
         if (chapterById[qTarget]) {
@@ -427,6 +428,10 @@
       try { state.homeStepPlayerInstance.destroy(); } catch (e) {}
     }
     state.homeStepPlayerInstance = null;
+
+    if (window.AssessmentSystem && typeof window.AssessmentSystem.cleanup === 'function') {
+      try { window.AssessmentSystem.cleanup(); } catch (e) {}
+    }
 
     if (state.knowledgeGraphInstance && typeof state.knowledgeGraphInstance.destroy === 'function') {
       try { state.knowledgeGraphInstance.destroy(); } catch (e) {}
@@ -719,6 +724,15 @@
     var q = String(query || '').trim().toLowerCase();
     var hits = [];
 
+    if (!q || /检测|模考|考试|错题|自评|掌握|雷达|测验/.test(q)) {
+      hits.push({
+        title: '整体知识点检测体系（模考 · 专项 · 错题本 · 自评）',
+        sub: '覆盖 4 篇 17 章 · ' + state.model.stats.keyPointCount + ' 知识点 · ' + state.model.stats.quizCount + ' 题',
+        type: '检测',
+        href: '#/assessment'
+      });
+    }
+
     for (var i = 0; i < state.model.chapters.length; i++) {
       var ch = state.model.chapters[i];
       var matchCh = !q ||
@@ -740,7 +754,8 @@
       if (q) {
         for (var k = 0; k < ch.keyPoints.length; k++) {
           var kp = ch.keyPoints[k];
-          if ((kp.title + ' ' + kp.summary).toLowerCase().indexOf(q) !== -1) {
+          var kpHay = [kp.title, kp.summary, kp.detail || '', kp.example || '', kp.pitfall || ''].join(' ').toLowerCase();
+          if (kpHay.indexOf(q) !== -1) {
             hits.push({
               title: kp.title,
               sub: '第 ' + ch.numStr + ' 章 ' + ch.cleanName,
@@ -1314,10 +1329,25 @@
         '</div>';
     }
 
-    // 2. 核心要点网格
+    // 2. 核心要点网格（保留精简卡片外观，支持点击展开深入解析/示例/代码/易错点）
+    var hasAnyDeep = false;
     var kpHtml = '';
     for (var k = 0; k < ch.keyPoints.length; k++) {
       var kp = ch.keyPoints[k];
+      var deepInner = '';
+      if (kp.detail || kp.example || kp.pitfall || kp.code) {
+        hasAnyDeep = true;
+        deepInner =
+          '<details class="kp-deep">' +
+            '<summary class="kp-deep-toggle"><span>展开深入解析 · 示例与考点</span><svg class="kp-deep-chev" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>' +
+            '<div class="kp-deep-body">' +
+              (kp.detail ? '<div class="kp-deep-block"><span class="kp-deep-label">原理解析</span><p>' + escapeHtml(kp.detail) + '</p></div>' : '') +
+              (kp.example ? '<div class="kp-deep-block is-example"><span class="kp-deep-label">典型示例</span><p>' + escapeHtml(kp.example) + '</p></div>' : '') +
+              (kp.code ? '<div class="kp-deep-code-wrap"><pre class="kp-deep-code">' + escapeHtml(kp.code) + '</pre></div>' : '') +
+              (kp.pitfall ? '<div class="kp-deep-block is-pitfall"><span class="kp-deep-label">易错提醒</span><p>' + escapeHtml(kp.pitfall) + '</p></div>' : '') +
+            '</div>' +
+          '</details>';
+      }
       kpHtml +=
         '<div class="kp-card">' +
           '<div class="kp-card-head">' +
@@ -1325,6 +1355,7 @@
             '<h3 class="kp-title">' + escapeHtml(kp.title) + '</h3>' +
           '</div>' +
           '<p class="kp-summary">' + escapeHtml(kp.summary) + '</p>' +
+          deepInner +
         '</div>';
     }
 
@@ -1501,10 +1532,17 @@
       '</nav>';
 
     // 组装双栏视图
+    var isChRead = window.AssessmentSystem && typeof window.AssessmentSystem.isChapterRead === 'function'
+      ? window.AssessmentSystem.isChapterRead(ch.id)
+      : false;
     var metaChips = '<span class="meta-chip">' + ch.keyPoints.length + ' 核心要点</span>';
     if (ch.demos.length > 0) metaChips += '<span class="meta-chip">' + ch.demos.length + ' 原理演示</span>';
+    if (ch.comparisons.length > 0) metaChips += '<span class="meta-chip">' + ch.comparisons.length + ' 对比表</span>';
     if (ch.labs.length > 0) metaChips += '<span class="meta-chip">配套 ' + escapeHtml(ch.labs[0].labId) + '</span>';
+    metaChips += '<span class="meta-chip">' + ch.quizzes.length + ' 自测题</span>';
     metaChips += '<a href="#/graph" class="meta-chip is-link">在知识图谱中定位 →</a>';
+    metaChips += '<a href="#/assessment/practice/' + escapeHtml(ch.id) + '" class="meta-chip is-link">检测本章 →</a>';
+    metaChips += '<button type="button" class="meta-chip meta-chip-btn' + (isChRead ? ' is-done' : '') + '" data-ch-mark-read="' + escapeHtml(ch.id) + '">' + (isChRead ? '本章已学 ✓' : '标记本章已学') + '</button>';
 
     root.innerHTML =
       '<div class="chapter-shell view-stage">' +
@@ -1540,7 +1578,10 @@
             '<section class="doc-section" id="sec-ch-kp">' +
               '<div class="doc-section-head">' +
                 '<h2 class="doc-h2">核心知识点</h2>' +
-                '<span class="doc-count">' + ch.keyPoints.length + ' 项</span>' +
+                '<div class="doc-head-right">' +
+                  '<span class="doc-count">' + ch.keyPoints.length + ' 项 · 含深度解析</span>' +
+                  (hasAnyDeep ? '<button type="button" class="kp-expand-all-btn" id="kp-expand-all-btn" data-kp-expand-all="1">展开全部详解</button>' : '') +
+                '</div>' +
               '</div>' +
               '<div class="kp-grid">' + kpHtml + '</div>' +
             '</section>' +
@@ -1693,7 +1734,7 @@
           '<div>' +
             '<span class="section-kicker">Resources &amp; Practice</span>' +
             '<h1 class="section-heading">课件、实验与综合题库</h1>' +
-            '<p class="section-sub">一站查阅全书 16:9 教学课件、8 个配套实验命令卡与随堂练习</p>' +
+            '<p class="section-sub">一站查阅全书 16:9 教学课件、' + model.allLabs.length + ' 个配套实验命令卡与 ' + model.allQuizzes.length + ' 道分级随堂练习 · <a href="#/assessment" class="assess-mini-link">前往知识检测体系（模考 / 错题本）→</a></p>' +
           '</div>' +
           '<div class="segmented-tabs" role="tablist">' +
             '<button type="button" class="seg-btn' + (tab === 'slides' ? ' is-active' : '') + '" data-res-tab="slides">课件与总览图 (' + model.allSlides.length + ')</button>' +
@@ -1762,6 +1803,9 @@
     if (head === 'resources') {
       return { view: 'resources' };
     }
+    if (head === 'assessment' || head === 'quiz' || head === 'exam') {
+      return { view: 'assessment', tab: parts[1] || '', scope: parts[2] || '' };
+    }
     if (head === 'labs') {
       state.resourcesTab = 'labs';
       return { view: 'resources' };
@@ -1796,6 +1840,13 @@
       renderGraphView(root, state.model);
     } else if (route.view === 'resources') {
       renderResourcesView(root, state.model);
+    } else if (route.view === 'assessment') {
+      if (window.AssessmentSystem) {
+        if (route.tab || route.scope) {
+          window.AssessmentSystem.openTab(route.tab || 'overview', route.scope || '');
+        }
+        window.AssessmentSystem.render(root, state.model, { toast: showToast });
+      }
     }
 
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -2098,12 +2149,55 @@
         return;
       }
 
-      // 自测答题（章节页局部更新，保留滚动位置与演示状态）
+      // 知识检测系统事件转发
+      if (state.currentView === 'assessment' && window.AssessmentSystem && window.AssessmentSystem.handleClick(target)) {
+        return;
+      }
+
+      // 章节内一键展开/收起全部知识点详解
+      var kpAllBtn = target.closest('[data-kp-expand-all]');
+      if (kpAllBtn) {
+        var detailsList = document.querySelectorAll('#sec-ch-kp details.kp-deep');
+        var anyClosed = false;
+        for (var dl = 0; dl < detailsList.length; dl++) {
+          if (!detailsList[dl].open) { anyClosed = true; break; }
+        }
+        for (var dl2 = 0; dl2 < detailsList.length; dl2++) {
+          detailsList[dl2].open = anyClosed;
+        }
+        kpAllBtn.textContent = anyClosed ? '收起全部详解' : '展开全部详解';
+        return;
+      }
+
+      // 章节页顶部标记已学
+      var chReadBtn = target.closest('[data-ch-mark-read]');
+      if (chReadBtn && window.AssessmentSystem) {
+        var cidMark = chReadBtn.getAttribute('data-ch-mark-read');
+        var nowMarked = window.AssessmentSystem.toggleChapterRead(cidMark);
+        chReadBtn.classList.toggle('is-done', nowMarked);
+        chReadBtn.textContent = nowMarked ? '本章已学 ✓' : '标记本章已学';
+        showToast(nowMarked ? '已标记本章为已学，进度已同步至「知识检测」' : '已取消本章已学标记');
+        return;
+      }
+
+      // 自测答题（章节页局部更新，保留滚动位置与演示状态，并同步至知识检测体系）
       var quizOpt = target.closest('[data-quiz-key]');
       if (quizOpt) {
         var scope = quizOpt.getAttribute('data-quiz-scope');
         var qKey = quizOpt.getAttribute('data-quiz-key');
         var optIdx = parseInt(quizOpt.getAttribute('data-opt-idx'), 10);
+        var syncQuizObj = null;
+        if (state.model && state.model.allQuizzes) {
+          for (var sq = 0; sq < state.model.allQuizzes.length; sq++) {
+            if (state.model.allQuizzes[sq].key === qKey) {
+              syncQuizObj = state.model.allQuizzes[sq];
+              break;
+            }
+          }
+        }
+        if (syncQuizObj && window.AssessmentSystem && typeof window.AssessmentSystem.recordAnswer === 'function') {
+          window.AssessmentSystem.recordAnswer(syncQuizObj, optIdx, scope === 'arena' ? 'arena' : 'chapter');
+        }
         if (scope === 'arena') {
           state.arenaQuizAnswers[qKey] = optIdx;
           renderResourcesView(document.getElementById('app-root'), state.model);
@@ -2134,6 +2228,12 @@
         state.arenaQuizAnswers = {};
         renderResourcesView(document.getElementById('app-root'), state.model);
         showToast('已重置综合自测进度');
+      }
+    });
+
+    document.addEventListener('change', function (e) {
+      if (state.currentView === 'assessment' && window.AssessmentSystem) {
+        window.AssessmentSystem.handleChange(e.target);
       }
     });
   }

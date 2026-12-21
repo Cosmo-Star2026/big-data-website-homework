@@ -21,27 +21,46 @@
       "keyPoints": [
         {
           "title": "分而治之与本地计算",
-          "summary": "将大数据集拆分为独立分片并行处理，遵循“计算向数据靠拢”原则，尽量在数据节点运行 Map 任务，减少海量数据跨网搬移。"
+          "summary": "将大数据集拆分为独立分片并行处理，遵循“计算向数据靠拢”原则，尽量在数据节点运行 Map 任务，减少海量数据跨网搬移。",
+          "detail": "MapReduce 的核心哲学是“移动计算比移动数据更划算”（Data Locality）。在 TB/PB 级数据规模下，把海量原始文件通过网络拉到远端计算节点会导致交换机严重拥塞；因此 JobTracker/ResourceManager 会优先把 Map 任务直接调度到存有对应 HDFS 数据块副本的 DataNode（或同机架节点）上就近执行，通过“拆分成独立子任务并行映射 → 归并汇总”把复杂分布式编程简化为两个纯函数。",
+          "example": "例如统计 1 TB 文本词频：直接按 128MB 切分成约 8000 个切片，由集群节点各自在本地磁盘读取并输出局部词频，网络传输量骤降为汇总后的少量键值对。",
+          "pitfall": "注意 MapReduce 只适合批处理、高吞吐、离线容忍分钟级以上延迟的任务，并不适合实时流式毫秒响应或需要高频内存迭代的机器学习算法。"
         },
         {
           "title": "核心洗牌与归并机制",
-          "summary": "Shuffle 连接 Map 与 Reduce，涵盖 Map 端 100MB 缓存按 80% 溢写（分区、排序、合并）及 Reduce 端拉取与多路归并。"
+          "summary": "Shuffle 连接 Map 与 Reduce，涵盖 Map 端 100MB 缓存按 80% 溢写（分区、排序、合并）及 Reduce 端拉取与多路归并。",
+          "detail": "Shuffle（洗牌）是连接 Map 端和 Reduce 端、决定 MapReduce 性能的核心阶段。在 Map 端：输出先写入默认 100MB 环形内存缓冲区，达到 80% 阈值后后台溢写（Spill）到磁盘，期间执行 Partition（分区）、Sort（按键排序）以及可选的 Combine（预聚合），最后将多个溢写文件归并为一个按分区有序的文件。在 Reduce 端：并行通过 HTTP 从各个 Map 节点拉取（Fetch）对应分区数据，经归并排序（Merge）后按相同 Key 聚合成 <key, Iterable<value>> 喂给 Reduce。",
+          "example": "以 WordCount 为例：Map 输出 (\"big\",1), (\"data\",1), (\"big\",1) → 溢写排序归并为 (\"big\",[1,1]), (\"data\",[1]) → 按 hash(key) % numReducers 路由给同一 Reducer 保证相同单词必然落到同一节点汇总。",
+          "pitfall": "MapReduce 每一轮计算结束的中间结果都要落盘到 HDFS 或本地磁盘，这也是多轮迭代任务（如 PageRank、K-Means）下 MapReduce 远慢于 Spark 的根本原因。"
         },
         {
           "title": "Map 与 Reduce 键值映射模型",
-          "summary": "开发者只需编写处理键值对的 Map 与 Reduce 函数，分布式存储、任务调度、负载均衡、容错及网络通信均由框架自动完成。"
+          "summary": "开发者只需编写处理键值对的 Map 与 Reduce 函数，分布式存储、任务调度、负载均衡、容错及网络通信均由框架自动完成。",
+          "detail": "MapReduce 用严格的键值对数据流统一表达所有并行任务：map(k1, v1) -> list(k2, v2) 与 reduce(k2, list(v2)) -> list(k3, v3)。框架内部自动完成并发线程管理、数据分片、网络传输、按键分组和失败任务重算，开发者只需关注业务逻辑如何从输入行提取 <k2, v2> 以及如何对相同 k2 的值集合进行归约。",
+          "example": "WordCount 核心伪逻辑如右图所示：输入是 <字节偏移量, 行文本>，输出是 <单词, 总出现次数>。",
+          "pitfall": "切勿误以为 Reduce 任务数量永远只能是 1 个——Reducer 数量可通过 job.setNumReduceTasks(n) 设置（设为 0 时表示仅执行 Map 阶段，直接把结果写入 HDFS，无 Shuffle 开销）。",
+          "code": "map(offset, line):\n  for word in line.split():\n    emit(word, 1)\n\nreduce(word, counts):\n  emit(word, sum(counts))"
         },
         {
           "title": "逻辑切分与完整执行阶段",
-          "summary": "InputFormat 校验并逻辑切分 InputSplit，RecordReader 转为键值对交 Map 处理，经 Shuffle 整理后写回 HDFS。"
+          "summary": "InputFormat 校验并逻辑切分 InputSplit，RecordReader 转为键值对交 Map 处理，经 Shuffle 整理后写回 HDFS。",
+          "detail": "完整作业运行经历五大有序阶段：① InputFormat 对 HDFS 文件执行逻辑切分生成 InputSplit（每个 Split 对应一个 Map 任务，且默认大小近似 HDFS Block 以保本地性）；② Map 阶段读取记录并输出中间 KV；③ Shuffle 阶段完成分区、排序、溢写与跨节点拉取归并；④ Reduce 阶段聚合计算；⑤ OutputFormat 将最终结果以 part-r-00000 等文件写入 HDFS 输出目录。",
+          "example": "若某个 HDFS 输出目录在作业提交前已存在，MapReduce 会默认直接抛 FileAlreadyExistsException 终止作业，以防误覆盖历史计算结果。",
+          "pitfall": "InputSplit 是逻辑切片（仅记录文件路径、起始偏移和长度），而 Block 是物理存储块；Map 数量由 Split 数量决定，并非直接等于文件个数。"
         },
         {
           "title": "Combiner 本地预聚合优化",
-          "summary": "在 Map 端溢写或归并阶段对相同键的值提前聚合以削减网络带宽，但前提是绝不能改变 Reduce 任务的最终计算语义。"
+          "summary": "在 Map 端溢写或归并阶段对相同键的值提前聚合以削减网络带宽，但前提是绝不能改变 Reduce 任务的最终计算语义。",
+          "detail": "Combiner 本质上是运行在 Map 节点本地的“微型 Reducer”，它在 Map 溢写或归并阶段先对相同 Key 的值做一次局部聚合，极大压缩网络传输给 Reduce 端的数据量。但 Combiner 的启用必须满足严格数学前提：运算必须满足结合律与交换律，且输出键值类型与 Reduce 输入一致；同时框架不保证 Combiner 一定执行（可能执行 0 次、1 次或多次），因此业务逻辑不能依赖 Combiner 的副作用。",
+          "example": "求总和（SUM）、最大值（MAX）、最小值（MIN）、计数（COUNT）可以直接用 Combiner；求平均值（AVG）不能直接把 Reduce 当 Combiner（因为 avg(avg(1,2), 3) != avg(1,2,3)），而需改传 (局部和, 局部个数)。",
+          "pitfall": "考试最高频陷阱之一：“Combiner 可以直接用于求平均值的 Reduce 函数吗？”——答案是不能！必须保留分子与分母二元组做可合并聚合。"
         },
         {
           "title": "关系代数与矩阵运算应用",
-          "summary": "除词频统计外，MapReduce 还广泛用于关系选择、投影、集合运算、自然连接与分组聚合，以及分条矩阵-向量与矩阵乘法。"
+          "summary": "除词频统计外，MapReduce 还广泛用于关系选择、投影、集合运算、自然连接与分组聚合，以及分条矩阵-向量与矩阵乘法。",
+          "detail": "虽然 MapReduce 语法偏底层，但几乎所有经典数据代数操作都能改写成 MapReduce 任务：关系代数的选择（WHERE）只需 Map 过滤、投影（SELECT）只需 Map 裁剪字段；并/交/差/分组聚合借助 Shuffle 按 Key 分组即可完成；自然连接（JOIN）通过将两表按连接键打标签（Reduce-side Join）或把小表加载进内存（Map-side Join）实现；矩阵乘法则按结果矩阵坐标 (i, k) 作为中间 Key 汇聚对应行列元素求和。",
+          "example": "过滤 age > 25 且仅取 name 列只需 Map-only 作业（Reducer 数为 0），无需任何跨节点 Shuffle 网络通信，效率极高。",
+          "pitfall": "在多表关联时若大表遇到倾斜键（例如大量 user_id = NULL 的脏数据），会导致单个 Reducer 收到远超其他节点的数据发生长尾甚至 OOM，称为“数据倾斜”。"
         }
       ]
     },
@@ -52,27 +71,45 @@
       "keyPoints": [
         {
           "title": "高可用双活备份与联邦",
-          "summary": "HDFS 2.0 设置 Active/Standby 双名称节点，依托共享存储（NFS/QJM/ZooKeeper）同步状态防单点故障；联邦通过多命名空间横向扩容。"
+          "summary": "HDFS 2.0 设置 Active/Standby 双名称节点，依托共享存储（NFS/QJM/ZooKeeper）同步状态防单点故障；联邦通过多命名空间横向扩容。",
+          "detail": "Hadoop 1.0 最大短板是单 NameNode 带来“单点故障（SPOF）”与“单机内存容量天花板”。Hadoop 2.0 引入两项独立又互补的机制：HDFS HA（高可用）通过 Active/Standby 双 NameNode 共享 EditLog（通常基于 Quorum Journal Manager + ZooKeeper Failover Controller 自动选主），解决宕机单点风险；HDFS Federation（联邦）则允许集群部署多个相互独立的 NameNode，各自管理不同命名空间目录树并共享底层同一组 DataNode 存储池，突破单机内存元数据上限。",
+          "example": "大型互联网集群可配置 Namespace-A（日志业务）、Namespace-B（交易数仓），每个 Namespace 内部再配一对 Active/Standby NameNode 实现 HA，同时把数据统一存进底层 DataNode 集群池。",
+          "pitfall": "务必区分 HA 与 Federation 的目的：HA 解决的是“单点故障高可用”（主备切换），Federation 解决的是“命名空间内存瓶颈与业务隔离”（多命名空间横向扩展），二者不是替代关系。"
         },
         {
           "title": "YARN三组件解耦调度",
-          "summary": "拆分原 JobTracker 职责：ResourceManager 管全局资源，ApplicationMaster 管单应用调度与容错，NodeManager 管单节点容器。"
+          "summary": "拆分原 JobTracker 职责：ResourceManager 管全局资源，ApplicationMaster 管单应用调度与容错，NodeManager 管单节点容器。",
+          "detail": "YARN（Yet Another Resource Negotiator）遵循“分权解耦”理念，将 Hadoop 1.0 中臃肿的 JobTracker 拆成全局资源管理与作业级任务调度两层：全局 ResourceManager（RM） 只管集群整体资源分配（内置 Scheduler 调度器与 ApplicationsManager）；每个节点上的 NodeManager（NM） 负责本机 CPU/内存汇报与 Container 容器启停监控；而每个提交的作业会启动专属的 ApplicationMaster（AM），向 RM 申请资源并直接指挥 NM 执行具体任务与容错。",
+          "example": "提交一个 Spark 作业时，RM 先在某台 NM 上拉起一个 Spark 的 ApplicationMaster；随后该 AM 自行向 RM 申请更多 Executor 容器，RM 完全不关心 Spark 内部 DAG 如何切分。",
+          "pitfall": "ResourceManager 内部只关心资源量（如 4 vCore、8 GB 内存）而不跟踪每个具体 Task 的进度或重试——单个 Task 失败由该作业自己的 ApplicationMaster 负责重拉。"
         },
         {
           "title": "Hadoop 1.0 架构局限分析",
-          "summary": "早期版本存在抽象层次低、表达受限、须手动管依赖、多轮迭代反复读写 HDFS 效率低、Reduce 须等 Map 全结束及仅支持离线批处理。"
+          "summary": "早期版本存在抽象层次低、表达受限、须手动管依赖、多轮迭代反复读写 HDFS 效率低、Reduce 须等 Map 全结束及仅支持离线批处理。",
+          "detail": "Hadoop 1.0 由 JobTracker + TaskTracker 构成，在实际生产中暴露三大结构性缺陷：① 单点故障与扩展瓶颈：单个 JobTracker 同时承担资源分配、作业监控与任务调度，集群规模超过约 4000 节点即不堪重负；② 资源利用率低：强制静态划分为 Map Slot 与 Reduce Slot，Map 阶段完成后空闲的 Map Slot 无法借给 Reduce 使用；③ 架构僵化：只支持 MapReduce 单一框架，企业无法与 Spark/Flink/Storm 共享同一批硬件资源。",
+          "example": "如果某集群配置 1000 个 Map Slot 和 200 个 Reduce Slot，在 Reduce 收尾阶段即便 1000 个 Map Slot 全部闲置，也只能干等 200 个 Reduce Slot 慢慢跑完。",
+          "pitfall": "YARN 的核心突破就在于把“资源槽位 Slot”升级为“统一弹性容器 Container”，不再区分 Map/Reduce 专用槽，且可同时托管 MR、Spark、Tez、Flink 等多种引擎。"
         },
         {
           "title": "容器化动态资源与多框架",
-          "summary": "YARN 以封装 CPU、内存与磁盘的容器替代固定 Map/Reduce 槽位，避免槽位闲置浪费，实现“一个集群多个框架”统一调度。"
+          "summary": "YARN 以封装 CPU、内存与磁盘的容器替代固定 Map/Reduce 槽位，避免槽位闲置浪费，实现“一个集群多个框架”统一调度。",
+          "detail": "YARN 中的 Container（容器） 是对集群多维计算资源的抽象封装（包含内存、vCore CPU 等配额，Hadoop 3.x 还支持 GPU 与 FPGA）。借助 Capacity Scheduler（容量调度器）和 Fair Scheduler（公平调度器），不同部门与作业队列可以按权重公平共享或抢占空闲资源，实现“一个集群、多套计算框架并行混部”，显著降低独立维护多套集群的运维与硬件成本。",
+          "example": "离线报表队列夜间占满 90% 集群资源；白天交互式 Spark 查询提交后，Fair Scheduler 会在秒级内为其腾出配额，无需等夜间大作业全部结束。",
+          "pitfall": "YARN 容器默认通过进程监控与 cgroup 限制资源，如果某个任务申请 2 GB 内存却实际消耗 3 GB，NodeManager 会主动 Kill 该容器并报 Container killed by YARN for exceeding memory limits。"
         },
         {
           "title": "Pig 数据流与 Tez 引擎优化",
-          "summary": "Pig 将 Pig Latin 脚本自动编译为 MapReduce 简化 ETL；Tez 拆解 Map/Reduce 为元操作组装大 DAG，消除多余落盘步骤。"
+          "summary": "Pig 将 Pig Latin 脚本自动编译为 MapReduce 简化 ETL；Tez 拆解 Map/Reduce 为元操作组装大 DAG，消除多余落盘步骤。",
+          "detail": "在 MapReduce 生态演进中，Apache Pig 提供面向数据流的脚本语言 Pig Latin（适合 ETL 数据清洗管道，底层编译为 MR 或 Tez），降低了手写 Java MapReduce 的门槛；而 Apache Tez 则把多步链式 MapReduce 改造为单个 DAG（有向无环图）执行引擎，消除了“A → HDFS 落盘 → B → HDFS 落盘 → C”之间的反复写盘与作业重复启动开销，使 Hive 查询速度常提升数倍。",
+          "example": "一个 3 表 JOIN 加 GROUP BY 的 SQL：传统 MR 需拆成 3 个独立串行 MR 作业落盘两次；Tez 将其编排为一个 DAG，中间数据直接通过网络管道流式传递给下游算子。",
+          "pitfall": "注意 Tez 本身不是像 Spark 那样主打内存迭代的独立开发 API 框架，它更常作为 Hive / Pig 的底层高性能 DAG 执行引擎运行在 YARN 之上。"
         },
         {
           "title": "Kafka 分布式消息交换枢纽",
-          "summary": "高吞吐分布式发布/订阅消息系统，兼顾在线低延迟与离线高吞吐，在企业大数据平台中统一接入异构系统并削峰填谷。"
+          "summary": "高吞吐分布式发布/订阅消息系统，兼顾在线低延迟与离线高吞吐，在企业大数据平台中统一接入异构系统并削峰填谷。",
+          "detail": "Apache Kafka 是高吞吐、分布式的发布-订阅消息队列与事件流总线，在大数据架构中扮演“削峰填谷与系统解耦枢纽”。它按 Topic（主题）组织消息，每个 Topic 横向切分为多个有序的 Partition（分区）并分布到多台 Broker 节点；借助操作系统 PageCache、磁盘顺序追加写与 Linux sendfile 零拷贝技术，单集群即可支撑百万级 TPS 写入。消费者通过 Consumer Group（消费组）实现并行消费与广播，并用 Offset（偏移量）支持故障回溯重放。",
+          "example": "大促秒杀流量峰值达每秒 10 万单时，Web 网关先异步写入 Kafka；下游 Flink 实时统计大屏、Hive 离线入湖、风控反欺诈三个系统以各自消费组独立订阅同一 Topic，互不拖累。",
+          "pitfall": "Kafka 仅保证单个 Partition 内部消息严格有序，不保证跨多个 Partition 的全局严格有序；此外同一个 Partition 同一时刻最多只能被同一消费组里的一个消费者线程消费。"
         }
       ]
     },
@@ -83,27 +120,46 @@
       "keyPoints": [
         {
           "title": "数据仓库架构与类SQL",
-          "summary": "Hive 自身不存储数据，而是依托 HDFS 存储与 MapReduce/Tez/Spark 执行，借助类 SQL 的 HiveQL 降低批处理分析门槛。"
+          "summary": "Hive 自身不存储数据，而是依托 HDFS 存储与 MapReduce/Tez/Spark 执行，借助类 SQL 的 HiveQL 降低批处理分析门槛。",
+          "detail": "Apache Hive 是构建在 Hadoop 之上的开源数据仓库工具，它通过 HiveQL（类 SQL） 让熟悉 SQL 的数据分析师无需编写 Java MapReduce 代码即可分析 PB 级静态结构化/半结构化数据。它的底层核心是将结构化“表定义（Schema）”保存在关系型 Metastore（如 MySQL）中，而真实表数据仍作为普通文件存放在 HDFS 上，采用“读时模式（Schema on Read）”——建表加载数据时不强校验每一行格式，查询读取时才按分隔符动态解析。",
+          "example": "与传统 RDBMS 的“写时模式（Schema on Write）”相比，Hive 只需把日志文件 LOAD DATA 移动进 HDFS 对应目录即可完成入仓，导入 TB 级数据仅需秒级。",
+          "pitfall": "Hive 并非在线事务数据库（OLTP）：它不适合高频单行增删改和毫秒级点查（即便支持有限 ACID 事务表，本质上仍面向 T+1 离线批处理 OLAP 分析）。"
         },
         {
           "title": "SQL编译优化与执行",
-          "summary": "驱动模块用 Antlr 将 SQL 解析为抽象语法树（AST），依次转为查询块与操作树，经逻辑与物理优化后编译生成 MapReduce 计划。"
+          "summary": "驱动模块用 Antlr 将 SQL 解析为抽象语法树（AST），依次转为查询块与操作树，经逻辑与物理优化后编译生成 MapReduce 计划。",
+          "detail": "当你执行一条 HiveQL 语句时，Driver 驱动模块会经历五个核心步骤将其变成集群分布式任务：① 解析器（Parser）：借助 ANTLR 将 SQL 字符串转化为抽象语法树（AST）；② 语义分析器（Semantic Analyzer）：结合 Metastore 校验表/列/数据类型，生成逻辑查询块（QueryBlock）；③ 逻辑计划生成与优化器（Logical Plan & Optimizer）：执行谓词下推、列裁剪、合并小 MapJoin 等优化；④ 物理计划生成器（Physical Plan）：将逻辑算子编译为 MapReduce / Tez / Spark 的有向无环图作业；⑤ 执行引擎（Executor）：提交至 YARN 运行并汇总结果。",
+          "example": "谓词下推优化示例：在 JOIN 前先把 WHERE dt=\"2026-12-01\" 过滤条件推到表扫描阶段，减少 90% 无关数据进入后续 Shuffle 网络传输。",
+          "pitfall": "考试高频点：Hive 元数据（表名、列名、分区、HDFS 路径）并不存在 HDFS 里，而是存在外部关系数据库 Metastore（默认 Derby 仅限单连接，生产必换 MySQL/PostgreSQL）。"
         },
         {
           "title": "Hive 三大模块与访问接口",
-          "summary": "由用户接口（CLI/Beeline、HWI、JDBC、ODBC、Thrift）、驱动模块（编译/优化/执行器）及基于 MySQL/Derby 的 Metastore 组成。"
+          "summary": "由用户接口（CLI/Beeline、HWI、JDBC、ODBC、Thrift）、驱动模块（编译/优化/执行器）及基于 MySQL/Derby 的 Metastore 组成。",
+          "detail": "Hive 系统架构可分为三大模块：用户接口层（CLI 命令行、HiveServer2 + Beeline JDBC/ODBC 客户端、Web UI）、核心驱动与编译层（Driver 编译器/优化器/执行器，以及独立的 Metastore 元数据服务）、以及底层存储计算依赖层（HDFS 文件存储 + YARN/MapReduce/Tez/Spark 执行引擎）。工程上推荐用 Beeline 连接 HiveServer2，以支持多用户并发与 Kerberos/Ranger 权限管控。",
+          "example": "常用 HiveQL 创建分区表与汇总查询示例如下。",
+          "pitfall": "分清分区（Partition）和分桶（Bucket）：分区在 HDFS 上表现为独立子目录（适合低基数字段如日期 dt），分桶则是同一目录下按哈希拆分的多个文件（适合高基数字段如 user_id 优化 JOIN 与抽样）。",
+          "code": "CREATE TABLE logs (\n  user_id STRING, action STRING\n) PARTITIONED BY (dt STRING)\nROW FORMAT DELIMITED FIELDS TERMINATED BY '\\t';\n\nSELECT action, COUNT(*) AS cnt\nFROM logs WHERE dt = '2026-12-01'\nGROUP BY action;"
         },
         {
           "title": "表类型与集合数据类型管理",
-          "summary": "内部表删除时同步清理元数据与数据，外部表仅删元数据；列支持 ARRAY、MAP、STRUCT 集合类型，并支持按分区字段裁剪扫描。"
+          "summary": "内部表删除时同步清理元数据与数据，外部表仅删元数据；列支持 ARRAY、MAP、STRUCT 集合类型，并支持按分区字段裁剪扫描。",
+          "detail": "Hive 表按数据生命周期管理方式分为内部表（Managed Table）与外部表（External Table）：删除内部表时，Metastore 元数据与 HDFS 上的实际数据文件会一并删除；而删除外部表时，仅删除元数据，HDFS 原始数据安全保留（非常适合多部门共享的原始数据湖层）。此外，Hive 还原生支持 ARRAY、MAP、STRUCT 等复杂集合数据类型，避免把半结构化日志强行拆成多张关联表。",
+          "example": "数据湖建表规范：ODS（原始贴源层）几乎全部建为 EXTERNAL TABLE，避免误执行 DROP TABLE 导致不可恢复的原始业务日志丢失。",
+          "pitfall": "千万记住：DROP TABLE 对内部表会删掉 HDFS 数据文件，对外部表只删表定义不动数据——这是大数据面试和期末考试必考题！"
         },
         {
           "title": "Hive HA 高可用代理架构",
-          "summary": "为避免单实例端口不响应或进程丢失，Hive HA 将多实例纳入资源池并由 HAProxy 统一转发，异常实例入黑名单并周期性重启。"
+          "summary": "为避免单实例端口不响应或进程丢失，Hive HA 将多实例纳入资源池并由 HAProxy 统一转发，异常实例入黑名单并周期性重启。",
+          "detail": "在生产多用户并发访问场景下，单台 HiveServer2 和单台 Metastore 同样面临单点宕机和连接过载风险。Hive HA 高可用方案通常在前端部署 ZooKeeper 集群 + HAProxy / Nginx 代理：多个 HiveServer2 实例启动后自动向 ZooKeeper 注册临时服务节点，客户端（JDBC/Beeline）连接统一入口（通过 ZooKeeper 发现模式或代理负载均衡），当某台实例挂掉时自动将新连接路由至存活实例，实现高可用与水平扩展。",
+          "example": "Beeline 的 ZK 服务发现 JDBC 连接串形态为：jdbc:hive2://zk1:2181,zk2:2181,zk3:2181/;serviceDiscoveryMode=zooKeeper;zooKeeperNamespace=hiveserver2。",
+          "pitfall": "HiveServer2 无状态可水平扩展，但后端共享的 Metastore 底层 MySQL 也必须做主备高可用（如双主/MHA 或云 RDS），否则 MySQL 挂了整个 Hive HA 仍会失效。"
         },
         {
           "title": "Impala 内存 MPP 实时查询",
-          "summary": "参照 Dremel 设计的开源引擎，复用 Hive 元数据与 HDFS/HBase，由 Impalad、State Store 与 CLI 协同直接下发计划树，避免落盘。"
+          "summary": "参照 Dremel 设计的开源引擎，复用 Hive 元数据与 HDFS/HBase，由 Impalad、State Store 与 CLI 协同直接下发计划树，避免落盘。",
+          "detail": "Cloudera 开源的 Impala 旨在补齐 Hive 批处理延迟高的短板。虽然两者共享同一套 HDFS 数据与 Hive Metastore 元数据（支持无缝互查），但 Impala 完全绕过 MapReduce，采用 C++ 编写的 MPP（大规模并行处理）内存分布式架构：每个节点部署守护进程 impalad，中间结果直接通过内存高速交换而非落盘，因此交互式 BI 探查与即席 SQL 查询延迟通常比传统 Hive 快 10–100 倍。",
+          "example": "经典互补架构（冷热/长短分层）：ETL 大规模清洗、长时间复杂批加工交给容错极强的 Hive（Tez/Spark）；面向领导大屏与分析师秒级拖拽探查的查询交给 Impala。",
+          "pitfall": "Impala 高速的代价是容错能力弱于 Hive——它要求查询数据放得进集群内存，且单个节点中途故障时整个查询通常需要重跑（无 MR 落盘检查点）。"
         }
       ]
     },
@@ -114,27 +170,46 @@
       "keyPoints": [
         {
           "title": "弹性分布式数据集RDD",
-          "summary": "只读分区记录集合，提供粗粒度转换与行动两类算子，依靠惰性调用、内存缓存及基于血缘（Lineage）的分区重算机制实现高效容错。"
+          "summary": "只读分区记录集合，提供粗粒度转换与行动两类算子，依靠惰性调用、内存缓存及基于血缘（Lineage）的分区重算机制实现高效容错。",
+          "detail": "RDD（Resilient Distributed Dataset，弹性分布式数据集）是 Spark 最核心的抽象，代表一个不可变、可分区、可并行计算的数据集合。它具备五大核心属性：分区列表、作用在每个分片上的计算函数、与其他 RDD 的依赖关系列表、可选的 Partitioner 分区器以及首选计算位置（数据本地性）。Spark 将 RDD 算子分为两类：Transformation（转换算子，如 map/filter/flatMap，惰性求值不立即触发计算）与 Action（行动算子，如 count/collect/saveAsTextFile，真正触发作业提交）。",
+          "example": "一段典型的 Spark 词频统计代码如右所示：前三行只是构建执行血缘 DAG，直到最后 collect() 或 saveAsTextFile() 被调用才真正开始分布式计算。",
+          "pitfall": "RDD 的“弹性容错”并非依靠把数据默认存 3 副本到内存，而是依靠记录 Lineage（血缘依赖关系）——当某节点分区丢失时，只需沿着血缘仅重算丢失的那一小部分分区即可恢复。",
+          "code": "val text = sc.textFile(\"hdfs:///input\")\nval counts = text.flatMap(_.split(\" \"))\n                 .map((_, 1))\n                 .reduceByKey(_ + _)\ncounts.collect()"
         },
         {
           "title": "宽窄依赖与阶段切分",
-          "summary": "窄依赖（如 map、filter）支持单节点流水线优化；宽依赖（如 groupByKey）涉及 Shuffle，DAGScheduler 遇宽依赖断开划分 Stage。"
+          "summary": "窄依赖（如 map、filter）支持单节点流水线优化；宽依赖（如 groupByKey）涉及 Shuffle，DAGScheduler 遇宽依赖断开划分 Stage。",
+          "detail": "RDD 之间的血缘依赖严格分为窄依赖（Narrow Dependency）和宽依赖（Wide Dependency）：窄依赖中父 RDD 的每个分区最多只被子 RDD 的一个分区使用（如 map、filter、union），算子可以在同一节点内存里直接流水线融合（Pipeline）；宽依赖中父 RDD 的一个分区会被子 RDD 的多个分区依赖（如 groupByKey、reduceByKey、join），必然触发跨节点网络 Shuffle。DAGScheduler 正是从后往前遇到宽依赖就切分出一个新 Stage（阶段），同一 Stage 内的所有 Task 并行流水执行。",
+          "example": "WordCount 中 flatMap 与 map 是窄依赖，与 textFile 合并进同一个 Stage 0；遇到宽依赖 reduceByKey 时切分出 Stage 1，Stage 0 写出 Shuffle 文件后 Stage 1 才开始拉取归约。",
+          "pitfall": "优先使用 reduceByKey 而非 groupByKey：前者会在 Shuffle 前先在 Map 端做局部预聚合（类似 Combiner），极大降低网络传输量与 OOM 风险。"
         },
         {
           "title": "Spark 与 Hadoop 执行对比",
-          "summary": "相比 MapReduce 迭代必写 HDFS，Spark 将中间结果驻留内存并采用多线程 Executor，减少进程启动开销，且兼容 YARN 与 HDFS。"
+          "summary": "相比 MapReduce 迭代必写 HDFS，Spark 将中间结果驻留内存并采用多线程 Executor，减少进程启动开销，且兼容 YARN 与 HDFS。",
+          "detail": "相比 Hadoop MapReduce，Spark 速度可提升 10–100 倍（内存场景），核心原因在于三点：① 内存驻留与复用：中间数据集可缓存（cache()/persist()）在集群内存中，多轮迭代（ML/图计算）无需反复写读 HDFS；② 通用 DAG 引擎：一次提交可将复杂多步逻辑编译为全局 DAG，消除多轮 MR 作业启动与落盘开销；③ 线程级任务调度：Executor 是常驻 JVM 进程，Task 以轻量级线程复用线程池，比 MR 每个 Task 独立拉起 JVM 进程快得多。",
+          "example": "在 20 轮逻辑回归迭代训练中，MapReduce 需要读写 HDFS 20 次并反复启停 JVM；Spark 只需第 1 轮把训练样本 cache() 进内存，后续 19 轮直接从内存高速扫描。",
+          "pitfall": "并不是说 Spark 永远“纯内存运行”——当数据超出 Executor 内存时，Spark 仍可依据存储级别（如 MEMORY_AND_DISK）自动溢出到磁盘，并依然拥有比 MR 更优的 DAG 调度优势。"
         },
         {
           "title": "BDAS 一体化生态技术栈",
-          "summary": "以 Spark Core 为底座，集成 Spark SQL、Spark Streaming、Structured Streaming、MLlib 与 GraphX，实现数据共享。"
+          "summary": "以 Spark Core 为底座，集成 Spark SQL、Spark Streaming、Structured Streaming、MLlib 与 GraphX，实现数据共享。",
+          "detail": "Spark 不只是单个批处理引擎，而是构建在 Spark Core（RDD 引擎） 之上的 BDAS（Berkeley Data Analytics Stack）一体化技术栈：上层统一提供 Spark SQL（结构化 DataFrame/Dataset 与 Catalyst 优化器）、Spark Streaming / Structured Streaming（实时微批流计算）、MLlib（分布式机器学习算法库）与 GraphX（分布式图计算引擎），底层无缝衔接 HDFS、HBase、Kafka 与 YARN/Kubernetes，实现“一套引擎、统一 API、全栈复用”。",
+          "example": "一个推荐系统工程可以在同一个 Spark 应用里先用 Spark SQL 读取 Hive 日志清洗特征，再调用 MLlib 训练协同过滤模型，最后通过 GraphX 补充社交关系特征。",
+          "pitfall": "不要以为 Spark 完全取代了 Hadoop——生产环境中 Spark 最常运行在 HDFS 存储 + YARN 调度 之上，二者是极佳的互补搭档。"
         },
         {
           "title": "Spark Shuffle 写读改进",
-          "summary": "Map 端将多个桶写入同一数据文件并生成索引文件减少小文件；Reduce 端采用基于 HashMap 的 Aggregator 边拉取边聚合。"
+          "summary": "Map 端将多个桶写入同一数据文件并生成索引文件减少小文件；Reduce 端采用基于 HashMap 的 Aggregator 边拉取边聚合。",
+          "detail": "早期 Spark 采用 Hash Shuffle，每个 Map Task 会为每个下游 Reduce 分区单独创建一个文件，导致集群文件数按 M × R 爆炸式增长（打开海量文件句柄耗尽内存与随机磁盘 I/O）。自 Spark 1.2/2.0 起全面切换为 Sort Shuffle：每个 Map Task 在内存中按目标分区 ID 与 Key 排序，最终只输出 2 个文件（1 个数据文件 .data + 1 个索引偏移文件 .index），将文件总数骤降为 2 × M，大幅提升大规模集群稳定性。",
+          "example": "当有 1000 个 Map Task 和 1000 个 Reduce Task 时：未优化 Hash Shuffle 会产生 100 万个小文件，而 Sort Shuffle 仅产生 2000 个文件。",
+          "pitfall": "如果下游不需要按 Key 排序且分区数较少（默认 ≤ 200），Spark Sort Shuffle 会走 BypassMergeSortShuffle 快速路径，跳过排序开销直接先写临时分区再合并成一个大文件。"
         },
         {
           "title": "五种部署模式与集群融合",
-          "summary": "支持 Local、Standalone、Mesos、YARN 与 Kubernetes 五种部署模式；与 Hadoop 统一部署于 YARN 可实现弹性伸缩与存储共享。"
+          "summary": "支持 Local、Standalone、Mesos、YARN 与 Kubernetes 五种部署模式；与 Hadoop 统一部署于 YARN 可实现弹性伸缩与存储共享。",
+          "detail": "Spark 提供灵活的五种部署运行模式适应不同阶段需求：① Local（单机多线程，适合开发调试）；② Standalone（Spark 自带简易主从调度器）；③ YARN（最经典企业生产模式，与 Hive/HBase/MR 共享集群资源，含 Client 与 Cluster 两种 Driver 位置模式）；④ Mesos（早期通用资源调度框架）；⑤ Kubernetes（K8s）（云原生时代主流容器化调度模式，按 Pod 动态弹性拉起 Driver 与 Executor）。",
+          "example": "YARN-Client 模式下 Driver 跑在提交客户端本机（方便看实时日志交互调试，但客户端断网作业即挂）；YARN-Cluster 模式下 Driver 跑在集群内某个 NodeManager 上，适合定时生产调度。",
+          "pitfall": "在生产定时任务中切勿长期使用 yarn-client 模式在某一台边缘提交机上堆积上百个 Driver 进程，否则提交机内存和网卡会迅速被打满。"
         }
       ]
     }
@@ -144,49 +219,129 @@
       "chapterId": "ch7",
       "demoTitle": "MapReduce 核心工作流与 Shuffle 全链路",
       "nodes": [
-        { "id": "hdfs_in", "label": "HDFS输入文件", "x": 16, "y": 24 },
-        { "id": "split_rr", "label": "Split与RR读取", "x": 16, "y": 64 },
-        { "id": "map_task", "label": "Map并行映射", "x": 40, "y": 44 },
-        { "id": "map_shuf", "label": "缓存溢写归并", "x": 62, "y": 24 },
-        { "id": "red_shuf", "label": "拉取多路归并", "x": 62, "y": 64 },
-        { "id": "reduce_task", "label": "Reduce汇总输出", "x": 84, "y": 44 }
+        {
+          "id": "hdfs_in",
+          "label": "HDFS输入文件",
+          "x": 16,
+          "y": 24
+        },
+        {
+          "id": "split_rr",
+          "label": "Split与RR读取",
+          "x": 16,
+          "y": 64
+        },
+        {
+          "id": "map_task",
+          "label": "Map并行映射",
+          "x": 40,
+          "y": 44
+        },
+        {
+          "id": "map_shuf",
+          "label": "缓存溢写归并",
+          "x": 62,
+          "y": 24
+        },
+        {
+          "id": "red_shuf",
+          "label": "拉取多路归并",
+          "x": 62,
+          "y": 64
+        },
+        {
+          "id": "reduce_task",
+          "label": "Reduce汇总输出",
+          "x": 84,
+          "y": 44
+        }
       ],
       "edges": [
-        { "id": "e1", "from": "hdfs_in", "to": "split_rr", "label": "逻辑切分加载" },
-        { "id": "e2", "from": "split_rr", "to": "map_task", "label": "输入键值对" },
-        { "id": "e3", "from": "map_task", "to": "map_shuf", "label": "写入环形缓存" },
-        { "id": "e4", "from": "map_shuf", "to": "red_shuf", "label": "按分区远程拉取" },
-        { "id": "e5", "from": "red_shuf", "to": "reduce_task", "label": "按键归并分组" }
+        {
+          "id": "e1",
+          "from": "hdfs_in",
+          "to": "split_rr",
+          "label": "逻辑切分加载"
+        },
+        {
+          "id": "e2",
+          "from": "split_rr",
+          "to": "map_task",
+          "label": "输入键值对"
+        },
+        {
+          "id": "e3",
+          "from": "map_task",
+          "to": "map_shuf",
+          "label": "写入环形缓存"
+        },
+        {
+          "id": "e4",
+          "from": "map_shuf",
+          "to": "red_shuf",
+          "label": "按分区远程拉取"
+        },
+        {
+          "id": "e5",
+          "from": "red_shuf",
+          "to": "reduce_task",
+          "label": "按键归并分组"
+        }
       ],
       "steps": [
         {
           "stepTitle": "逻辑切分与记录加载",
-          "activeNodes": ["hdfs_in", "split_rr"],
-          "activeEdges": ["e1"],
+          "activeNodes": [
+            "hdfs_in",
+            "split_rr"
+          ],
+          "activeEdges": [
+            "e1"
+          ],
           "caption": "InputFormat 验证输入格式并将文件逻辑切分为多个 InputSplit（仅记录位置与长度），随后由 RecordReader 加载数据并转为供 Map 读取的 <key, value>。"
         },
         {
           "stepTitle": "就近启动 Map 并行映射",
-          "activeNodes": ["split_rr", "map_task"],
-          "activeEdges": ["e2"],
+          "activeNodes": [
+            "split_rr",
+            "map_task"
+          ],
+          "activeEdges": [
+            "e2"
+          ],
           "caption": "遵循“计算向数据靠拢”原则在数据节点就近运行 MapTask；不同 Map 任务之间互不通信，各自输出中间键值对。"
         },
         {
           "stepTitle": "Map 端环形缓存溢写与归并",
-          "activeNodes": ["map_task", "map_shuf"],
-          "activeEdges": ["e3"],
+          "activeNodes": [
+            "map_task",
+            "map_shuf"
+          ],
+          "activeEdges": [
+            "e3"
+          ],
           "caption": "结果先写入默认 100MB 内存缓存，达到 80% 比例后启动后台溢写，按分区哈希、按键排序并执行可选 Combiner 合并，最终归并为本地有序大文件。"
         },
         {
           "stepTitle": "Reduce 端拉取与多路归并",
-          "activeNodes": ["map_shuf", "red_shuf"],
-          "activeEdges": ["e4"],
+          "activeNodes": [
+            "map_shuf",
+            "red_shuf"
+          ],
+          "activeEdges": [
+            "e4"
+          ],
           "caption": "当 Map 完成后，ReduceTask 从各 Map 节点拉取属于本分区的数据写入缓存，溢写后按 io.sort.factor 参数（默认 10）执行多轮归并。"
         },
         {
           "stepTitle": "Reduce 汇总并写回 HDFS",
-          "activeNodes": ["red_shuf", "reduce_task"],
-          "activeEdges": ["e5"],
+          "activeNodes": [
+            "red_shuf",
+            "reduce_task"
+          ],
+          "activeEdges": [
+            "e5"
+          ],
           "caption": "将同一键对应的 value-list 输入用户定义的 Reduce 函数完成聚合计算，最终经 OutputFormat 校验目录与类型后写入 HDFS。"
         }
       ]
@@ -195,50 +350,140 @@
       "chapterId": "ch8",
       "demoTitle": "YARN 统一资源管理与作业调度流程",
       "nodes": [
-        { "id": "client", "label": "Client客户端", "x": 16, "y": 50 },
-        { "id": "rm", "label": "RM资源管理器", "x": 46, "y": 22 },
-        { "id": "am", "label": "AM应用主控器", "x": 46, "y": 76 },
-        { "id": "nm", "label": "NodeManager", "x": 78, "y": 26 },
-        { "id": "container", "label": "Container", "x": 78, "y": 72 }
+        {
+          "id": "client",
+          "label": "Client客户端",
+          "x": 16,
+          "y": 50
+        },
+        {
+          "id": "rm",
+          "label": "RM资源管理器",
+          "x": 46,
+          "y": 22
+        },
+        {
+          "id": "am",
+          "label": "AM应用主控器",
+          "x": 46,
+          "y": 76
+        },
+        {
+          "id": "nm",
+          "label": "NodeManager",
+          "x": 78,
+          "y": 26
+        },
+        {
+          "id": "container",
+          "label": "Container",
+          "x": 78,
+          "y": 72
+        }
       ],
       "edges": [
-        { "id": "e_sub", "from": "client", "to": "rm", "label": "1.提交应用" },
-        { "id": "e_boot", "from": "rm", "to": "am", "label": "2.分配容器启动" },
-        { "id": "e_reg", "from": "am", "to": "rm", "label": "3.注册申请资源" },
-        { "id": "e_alloc", "from": "rm", "to": "am", "label": "4.下发资源容器" },
-        { "id": "e_nm", "from": "am", "to": "nm", "label": "5.请求启动任务" },
-        { "id": "e_run", "from": "nm", "to": "container", "label": "6.拉起执行脚本" },
-        { "id": "e_stat", "from": "container", "to": "am", "label": "7.RPC汇报进度" }
+        {
+          "id": "e_sub",
+          "from": "client",
+          "to": "rm",
+          "label": "1.提交应用"
+        },
+        {
+          "id": "e_boot",
+          "from": "rm",
+          "to": "am",
+          "label": "2.分配容器启动"
+        },
+        {
+          "id": "e_reg",
+          "from": "am",
+          "to": "rm",
+          "label": "3.注册申请资源"
+        },
+        {
+          "id": "e_alloc",
+          "from": "rm",
+          "to": "am",
+          "label": "4.下发资源容器"
+        },
+        {
+          "id": "e_nm",
+          "from": "am",
+          "to": "nm",
+          "label": "5.请求启动任务"
+        },
+        {
+          "id": "e_run",
+          "from": "nm",
+          "to": "container",
+          "label": "6.拉起执行脚本"
+        },
+        {
+          "id": "e_stat",
+          "from": "container",
+          "to": "am",
+          "label": "7.RPC汇报进度"
+        }
       ],
       "steps": [
         {
           "stepTitle": "客户端提交作业至 RM",
-          "activeNodes": ["client", "rm"],
-          "activeEdges": ["e_sub"],
+          "activeNodes": [
+            "client",
+            "rm"
+          ],
+          "activeEdges": [
+            "e_sub"
+          ],
           "caption": "客户端向 ResourceManager 提交应用程序，包含 ApplicationMaster 程序、启动命令及用户作业代码。"
         },
         {
           "stepTitle": "分配首个容器启动 AM",
-          "activeNodes": ["rm", "am"],
-          "activeEdges": ["e_boot"],
+          "activeNodes": [
+            "rm",
+            "am"
+          ],
+          "activeEdges": [
+            "e_boot"
+          ],
           "caption": "ResourceManager 中的资源调度器分配容器，由应用程序管理器通知对应 NodeManager 在该容器中启动该作业专属的 ApplicationMaster。"
         },
         {
           "stepTitle": "AM 注册并轮询申请容器",
-          "activeNodes": ["am", "rm"],
-          "activeEdges": ["e_reg", "e_alloc"],
+          "activeNodes": [
+            "am",
+            "rm"
+          ],
+          "activeEdges": [
+            "e_reg",
+            "e_alloc"
+          ],
           "caption": "ApplicationMaster 向 ResourceManager 注册后，通过 RPC 协议轮询申请计算资源；RM 依据数据本地化原则以 Container 形式分配资源。"
         },
         {
           "stepTitle": "通知 NodeManager 启动任务",
-          "activeNodes": ["am", "nm", "container"],
-          "activeEdges": ["e_nm", "e_run"],
+          "activeNodes": [
+            "am",
+            "nm",
+            "container"
+          ],
+          "activeEdges": [
+            "e_nm",
+            "e_run"
+          ],
           "caption": "AM 获得资源后与对应 NodeManager 通信，配置好环境变量与 JAR 包并生成启动脚本，在容器内拉起具体的 Map 或 Reduce 任务。"
         },
         {
           "stepTitle": "监控容错与注销回收",
-          "activeNodes": ["container", "am", "rm"],
-          "activeEdges": ["e_stat", "e_reg"],
+          "activeNodes": [
+            "container",
+            "am",
+            "rm"
+          ],
+          "activeEdges": [
+            "e_stat",
+            "e_reg"
+          ],
           "caption": "各任务通过 RPC 向 AM 汇报状态与进度，任务失败时由 AM 重新申请资源重启；作业完成后 AM 向 RM 注销并释放所有容器。"
         }
       ]
@@ -247,50 +492,268 @@
       "chapterId": "ch10",
       "demoTitle": "Spark RDD 血统构建与 DAG 阶段调度",
       "nodes": [
-        { "id": "driver", "label": "Driver控制节点", "x": 16, "y": 24 },
-        { "id": "cm", "label": "ClusterMgr", "x": 50, "y": 20 },
-        { "id": "dag", "label": "DAGScheduler", "x": 16, "y": 68 },
-        { "id": "ts", "label": "TaskSched", "x": 50, "y": 72 },
-        { "id": "exec", "label": "Executor进程", "x": 84, "y": 46 }
+        {
+          "id": "driver",
+          "label": "Driver控制节点",
+          "x": 16,
+          "y": 24
+        },
+        {
+          "id": "cm",
+          "label": "ClusterMgr",
+          "x": 50,
+          "y": 20
+        },
+        {
+          "id": "dag",
+          "label": "DAGScheduler",
+          "x": 16,
+          "y": 68
+        },
+        {
+          "id": "ts",
+          "label": "TaskSched",
+          "x": 50,
+          "y": 72
+        },
+        {
+          "id": "exec",
+          "label": "Executor进程",
+          "x": 84,
+          "y": 46
+        }
       ],
       "edges": [
-        { "id": "e_res", "from": "driver", "to": "cm", "label": "1.注册申资源" },
-        { "id": "e_start", "from": "cm", "to": "exec", "label": "2.启动进程" },
-        { "id": "e_dag", "from": "driver", "to": "dag", "label": "3.构建RDD血统" },
-        { "id": "e_stage", "from": "dag", "to": "ts", "label": "4.切分Stage" },
-        { "id": "e_task", "from": "ts", "to": "exec", "label": "5.分发Task" },
-        { "id": "e_fb", "from": "exec", "to": "ts", "label": "6.反馈与缓存" }
+        {
+          "id": "e_res",
+          "from": "driver",
+          "to": "cm",
+          "label": "1.注册申资源"
+        },
+        {
+          "id": "e_start",
+          "from": "cm",
+          "to": "exec",
+          "label": "2.启动进程"
+        },
+        {
+          "id": "e_dag",
+          "from": "driver",
+          "to": "dag",
+          "label": "3.构建RDD血统"
+        },
+        {
+          "id": "e_stage",
+          "from": "dag",
+          "to": "ts",
+          "label": "4.切分Stage"
+        },
+        {
+          "id": "e_task",
+          "from": "ts",
+          "to": "exec",
+          "label": "5.分发Task"
+        },
+        {
+          "id": "e_fb",
+          "from": "exec",
+          "to": "ts",
+          "label": "6.反馈与缓存"
+        }
       ],
       "steps": [
         {
           "stepTitle": "创建 SparkContext 并申请资源",
-          "activeNodes": ["driver", "cm"],
-          "activeEdges": ["e_res"],
+          "activeNodes": [
+            "driver",
+            "cm"
+          ],
+          "activeEdges": [
+            "e_res"
+          ],
           "caption": "Spark 应用提交后，Driver 创建 SparkContext 并向 Cluster Manager（Standalone/YARN/Mesos）注册，申请运行 Executor 所需集群资源。"
         },
         {
           "stepTitle": "工作节点启动驻留 Executor",
-          "activeNodes": ["cm", "exec"],
-          "activeEdges": ["e_start"],
+          "activeNodes": [
+            "cm",
+            "exec"
+          ],
+          "activeEdges": [
+            "e_start"
+          ],
           "caption": "资源管理器为应用分配资源并启动 Executor 进程；Executor 在应用运行期间一直驻留，通过多线程执行任务并汇报心跳。"
         },
         {
           "stepTitle": "惰性转换构建 DAG 血统",
-          "activeNodes": ["driver", "dag"],
-          "activeEdges": ["e_dag"],
+          "activeNodes": [
+            "driver",
+            "dag"
+          ],
+          "activeEdges": [
+            "e_dag"
+          ],
           "caption": "Transformation 算子（如 map、filter）仅记录父子 RDD 依赖轨迹而不立即计算；遇到 Action 算子（如 count、collect）时才向 DAGScheduler 提交 DAG。"
         },
         {
           "stepTitle": "遇宽依赖断开切分 Stage",
-          "activeNodes": ["dag", "ts"],
-          "activeEdges": ["e_stage"],
+          "activeNodes": [
+            "dag",
+            "ts"
+          ],
+          "activeEdges": [
+            "e_stage"
+          ],
           "caption": "DAGScheduler 从后向前反向解析依赖图：窄依赖合并入同一阶段实现内存 Pipeline 流水线，遇到 Shuffle 宽依赖则断开，将生成的任务集提交给 TaskScheduler。"
         },
         {
           "stepTitle": "多线程执行与 BlockManager 缓存",
-          "activeNodes": ["ts", "exec"],
-          "activeEdges": ["e_task", "e_fb"],
+          "activeNodes": [
+            "ts",
+            "exec"
+          ],
+          "activeEdges": [
+            "e_task",
+            "e_fb"
+          ],
           "caption": "TaskScheduler 结合数据本地性与延时调度将任务发往 Executor 执行，中间 RDD 可由 BlockManager 驻留内存以支撑后续迭代，结束后注销释放资源。"
+        }
+      ]
+    },
+    {
+      "chapterId": "ch9",
+      "demoTitle": "Hive HQL 编译执行与元数据解析全流程",
+      "nodes": [
+        {
+          "id": "cli",
+          "label": "Beeline / CLI",
+          "x": 12,
+          "y": 50
+        },
+        {
+          "id": "drv",
+          "label": "Driver / Parser",
+          "x": 35,
+          "y": 26
+        },
+        {
+          "id": "meta",
+          "label": "Metastore(MySQL)",
+          "x": 35,
+          "y": 78
+        },
+        {
+          "id": "opt",
+          "label": "Optimizer 优化器",
+          "x": 60,
+          "y": 26
+        },
+        {
+          "id": "yarn",
+          "label": "YARN / Tez / MR",
+          "x": 84,
+          "y": 26
+        },
+        {
+          "id": "hdfs",
+          "label": "HDFS 数据文件",
+          "x": 84,
+          "y": 78
+        }
+      ],
+      "edges": [
+        {
+          "id": "e_sql",
+          "from": "cli",
+          "to": "drv",
+          "label": "1.提交HiveQL"
+        },
+        {
+          "id": "e_meta_q",
+          "from": "drv",
+          "to": "meta",
+          "label": "2.查询表结构/路径"
+        },
+        {
+          "id": "e_meta_r",
+          "from": "meta",
+          "to": "drv",
+          "label": "3.返回Schema元数据"
+        },
+        {
+          "id": "e_opt",
+          "from": "drv",
+          "to": "opt",
+          "label": "4.语义校验生成逻辑计划"
+        },
+        {
+          "id": "e_exec",
+          "from": "opt",
+          "to": "yarn",
+          "label": "5.编译为物理DAG提交"
+        },
+        {
+          "id": "e_io",
+          "from": "yarn",
+          "to": "hdfs",
+          "label": "6.按读时模式扫描计算"
+        },
+        {
+          "id": "e_ret",
+          "from": "hdfs",
+          "to": "cli",
+          "label": "7.回传查询结果集"
+        }
+      ],
+      "steps": [
+        {
+          "stepTitle": "客户端提交 SQL 并由 Parser 构建抽象语法树",
+          "activeNodes": [
+            "cli",
+            "drv"
+          ],
+          "activeEdges": [
+            "e_sql"
+          ],
+          "caption": "用户通过 Beeline/HiveServer2 或 CLI 提交 HiveQL 查询，Driver 调用 Parser（基于 ANTLR）将 SQL 字符串解析为抽象语法树（AST）。"
+        },
+        {
+          "stepTitle": "访问关系型 Metastore 获取表结构与 HDFS 路径",
+          "activeNodes": [
+            "drv",
+            "meta"
+          ],
+          "activeEdges": [
+            "e_meta_q",
+            "e_meta_r"
+          ],
+          "caption": "语义分析器向外部关系数据库 Metastore（生产通常为 MySQL）查询表名、字段类型、分区目录与分隔符等元数据，验证 SQL 语法语义是否合法。"
+        },
+        {
+          "stepTitle": "执行谓词下推、列裁剪与逻辑/物理计划优化",
+          "activeNodes": [
+            "drv",
+            "opt"
+          ],
+          "activeEdges": [
+            "e_opt"
+          ],
+          "caption": "优化器将 WHERE 过滤条件尽可能推到表扫描阶段（谓词下推），剔除无关列（列裁剪），并把逻辑算子转化为 MapReduce、Tez 或 Spark 物理执行 DAG。"
+        },
+        {
+          "stepTitle": "提交 YARN 并行扫描 HDFS 并返回结果",
+          "activeNodes": [
+            "opt",
+            "yarn",
+            "hdfs",
+            "cli"
+          ],
+          "activeEdges": [
+            "e_exec",
+            "e_io",
+            "e_ret"
+          ],
+          "caption": "计算引擎在 YARN 上调度任务并行读取 HDFS 目录中的原始文件，按“读时模式”解析分隔符完成聚合，最后将结果回传给客户端展示。"
         }
       ]
     }
@@ -408,6 +871,49 @@
           ]
         }
       ]
+    },
+    {
+      "chapterId": "ch7",
+      "title": "MapReduce 与 Spark 及 Flink 计算范式对比",
+      "dimensions": [
+        "核心数据抽象",
+        "中间数据存储",
+        "典型处理延迟",
+        "容错机制",
+        "最擅长场景"
+      ],
+      "items": [
+        {
+          "name": "Hadoop MapReduce",
+          "values": [
+            "磁盘键值对 (Key-Value)",
+            "每轮强制落盘 HDFS / 本地磁盘",
+            "分钟级～小时级",
+            "Task 失败重试 + HDFS 副本",
+            "超大规模 T+1 离线批处理、容错优先"
+          ]
+        },
+        {
+          "name": "Apache Spark",
+          "values": [
+            "RDD / DataFrame / Dataset",
+            "优先内存驻留，不足时溢写磁盘",
+            "秒级（批）/ 亚秒级（微批）",
+            "Lineage 血缘关系按分区局部重算",
+            "迭代计算、SQL 数仓、机器学习与特征工程"
+          ]
+        },
+        {
+          "name": "Apache Flink",
+          "values": [
+            "有界/无界数据流（DataStream）",
+            "内存态流转 + 托管状态后端",
+            "毫秒级低延迟（原生流）",
+            "Chandy-Lamport 异步 Checkpoint",
+            "实时风控、事件驱动应用、流批一体分析"
+          ]
+        }
+      ]
     }
   ],
   "labs": [
@@ -478,7 +984,8 @@
         "Reduce 任务与 Map 任务同样必须严格遵循“计算向数据靠拢”的本地性原则"
       ],
       "answerIndex": 2,
-      "explanation": "InputSplit 只是记录数据位置与长度的逻辑切分；不同 Map 任务及不同 Reduce 任务之间互不通信；只有 Map 阶段全部完成后 Reduce 才开始计算，且只有 Map 需要考虑数据局部性。"
+      "explanation": "InputSplit 只是记录数据位置与长度的逻辑切分；不同 Map 任务及不同 Reduce 任务之间互不通信；只有 Map 阶段全部完成后 Reduce 才开始计算，且只有 Map 需要考虑数据局部性。",
+      "difficulty": "基础"
     },
     {
       "chapterId": "ch7",
@@ -490,7 +997,8 @@
         "所有 MapReduce 任务（如求全局算术平均值）都可以直接使用同一个 Reducer 作为 Combiner"
       ],
       "answerIndex": 3,
-      "explanation": "Combiner 绝不能改变 Reduce 任务的最终计算语义。累加、求最大值等满足结合律与交换律的场景适用 Combiner，而直接求平均值等场景若先局部求平均再汇总会导致结果错误。"
+      "explanation": "Combiner 绝不能改变 Reduce 任务的最终计算语义。累加、求最大值等满足结合律与交换律的场景适用 Combiner，而直接求平均值等场景若先局部求平均再汇总会导致结果错误。",
+      "difficulty": "综合"
     },
     {
       "chapterId": "ch7",
@@ -502,7 +1010,8 @@
         "50 轮归并得到 10 个大文件"
       ],
       "answerIndex": 1,
-      "explanation": "每轮最多归并 io.sort.factor（默认 10）个溢写文件，50 个溢写文件经 5 轮归并得到 5 个大文件，这些大文件不再继续归并成单个大文件，而是直接输入 Reduce 任务以减少磁盘读写开销。"
+      "explanation": "每轮最多归并 io.sort.factor（默认 10）个溢写文件，50 个溢写文件经 5 轮归并得到 5 个大文件，这些大文件不再继续归并成单个大文件，而是直接输入 Reduce 任务以减少磁盘读写开销。",
+      "difficulty": "综合"
     },
     {
       "chapterId": "ch8",
@@ -514,7 +1023,8 @@
         "HDFS 联邦架构中只要存在多个名称节点，便不再需要为单个名称节点部署后备节点"
       ],
       "answerIndex": 2,
-      "explanation": "Secondary NameNode 仅负责定期合并 FsImage 与 EditLog，无法提供热备份；HDFS HA 解决单点故障但本质仍是单活跃名称节点；HDFS 联邦解决了扩展性、吞吐量与隔离性，但每个名称节点仍需各自配置后备节点解决单点故障。"
+      "explanation": "Secondary NameNode 仅负责定期合并 FsImage 与 EditLog，无法提供热备份；HDFS HA 解决单点故障但本质仍是单活跃名称节点；HDFS 联邦解决了扩展性、吞吐量与隔离性，但每个名称节点仍需各自配置后备节点解决单点故障。",
+      "difficulty": "综合"
     },
     {
       "chapterId": "ch8",
@@ -526,7 +1036,8 @@
         "Resource Scheduler（资源调度器）"
       ],
       "answerIndex": 1,
-      "explanation": "YARN 将原 JobTracker 的三大功能拆分：ResourceManager 负责全局资源管理与分配，ApplicationMaster 负责单个应用的资源二次分配、任务调度监控与失败重启，NodeManager 负责单节点上抽象 Container 的生命周期管理。"
+      "explanation": "YARN 将原 JobTracker 的三大功能拆分：ResourceManager 负责全局资源管理与分配，ApplicationMaster 负责单个应用的资源二次分配、任务调度监控与失败重启，NodeManager 负责单节点上抽象 Container 的生命周期管理。",
+      "difficulty": "进阶"
     },
     {
       "chapterId": "ch9",
@@ -538,7 +1049,8 @@
         "删除 Hive 的外部表（EXTERNAL TABLE）时，会同步彻底删除 HDFS 上的原始数据文件"
       ],
       "answerIndex": 2,
-      "explanation": "Hive 依赖 HDFS 存储数据、Metastore 存储元数据，仅支持有限索引，因底层作业调度开销延迟多达分钟级；删除外部表时仅删除元数据而不删除 HDFS 上的实际数据。"
+      "explanation": "Hive 依赖 HDFS 存储数据、Metastore 存储元数据，仅支持有限索引，因底层作业调度开销延迟多达分钟级；删除外部表时仅删除元数据而不删除 HDFS 上的实际数据。",
+      "difficulty": "进阶"
     },
     {
       "chapterId": "ch9",
@@ -550,7 +1062,8 @@
         "物理执行计划（Physical Plan）"
       ],
       "answerIndex": 1,
-      "explanation": "Hive 编译流程依次为：由 Antlr 对 SQL 进行词法语法解析生成抽象语法树（AST）-> 遍历 AST 转为查询块（QueryBlock）-> 生成逻辑操作树（OperatorTree）-> 逻辑优化 -> 生成 MapReduce 任务 -> 物理优化 -> 执行器运行。"
+      "explanation": "Hive 编译流程依次为：由 Antlr 对 SQL 进行词法语法解析生成抽象语法树（AST）-> 遍历 AST 转为查询块（QueryBlock）-> 生成逻辑操作树（OperatorTree）-> 逻辑优化 -> 生成 MapReduce 任务 -> 物理优化 -> 执行器运行。",
+      "difficulty": "综合"
     },
     {
       "chapterId": "ch9",
@@ -562,7 +1075,8 @@
         "当内存放不下中间数据时，Impala 会自动将中间数据溢写到外存磁盘继续完成大批量任务"
       ],
       "answerIndex": 3,
-      "explanation": "Hive 在内存不足时会利用外存保证批量任务完成，而 Impala 在内存放不下数据时不会利用外存，因此更适合输出数据较小的交互式查询。"
+      "explanation": "Hive 在内存不足时会利用外存保证批量任务完成，而 Impala 在内存放不下数据时不会利用外存，因此更适合输出数据较小的交互式查询。",
+      "difficulty": "进阶"
     },
     {
       "chapterId": "ch10",
@@ -574,7 +1088,8 @@
         "输入数据集是否存储在 HDFS 还是本地文件系统"
       ],
       "answerIndex": 1,
-      "explanation": "DAGScheduler 从后向前反向解析 RDD 依赖图：窄依赖（如 map、filter）可在同一 Stage 内实施流水线（Pipeline）优化，一旦遇到宽依赖（如 groupByKey、非协同分区 join）就断开并切分出新的 Stage。"
+      "explanation": "DAGScheduler 从后向前反向解析 RDD 依赖图：窄依赖（如 map、filter）可在同一 Stage 内实施流水线（Pipeline）优化，一旦遇到宽依赖（如 groupByKey、非协同分区 join）就断开并切分出新的 Stage。",
+      "difficulty": "综合"
     },
     {
       "chapterId": "ch10",
@@ -586,7 +1101,138 @@
         "完全将 Shuffle 中间数据保存在内存而不写入任何本地磁盘文件"
       ],
       "answerIndex": 2,
-      "explanation": "为避免 m×r 个小文件压垮文件系统，Spark Map 端将多个桶写入同一个数据文件并生成索引文件；Reduce 端通常无需强制排序，通过 HashMap 结构的 Aggregator 边拉取边聚合（内存不足时仍会溢写磁盘）。"
+      "explanation": "为避免 m×r 个小文件压垮文件系统，Spark Map 端将多个桶写入同一个数据文件并生成索引文件；Reduce 端通常无需强制排序，通过 HashMap 结构的 Aggregator 边拉取边聚合（内存不足时仍会溢写磁盘）。",
+      "difficulty": "基础"
+    },
+    {
+      "chapterId": "ch7",
+      "difficulty": "进阶",
+      "question": "在 MapReduce 中，以下哪一种聚合运算不能直接把 Reduce 函数原样当作 Combiner 在 Map 端使用？",
+      "options": [
+        "统计每个单词出现的总次数（SUM）",
+        "计算每个分组中的最大值（MAX）",
+        "直接计算每个分组的算术平均值（AVG）",
+        "计算每个分组中的最小值（MIN）"
+      ],
+      "answerIndex": 2,
+      "explanation": "Combiner 要求操作满足结合律与交换律。平均值不满足结合律（局部平均再平均不等于全局平均），需改用“(局部和, 局部个数)”二元组才能安全合并。"
+    },
+    {
+      "chapterId": "ch7",
+      "difficulty": "基础",
+      "question": "如果一个 MapReduce 作业只需要执行数据过滤（WHERE）和字段裁剪（SELECT），无需跨节点聚合，最佳优化方式是？",
+      "options": [
+        "将 Reduce 任务数设为 0（Map-only 作业），彻底跳过 Shuffle 阶段",
+        "把 HDFS 副本数改为 10 份",
+        "把所有数据强制发送到单个 Reducer 进行排序",
+        "禁用 InputSplit 切分，只启动 1 个 Map 任务"
+      ],
+      "answerIndex": 0,
+      "explanation": "只需过滤与投影的任务属于 Embarrassingly Parallel，设为 0 个 Reducer 可直接输出 Map 结果至 HDFS，省去全部 Shuffle 排序与网络传输开销。"
+    },
+    {
+      "chapterId": "ch8",
+      "difficulty": "进阶",
+      "question": "Hadoop 2.0 中，HDFS Federation（联邦）与 HDFS HA（高可用）分别主要解决什么问题？",
+      "options": [
+        "HA 解决计算引擎只能跑 MR 的问题；Federation 解决磁盘坏道校验问题",
+        "HA 解决单 NameNode 单点故障问题；Federation 解决单个 NameNode 内存元数据容量天花板及命名空间隔离问题",
+        "两者功能完全相同，生产中只能二选一",
+        "HA 用来替换 YARN 的资源调度；Federation 用来替换 ZooKeeper"
+      ],
+      "answerIndex": 1,
+      "explanation": "HA 通过 Active/Standby 双活实现故障自动切换；Federation 通过多个独立 NameNode 共享底层 DataNode 存储池来突破单机内存元数据上限。"
+    },
+    {
+      "chapterId": "ch8",
+      "difficulty": "综合",
+      "question": "在 Apache Kafka 分布式消息系统中，关于消息顺序性与消费组的表述正确的是？",
+      "options": [
+        "Kafka 保证同一个 Topic 下跨所有 Partition 的消息全局严格有序",
+        "Kafka 仅保证单个 Partition 内部消息按写入顺序有序；同一时刻一个 Partition 最多被同一消费组内的一个消费者消费",
+        "Kafka 通过把所有消息永久保存在 JVM 堆内存中实现零拷贝",
+        "Kafka 必须依赖关系型数据库 MySQL 存储每条业务消息"
+      ],
+      "answerIndex": 1,
+      "explanation": "Kafka 基于磁盘顺序追加写与 OS PageCache/sendfile 零拷贝；顺序性仅在单个 Partition 内严格成立，且同消费组内消费者与分区为互斥分配关系。"
+    },
+    {
+      "chapterId": "ch8",
+      "difficulty": "基础",
+      "question": "与链式串行执行的传统 MapReduce 相比，Apache Tez 引擎的核心加速机制是？",
+      "options": [
+        "把 HDFS 数据全部转移到客户端本地笔记本磁盘",
+        "将多步作业编排为单个有向无环图（DAG），减少中间结果反复落盘 HDFS 与作业重复启停开销",
+        "强制关闭所有节点的数据校验与容错",
+        "仅允许单线程执行 SQL 查询"
+      ],
+      "answerIndex": 1,
+      "explanation": "Tez 把原本需要多个独立 MR 作业串行落盘的任务整合为单个 DAG 执行计划，大幅降低 Hive/Pig 等复杂查询的 I/O 与调度延迟。"
+    },
+    {
+      "chapterId": "ch9",
+      "difficulty": "基础",
+      "question": "在 Hive 中执行 DROP TABLE 删除一张表时，内部表（Managed）与外部表（External）的关键区别是？",
+      "options": [
+        "内部表仅删元数据保留 HDFS 数据；外部表同时删除元数据和数据",
+        "内部表会同时删除 Metastore 元数据与 HDFS 上的实际数据；外部表仅删除元数据而保留 HDFS 原始数据",
+        "外部表不能使用 WHERE 子句过滤",
+        "内部表不支持 PARTITIONED BY 分区"
+      ],
+      "answerIndex": 1,
+      "explanation": "正因外部表删除时不会误删底层数据文件，企业数据湖的原始贴源层（ODS）通常统一建为 EXTERNAL TABLE。"
+    },
+    {
+      "chapterId": "ch9",
+      "difficulty": "进阶",
+      "question": "以下关于 Hive 中“分区（Partition）”与“分桶（Bucket）”的说法，正确的是？",
+      "options": [
+        "分区对应 HDFS 上的独立子目录（适合低基数字段如日期），分桶对应同一目录下的多个哈希拆分文件（适合高基数字段）",
+        "分区只能用于外部表，分桶只能用于内部表",
+        "分桶会为每个不同用户 ID 单独创建一个 HDFS 子目录",
+        "二者在底层物理存储上完全一致，没有任何区别"
+      ],
+      "answerIndex": 0,
+      "explanation": "分区通过目录隔离实现分区裁剪（如 dt=2026-12-01），若用在超高基数字段会引发小文件风暴；分桶通过哈希取模切分成固定数量文件，利于抽样和 Bucket MapJoin。"
+    },
+    {
+      "chapterId": "ch10",
+      "difficulty": "进阶",
+      "question": "在 Spark 编程中，为什么通常推荐使用 reduceByKey 而不是 groupByKey 来完成按键汇总？",
+      "options": [
+        "groupByKey 属于窄依赖，而 reduceByKey 属于宽依赖",
+        "reduceByKey 会在 Shuffle 网络传输前先在 Map 端进行局部预聚合，显著降低网络 I/O 和 OOM 风险",
+        "groupByKey 不支持分布式运行，只能在 Driver 单机执行",
+        "reduceByKey 会跳过所有 Transformation 惰性求值直接落盘"
+      ],
+      "answerIndex": 1,
+      "explanation": "两者都是宽依赖并会触发 Shuffle，但 reduceByKey 自带类似 Combiner 的 Map 端预聚合，能大幅减少跨节点传输的数据体积。"
+    },
+    {
+      "chapterId": "ch10",
+      "difficulty": "基础",
+      "question": "在以下 Spark 算子中，属于 Action（行动算子，会立即触发作业执行）的是？",
+      "options": [
+        "map()",
+        "filter()",
+        "flatMap()",
+        "collect()"
+      ],
+      "answerIndex": 3,
+      "explanation": "map、filter、flatMap 均为惰性求值的 Transformation 转换算子，只记录血缘 DAG；collect() 等行动算子才真正触发集群计算并返回结果。"
+    },
+    {
+      "chapterId": "ch10",
+      "difficulty": "综合",
+      "question": "关于 Spark 1.2/2.0 后默认采用的 Sort Shuffle 相对于早期 Hash Shuffle 的核心改进，表述正确的是？",
+      "options": [
+        "将每个 Map Task 输出的文件数从 R 个缩减为 2 个（.data 与 .index），避免海量小文件耗尽句柄与磁盘随机 I/O",
+        "取消了所有 Shuffle 磁盘文件，要求集群内存必须大于总数据量 10 倍",
+        "把所有数据集中到 Driver 节点进行单线程排序",
+        "只允许在 Local 模式下运行，不再支持 YARN"
+      ],
+      "answerIndex": 0,
+      "explanation": "Hash Shuffle 生成 M × R 个小文件导致扩展性崩溃；Sort Shuffle 每个 Map 仅产出数据与索引 2 个文件（总数 2 × M），大幅提升大规模作业稳定性。"
     }
   ]
 }

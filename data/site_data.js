@@ -1,18 +1,17 @@
-// 自动生成文件 — 请勿手工直接编辑本文件！
-// 修改各模块 modules/Mx_<name>/Mx_data.json 后，运行 `python tools/build_site.py` 重新生成。
+// 自动生成文件 — 基于 modules/Mx_<name>/Mx_data.json 生成。
 window.COURSE_DATA = {
   "courseTitle": "《大数据技术原理与应用》交互式课程站",
   "bookTitle": "大数据技术原理与应用—概念、存储、处理、分析与应用（第 3 版）",
-  "generatedAt": "2026-12-20T12:45:52+08:00",
+  "generatedAt": "2026-12-21T19:15:12+08:00",
   "stats": {
     "partCount": 4,
     "moduleCount": 5,
     "chapterCount": 17,
     "keyPointCount": 98,
-    "demoCount": 12,
-    "comparisonCount": 17,
+    "demoCount": 17,
+    "comparisonCount": 21,
     "labCount": 8,
-    "quizCount": 49,
+    "quizCount": 85,
     "slideCount": 5
   },
   "parts": [
@@ -95,27 +94,45 @@ window.COURSE_DATA = {
           "keyPoints": [
             {
               "title": "第三次信息化浪潮",
-              "summary": "1980年PC、1995年互联网与2010年大数据、云计算、物联网构成三次浪潮；数据产生经历运营式、用户原创内容与感知式三个阶段。"
+              "summary": "1980年PC、1995年互联网与2010年大数据、云计算、物联网构成三次浪潮；数据产生经历运营式、用户原创内容与感知式三个阶段。",
+              "detail": "信息化浪潮以约 15 年为周期演进：PC 时代解决了个人办公效率，互联网时代实现了信息互联共享，而大数据时代的核心驱动力转向“存储成本骤降 + 算力弹性化 + 终端无处不在的感知采集”。伴随数据量爆炸，数据生产方式由企业后台主动录入（运营式），过渡到论坛/博客/社交平台的用户主动创作（UGC），再发展到传感器、监控摄像头与可穿戴设备持续自动上报（感知式），数据规模呈指数级跃升。",
+              "example": "例如：银行核心交易账本属于运营式数据；微博动态与短视频评论属于用户原创内容；智能电表每秒回传电流电压、自动驾驶汽车每秒采集 1 GB 激光雷达点云则属于感知式数据。",
+              "pitfall": "切勿将三个数据产生阶段理解为“后者完全取代前者”——现实业务中往往是三者并存叠加，电商平台既有订单交易（运营式），也有商品评价（UGC），还有仓储温湿度传感流（感知式）。"
             },
             {
               "title": "大数据四大核心特征",
-              "summary": "4V特征指数据量大（Volume，年增约50%）、类型繁多（Variety，非结构化约90%）、处理速度快（Velocity，秒级响应）与价值密度低（Value）。"
+              "summary": "4V特征指数据量大（Volume，年增约50%）、类型繁多（Variety，非结构化约90%）、处理速度快（Velocity，秒级响应）与价值密度低（Value）。",
+              "detail": "大数据 4V 特征彼此关联并共同决定技术选型：Volume（海量）迫使单机纵向扩容失效，引出分布式存储；Variety（多样）打破传统关系型二维表限制，包含结构化、半结构化（JSON/XML/日志）与非结构化（音视频/图像）数据；Velocity（高速）要求毫秒到秒级的流式处理而非隔夜批处理；Value（价值密度低）则意味着必须从海量冗余原始数据中通过清洗、挖掘与建模提炼高价值洞见，这也是大数据与传统 BI 的本质区别。",
+              "example": "以城市卡口监控视频为例：1 小时 1080P 视频体量高达数 GB（Volume/Variety），实时卡口车流需秒级识别（Velocity），但真正用于案件追踪的可能只有其中 1 秒钟的某个车牌画面（Value 密度极低）。",
+              "pitfall": "常见误区是把“Value”误解为“大数据没有价值”，或只用“TB/PB 数据量”作为判断大数据的唯一标准；事实上“低价值密度、高总价值”才是 Value 的准确含义。"
             },
             {
               "title": "科学研究第四范式与思维转变",
-              "summary": "吉姆·格雷总结科研历经实验、理论、计算与数据密集型科学四范式；大数据推动思维转向全样而非抽样、效率而非精确、相关而非因果。"
+              "summary": "吉姆·格雷总结科研历经实验、理论、计算与数据密集型科学四范式；大数据推动思维转向全样而非抽样、效率而非精确、相关而非因果。",
+              "detail": "图灵奖得主吉姆·格雷总结了科学研究四次范式演进：实验科学（经验观察）、理论科学（牛顿定律等公式推导）、计算科学（计算机数值仿真）以及数据密集型科学（第四范式——直接从海量观测数据中通过统计与机器学习发现未知规律）。相应地，维克托·舍恩伯格提出三大思维变革：样本从“抽样”转向“全量”（样本=总体），精度从“绝对精确”转向“容忍混杂、拥抱规模”，分析目标从强求“因果关系”转向优先发掘高价值“相关关系”。",
+              "example": "推荐系统和流感趋势预测就是典型案例：电商平台不需要先证明用户“为什么”同时买两件商品（因果），只需从全量购物车日志中稳定捕捉两者高频共现的相关关系，就能产生商业价值。",
+              "pitfall": "“重相关轻因果”并非否定因果科学。在医疗用药、金融风控归因与政策评估等高风险场景中，单纯相关性可能带来伪相关误导，仍需结合因果推断与专家验证。"
             },
             {
               "title": "关键技术栈与四大计算模式",
-              "summary": "大数据涵盖采集预处理、存储管理、处理分析与安全隐私层；计算模式分为批处理（MapReduce）、流计算（Flink）、图计算与查询分析。"
+              "summary": "大数据涵盖采集预处理、存储管理、处理分析与安全隐私层；计算模式分为批处理（MapReduce）、流计算（Flink）、图计算与查询分析。",
+              "detail": "大数据全链路技术栈涵盖采集（Flume/Sqoop/Logstash）、存储管理（HDFS/HBase/NoSQL）、并行计算、分析挖掘（MLlib/Mahout）、可视化及安全隐私六大层。针对不同延时与数据结构，计算层分化出四大模式：批处理（面向静态海量数据集追求高吞吐，如 MapReduce、Spark）、流处理（面向无界实时流追求低延迟，如 Storm、Flink）、图计算（面向强关联顶点与边执行超步迭代，如 Pregel、GraphX）以及查询分析（面向交互式 OLAP 多维探索，如 Hive、Impala）。",
+              "example": "电商大促场景会同时用到多种模式：T+1 结算报表走 Spark 批处理，实时 GMV 大屏走 Flink 流处理，刷单团伙识别走 Pregel/GraphX 图计算，运营自助取数走 Hive/Impala。",
+              "pitfall": "不要把“查询分析”与“OLTP 在线事务处理”混为一谈：Hive/Impala 面向读多写少的海量分析（OLAP），不适合高频单行更新与强事务扣款场景。"
             },
             {
               "title": "六层产业链与多行业典型应用",
-              "summary": "大数据广泛赋能制造、金融、交通、医疗与物流等行业；产业链由IT基础设施、数据源、数据管理、数据分析、数据平台与应用六层构成。"
+              "summary": "大数据广泛赋能制造、金融、交通、医疗与物流等行业；产业链由IT基础设施、数据源、数据管理、数据分析、数据平台与应用六层构成。",
+              "detail": "大数据产业并非只有算法公司，而是由 IT 基础设施层、数据源层、数据管理层、数据分析层、数据平台层和数据应用层六层构成的生态体系。基础设施提供服务器、存储与网络虚拟化资源；数据源层覆盖互联网、政府、企业与物联网；中间三层将原始数据加工成可调用的服务与模型；最顶层直接赋能金融、制造、医疗、交通、政务等千行百业，形成“数据采集 → 加工资产化 → 业务闭环变现”的价值链。",
+              "example": "以智能物流为例：云厂商提供底层算力（基础设施层），电商与快递手持终端产生面单轨迹（数据源层），Hadoop/Flink 平台完成清洗调度（管理与分析层），最终落地为智能分单与预发货服务（应用层）。",
+              "pitfall": "并非所有企业都需要自建完整六层栈；中小团队往往直接复用公有云基础设施与托管数据平台（如 RDS、EMR、MaxCompute），聚焦最顶层的业务应用层。"
             },
             {
               "title": "云·数·物三位一体协同机制",
-              "summary": "云计算（IaaS/PaaS/SaaS）提供弹性算力与存储底座，物联网依托四层架构汇聚感知数据，大数据负责挖掘价值，三者融合共生。"
+              "summary": "云计算（IaaS/PaaS/SaaS）提供弹性算力与存储底座，物联网依托四层架构汇聚感知数据，大数据负责挖掘价值，三者融合共生。",
+              "detail": "云计算、大数据与物联网三者是高度互补的“三位一体”架构：物联网是“感官与神经末梢”，通过 RFID、传感器与移动终端持续采集物理世界状态；云计算是“骨骼与肌肉”，依托虚拟化提供按需弹性伸缩的存储、网络与计算资源；大数据则是“大脑与智慧中枢”，将物联网汇入的海量数据在云计算底座上完成清洗、建模与决策输出，再反向指导物理设备执行。",
+              "example": "智慧农业大棚中，土壤湿度与光照传感器（物联网）持续将数据上传至云端弹性集群（云计算），平台基于历史产量与气象模型分析后（大数据），自动下发灌溉与遮阳指令。",
+              "pitfall": "考试常考三者的核心定位区别：云计算关注“IT 资源如何按需交付与调度”，物联网关注“物与物如何连接与采集”，大数据关注“海量数据如何提取价值”。"
             }
           ]
         },
@@ -126,27 +143,47 @@ window.COURSE_DATA = {
           "keyPoints": [
             {
               "title": "谷歌三大论文渊源",
-              "summary": "源于 Apache Nutch，借鉴 Google 的 GFS、MapReduce 与 BigTable 论文开源实现 HDFS、MapReduce 与 HBase。"
+              "summary": "源于 Apache Nutch，借鉴 Google 的 GFS、MapReduce 与 BigTable 论文开源实现 HDFS、MapReduce 与 HBase。",
+              "detail": "Google 在 2003–2006 年连续发表的三篇经典论文奠定了现代分布式大数据系统的理论基石：《The Google File System》(GFS, 2003) 解决了海量文件在廉价硬件上的高容错分块存储；《MapReduce》(2004) 提出了面向大规模批处理的分而治之编程模型；《BigTable》(2006) 实现了基于稀疏多维列族表的结构化/半结构化扩展存储。Doug Cutting 等人据此用 Java 开源实现了 Hadoop，其中 HDFS 对应 GFS、MapReduce 同名对应、HBase 对应 BigTable。",
+              "example": "三篇论文与开源实现的一一映射：GFS → HDFS；MapReduce → Hadoop MapReduce；BigTable → HBase（外加 Chubby 分布式锁服务 → ZooKeeper）。",
+              "pitfall": "注意不要把 Spark 或 Flink 归入 Google 三驾马车直系对应——它们是后续为了突破 MapReduce 磁盘 I/O 瓶颈和批处理延迟限制而诞生的第二、三代计算引擎。"
             },
             {
               "title": "核心特性与三代演进",
-              "summary": "具备高可靠、高效、高扩展、高容错与低成本特性；架构从 1.0 演进至引入 YARN 的 2.0，再到要求 JDK 1.8 与支持可擦除编码的 3.0。"
+              "summary": "具备高可靠、高效、高扩展、高容错与低成本特性；架构从 1.0 演进至引入 YARN 的 2.0，再到要求 JDK 1.8 与支持可擦除编码的 3.0。",
+              "detail": "Hadoop 具有高可靠性（多副本与自动故障转移）、高扩展性（横向增加廉价节点）、高效性（并发处理与本地计算）与高容错性（任务失败自动重试）等特性。其三代架构演进解决了不同阶段的核心痛点：Hadoop 1.0 由 HDFS + MapReduce 紧耦合组成，存在单 NameNode 瓶颈且只能跑 MR；Hadoop 2.0 引入 YARN 解耦资源调度与计算框架，并加入 HDFS HA 与 Federation；Hadoop 3.0 进一步引入纠删码（EC，存储开销从 3 副本 200% 降至约 50%）、多 Standby NameNode 及 GPU/Docker 支持。",
+              "example": "在 100 TB 冷数据归档场景下，Hadoop 2.x 默认三副本需要 300 TB 物理盘空间；Hadoop 3.x 采用 RS(6,3) 纠删码仅需 150 TB，大幅降低存储硬件成本。",
+              "pitfall": "Hadoop 3.x 默认 HDFS 块大小是 128MB（早期 Hadoop 1.x 及部分教材老版本描述为 64MB），写配置和答题时要留意版本差异。"
             },
             {
               "title": "Hadoop 开源生态系统全景",
-              "summary": "以 HDFS 与 MapReduce 为核心，协同列式库 HBase、数仓 Hive、数据流 Pig、机器学习 Mahout、ZooKeeper、Flume 与 Sqoop。"
+              "summary": "以 HDFS 与 MapReduce 为核心，协同列式库 HBase、数仓 Hive、数据流 Pig、机器学习 Mahout、ZooKeeper、Flume 与 Sqoop。",
+              "detail": "Hadoop 生态已从最初的存储+计算双组件演进为完整的数据操作系统：底层由 HDFS 与 YARN 提供存储和资源调度；计算引擎层并行运行 MapReduce（离线批）、Spark（内存计算）、Flink（流批一体）与 Tez；存储与数仓层包含 HBase（列族库）与 Hive（SQL 数仓）；数据集成层依靠 Sqoop（关系库 ↔ HDFS）、Flume（日志流采集）与 Kafka（消息缓冲）；协调与运维则依赖 ZooKeeper（选举/配置同步）与 Ambari/Oozie。",
+              "example": "经典企业数据链路：MySQL 业务表通过 Sqoop 定时导入 HDFS，Nginx 实时日志经 Flume 写入 Kafka，批数据进 Hive/Spark 离线建模，实时流进 Flink 计算，全链路元数据与选主交由 ZooKeeper 护航。",
+              "pitfall": "容易混淆数据采集工具 Sqoop 与 Flume：Sqoop 擅长“关系型数据库与 HDFS 之间的批量结构化同步”，Flume 则擅长“海量分布式日志与事件流的实时收集聚合”。"
             },
             {
               "title": "三种集群部署运行模式",
-              "summary": "单机模式使用本地文件系统适合调试；伪分布式在单机模拟多守护进程并启用 HDFS；完全分布式跨多节点部署，满足生产级海量计算。"
+              "summary": "单机模式使用本地文件系统适合调试；伪分布式在单机模拟多守护进程并启用 HDFS；完全分布式跨多节点部署，满足生产级海量计算。",
+              "detail": "Hadoop 支持三种运行模式以满足从学习到生产的不同需求：单机模式（Standalone）不启动任何 HDFS/YARN 守护进程，所有任务在单个 JVM 内直接读写本地文件系统，最适合快速调试 MapReduce 逻辑；伪分布式模式（Pseudo-Distributed）在一台机器上用独立 Java 进程模拟 NameNode、DataNode、ResourceManager 等全部角色，验证完整 RPC 与配置文件；完全分布式模式（Fully Distributed）则将主从角色分布到多台物理机或云主机，具备真正容灾与高吞吐能力。",
+              "example": "课堂实验一般采用伪分布式模式：只需 1 台 Linux 虚拟机即可通过 jps 看到 NameNode、DataNode、SecondaryNameNode 等独立进程，并访问 http://localhost:9870 浏览 HDFS 目录。",
+              "pitfall": "单机模式下无需执行 hdfs namenode -format 和 start-dfs.sh，若在伪分布式里反复误执行 namenode -format 会导致 NameNode 与 DataNode 的 clusterID 不一致，引发 DataNode 启动失败。"
             },
             {
               "title": "Linux 用户与 SSH 免密准备",
-              "summary": "创建 hadoop 用户并授权 sudo，使用 ssh-keygen 配置 SSH 无密码登录，安装 JDK 1.8 以上版本并在 ~/.bashrc 配置 JAVA_HOME。"
+              "summary": "创建 hadoop 用户并授权 sudo，使用 ssh-keygen 配置 SSH 无密码登录，安装 JDK 1.8 以上版本并在 ~/.bashrc 配置 JAVA_HOME。",
+              "detail": "在部署 Hadoop 伪分布式或集群前，规范的 Linux 环境准备直接决定后续启停是否顺利：首先创建专用用户（如 hadoop）并赋予 sudo 权限，避免以 root 运行导致权限混乱；其次安装匹配版本的 JDK 并正确配置 JAVA_HOME；最关键的一步是配置 SSH 免密登录——因为 start-dfs.sh 需通过 SSH 自动远程拉起从节点（即便伪分布式也需免密登录 localhost），通过 ssh-keygen 生成密钥对并写入 authorized_keys（权限必须设为 600）。",
+              "example": "SSH 免密与权限检查核心命令如右方代码所示；若提示仍需密码，优先检查 ~/.ssh 目录权限（应为 700）和 authorized_keys（应为 600）。",
+              "pitfall": "环境变量只写进 ~/.bashrc 却忘了执行 source ~/.bashrc 使其生效，或者在 etc/hadoop/hadoop-env.sh 里未显式指定 JAVA_HOME，是新手启动报错率最高的原因。",
+              "code": "ssh-keygen -t rsa -P \"\" -f ~/.ssh/id_rsa\ncat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys\nchmod 700 ~/.ssh && chmod 600 ~/.ssh/authorized_keys\nssh localhost"
             },
             {
               "title": "伪分布式 XML 配置与启停",
-              "summary": "配置 core-site.xml 与 hdfs-site.xml，经 hdfs namenode -format 格式化后用 start-dfs.sh 启动并访问 9870 端口。"
+              "summary": "配置 core-site.xml 与 hdfs-site.xml，经 hdfs namenode -format 格式化后用 start-dfs.sh 启动并访问 9870 端口。",
+              "detail": "Hadoop 伪分布式部署依赖核心 XML 配置文件协同工作：core-site.xml 声明全局默认文件系统地址（fs.defaultFS）及临时目录（hadoop.tmp.dir）；hdfs-site.xml 指定副本数（单机必须改为 1，否则块无法达到 3 副本健康状态）以及 NameNode/DataNode 数据存储目录；启动前仅在首次执行 hdfs namenode -format 初始化命名空间元数据，随后运行 start-dfs.sh 并用 jps 检查进程是否齐全。",
+              "example": "关键配置示例（注意临时目录建议指向自定义持久化路径，避免 /tmp 重启被系统清空导致元数据丢失）。",
+              "pitfall": "Hadoop 3.x Web 管理界面端口已由 2.x 的 50070 更改为 9870；另外每次重启实验前确认已停止旧进程，不要随意二次格式化 NameNode。",
+              "code": "<!-- core-site.xml -->\n<property>\n  <name>fs.defaultFS</name>\n  <value>hdfs://localhost:9000</value>\n</property>\n<!-- hdfs-site.xml -->\n<property>\n  <name>dfs.replication</name>\n  <value>1</value>\n</property>"
             }
           ]
         }
@@ -618,8 +655,7 @@ window.COURSE_DATA = {
           "labId": "实验1",
           "title": "熟悉常用的Linux操作和Hadoop操作",
           "goal": "掌握 Ubuntu 下 hadoop 用户权限、SSH 无密码登录与 JDK 1.8 环境变量配置，完成 Hadoop 3.1.3 伪分布式 XML 核心参数设置、NameNode 格式化、HDFS 启停及常用文件操作。",
-          "commands": "# 1. 配置本机 SSH 无密码登录（须先安装 openssh-server）\nssh-keygen -t rsa\ncat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys\n# 2. 修改 ~/.bashrc 配置 JDK 1.8 并使其生效\nexport JAVA_HOME=/usr/lib/jvm/jdk1.8.0_162 && source ~/.bashrc\n# 3. 核对 core-site.xml (fs.defaultFS=hdfs://localhost:9000) 与 hdfs-site.xml (dfs.replication=1) 后格式化\ncd /usr/local/hadoop && ./bin/hdfs namenode -format\n# 4. 启动 HDFS、核验守护进程（Web UI 为 http://localhost:9870）\n./sbin/start-dfs.sh\njps\n# 5. 在 HDFS 创建目录、上传文件、运行 Grep 示例并验证实验文件操作\n./bin/hdfs dfs -mkdir -p /user/hadoop\n./bin/hdfs dfs -mkdir input\n./bin/hdfs dfs -put ./etc/hadoop/*.xml input\n./bin/hadoop jar /usr/local/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.1.3.jar grep input output 'dfs[a-z.]+'\n./bin/hdfs dfs -cat output/*\n./bin/hdfs dfs -rm -r output\n# 6. 关闭 HDFS 守护进程\n./sbin/stop-dfs.sh",
-          "commandList": [
+          "commands": [
             "# 1. 配置本机 SSH 无密码登录（须先安装 openssh-server）",
             "ssh-keygen -t rsa",
             "cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys",
@@ -653,7 +689,8 @@ window.COURSE_DATA = {
             "Value（价值密度低）"
           ],
           "answerIndex": 3,
-          "explanation": "大数据总体商业与科研价值高，但单位数据的价值密度较低（Value），必须通过高效的分布式筛选与挖掘才能从海量冗余中提炼关键信息。"
+          "explanation": "大数据总体商业与科研价值高，但单位数据的价值密度较低（Value），必须通过高效的分布式筛选与挖掘才能从海量冗余中提炼关键信息。",
+          "difficulty": "基础"
         },
         {
           "chapterId": "ch1",
@@ -665,7 +702,8 @@ window.COURSE_DATA = {
             "以海量数据挖掘与关联探索为核心的数据密集型科学发现"
           ],
           "answerIndex": 3,
-          "explanation": "第四范式即“数据密集型科学发现”，计算机不再仅用于仿真验证已知公式，而是先有海量数据，再通过计算从中发现未知规律与理论。"
+          "explanation": "第四范式即“数据密集型科学发现”，计算机不再仅用于仿真验证已知公式，而是先有海量数据，再通过计算从中发现未知规律与理论。",
+          "difficulty": "进阶"
         },
         {
           "chapterId": "ch1",
@@ -677,7 +715,8 @@ window.COURSE_DATA = {
             "抽样而非全样、效率而非精确、相关而非因果"
           ],
           "answerIndex": 1,
-          "explanation": "借助分布式存储与并行计算，大数据分析可直接处理全集数据（避免抽样误差放大），更看重秒级响应效率以及数据间的相关性而非追问因果机理。"
+          "explanation": "借助分布式存储与并行计算，大数据分析可直接处理全集数据（避免抽样误差放大），更看重秒级响应效率以及数据间的相关性而非追问因果机理。",
+          "difficulty": "综合"
         },
         {
           "chapterId": "ch1",
@@ -689,7 +728,8 @@ window.COURSE_DATA = {
             "查询分析计算模式，如 Google Dremel、Impala"
           ],
           "answerIndex": 0,
-          "explanation": "MapReduce 在表达多迭代、稀疏结构与细粒度图数据时效率较低；大规模图计算需采用 Pregel、GraphX、Flink Gelly 等专用图计算框架。"
+          "explanation": "MapReduce 在表达多迭代、稀疏结构与细粒度图数据时效率较低；大规模图计算需采用 Pregel、GraphX、Flink Gelly 等专用图计算框架。",
+          "difficulty": "综合"
         },
         {
           "chapterId": "ch2",
@@ -701,7 +741,8 @@ window.COURSE_DATA = {
             "GFS、MapReduce、Dremel"
           ],
           "answerIndex": 1,
-          "explanation": "Google 发布的 GFS、MapReduce 与 BigTable 三篇论文直接催生了开源生态中的 HDFS、Hadoop MapReduce 与 HBase；Chubby 则对应 ZooKeeper。"
+          "explanation": "Google 发布的 GFS、MapReduce 与 BigTable 三篇论文直接催生了开源生态中的 HDFS、Hadoop MapReduce 与 HBase；Chubby 则对应 ZooKeeper。",
+          "difficulty": "进阶"
         },
         {
           "chapterId": "ch2",
@@ -713,7 +754,8 @@ window.COURSE_DATA = {
             "放弃 Java 语言重构为纯 C++ 实现，不再支持 Linux"
           ],
           "answerIndex": 2,
-          "explanation": "因 JDK 1.7 停止更新，Hadoop 3.0 将最低依赖提升至 JDK 1.8，并新增 HDFS 可擦除编码、多 NameNode 支持、任务级本地优化及基于 cgroup 的隔离等特性。"
+          "explanation": "因 JDK 1.7 停止更新，Hadoop 3.0 将最低依赖提升至 JDK 1.8，并新增 HDFS 可擦除编码、多 NameNode 支持、任务级本地优化及基于 cgroup 的隔离等特性。",
+          "difficulty": "综合"
         },
         {
           "chapterId": "ch2",
@@ -725,7 +767,8 @@ window.COURSE_DATA = {
             "Pig"
           ],
           "answerIndex": 2,
-          "explanation": "Sqoop（SQL-to-Hadoop）通过 JDBC 接口在关系数据库与 Hadoop 之间导入导出数据并支持增量更新；Flume 专用于海量日志采集，ZooKeeper 负责分布式协调。"
+          "explanation": "Sqoop（SQL-to-Hadoop）通过 JDBC 接口在关系数据库与 Hadoop 之间导入导出数据并支持增量更新；Flume 专用于海量日志采集，ZooKeeper 负责分布式协调。",
+          "difficulty": "基础"
         },
         {
           "chapterId": "ch2",
@@ -737,13 +780,36 @@ window.COURSE_DATA = {
             "Master、RegionServer、QuorumPeerMain，Web 端口 16010"
           ],
           "answerIndex": 0,
-          "explanation": "Hadoop 3.x 启动 HDFS 后通过 jps 可看到 NameNode、DataNode 与 SecondaryNameNode 三个守护进程，默认 NameNode Web 管理页面端口由 2.x 的 50070 变更为 9870。"
+          "explanation": "Hadoop 3.x 启动 HDFS 后通过 jps 可看到 NameNode、DataNode 与 SecondaryNameNode 三个守护进程，默认 NameNode Web 管理页面端口由 2.x 的 50070 变更为 9870。",
+          "difficulty": "进阶"
+        },
+        {
+          "chapterId": "ch1",
+          "difficulty": "进阶",
+          "question": "在“云计算、大数据、物联网”三位一体协同关系中，以下关于三者角色定位的表述最准确的是？",
+          "options": [
+            "物联网提供底层弹性算力，大数据负责终端感知采集，云计算负责价值挖掘",
+            "物联网负责数据感知与采集，云计算提供弹性基础设施与算力，大数据负责挖掘分析并反哺决策",
+            "云计算取代大数据完成非结构化分析，物联网仅用于局域网内文件共享",
+            "三者互相排斥，在智慧城市系统中通常只能选择其中一种技术建设"
+          ],
+          "answerIndex": 1,
+          "explanation": "物联网是收集物理世界信号的“感官”，云计算是按需提供算力与存储的“底座”，大数据是在云端加工提取价值并输出决策的“大脑”。"
+        },
+        {
+          "chapterId": "ch2",
+          "difficulty": "进阶",
+          "question": "关于 Hadoop 三种运行模式及 Hadoop 3.x 伪分布式配置，以下说法正确的是？",
+          "options": [
+            "单机模式需要提前启动 NameNode 和 DataNode 两个后台进程",
+            "在 Hadoop 3.x 伪分布式部署中，应将 dfs.replication 设为 1 并在首次启动前执行一次 namenode -format",
+            "每次重启 Linux 虚拟机后都必须重新执行 hdfs namenode -format，否则 HDFS 无法读取旧数据",
+            "Hadoop 3.x 默认 HDFS Web 管理页面端口仍然是 50070，且不支持纠删码"
+          ],
+          "answerIndex": 1,
+          "explanation": "单机模式不启动守护进程；伪分布式只有 1 个 DataNode，需将副本数设为 1；反复格式化会清空命名空间并导致 clusterID 不一致；Hadoop 3.x 的 NameNode Web 端口已变更为 9870。"
         }
-      ],
-      "folder": "M1_basics",
-      "partTitle": "第一篇 大数据基础",
-      "pageEstimate": "42 页（课件约 20 页）",
-      "ownerRole": "成员 A（基础与分布式存储）"
+      ]
     },
     {
       "id": "M2",
@@ -768,27 +834,46 @@ window.COURSE_DATA = {
           "keyPoints": [
             {
               "title": "大块设计与流式读取",
-              "summary": "采用远大于本地磁盘块的数据块（教材默认 64MB，Hadoop 3.x 为 128MB）分摊寻址与定位开销，支持超大文件切分与高吞吐流式扫描，但不适于低延迟或海量小文件。"
+              "summary": "采用远大于本地磁盘块的数据块（教材默认 64MB，Hadoop 3.x 为 128MB）分摊寻址与定位开销，支持超大文件切分与高吞吐流式扫描，但不适于低延迟或海量小文件。",
+              "detail": "传统本地文件系统块大小通常为 4KB，若用于 TB 级文件会产生海量寻道定位与元数据记录。HDFS 将块大小放大到 64MB/128MB，使磁头传输数据时间远超寻道时间（寻道开销占传输时间不足 1%），同时大幅压缩 NameNode 内存中的块映射条目数。此外，单个大文件被切分到多台 DataNode 上，使 MapReduce/Spark 能够天然按块并行读取。",
+              "example": "假设 1 GB 文件按 128MB 切块，只需 8 个块元数据（约 1.2 KB 内存）即可定位；而若一个 1 KB 文件独享一个块元数据（约 150 B），1 亿个小文件就会额外吞噬约 15 GB NameNode 内存。",
+              "pitfall": "“块大小设成 128MB”并不意味着存入 10 KB 的小文件就会白白占用 128MB 磁盘空间——物理磁盘仍按实际文件大小分配，真正浪费的是 NameNode 的内存元数据。"
             },
             {
               "title": "主从架构与命名空间",
-              "summary": "采用单 NameNode 主从结构维护目录树与块映射，更新先写 EditLog 再结合 FsImage 启动重构；DataNode 在本地保存块并定期发送心跳。"
+              "summary": "采用单 NameNode 主从结构维护目录树与块映射，更新先写 EditLog 再结合 FsImage 启动重构；DataNode 在本地保存块并定期发送心跳。",
+              "detail": "HDFS 采用典型的单主多从架构：NameNode 驻留内存管理整个文件系统的目录树（Namespace）、文件权限及“文件 → 块列表”的映射（注意：它不在磁盘上永久保存“块 → DataNode 位置”映射，而是在启动时由各 DataNode 主动上报 BlockReport 动态重建）。对命名空间的任何写操作会先追加写入顺序日志 EditLog，定期与镜像文件 FsImage 合并，确保重启时能快速完整还原元数据。",
+              "example": "集群启动时，NameNode 会先进入安全模式（Safe Mode），只接受读请求不接受写请求；等满足最小副本率（默认 dfs.namenode.safemode.threshold-pct=0.999）的块报告收齐后自动退出安全模式。",
+              "pitfall": "若在安全模式下强行上传或删除文件会报错 Cannot delete ... NameNode is in safe mode，此时需先等待启动检查完成或排查宕机 DataNode。"
             },
             {
               "title": "第二名称节点检查点机制",
-              "summary": "第二名称节点定期触发切换 EditLog.new，拉取 FsImage 与 EditLog 合并生成 FsImage.ckpt 回传替换，仅起检查点作用而非热备。"
+              "summary": "第二名称节点定期触发切换 EditLog.new，拉取 FsImage 与 EditLog 合并生成 FsImage.ckpt 回传替换，仅起检查点作用而非热备。",
+              "detail": "如果 NameNode 长时间运行不重启，EditLog 会无限膨胀，导致下次启动重放日志耗费数十分钟甚至数小时。SecondaryNameNode 通过定期触发检查点（Checkpoint）分担合并压力：它通知 NameNode 滚动切换至新的 EditLog.new，通过 HTTP 拉取旧的 FsImage 与 EditLog，在自身内存中合并生成新的 FsImage.ckpt，再回传替换 NameNode 上的旧 FsImage，从而控制日志体积与重启时间。",
+              "example": "典型触发条件（满足其一）：距离上次 Checkpoint 满 1 小时（3600 秒），或 EditLog 事务操作数达到 100 万条。",
+              "pitfall": "面试与考试高频陷阱：SecondaryNameNode 不是 NameNode 的热备节点！它不接收客户端实时读写请求，也不具备自动故障切换（Failover）能力；真正的双活热备需要 Hadoop 2.x 引入的 HDFS HA（Active/Standby NameNode + ZooKeeper）。"
             },
             {
               "title": "机架感知三副本放置策略",
-              "summary": "默认冗余因子为 3：第 1 副本就近放在写节点，第 2 副本置于不同机架节点，第 3 副本置于与第 1 副本同机架的另一节点，兼顾跨机架容灾、就近读取与写带宽。"
+              "summary": "默认冗余因子为 3：第 1 副本就近放在写节点，第 2 副本置于不同机架节点，第 3 副本置于与第 1 副本同机架的另一节点，兼顾跨机架容灾、就近读取与写带宽。",
+              "detail": "HDFS 机架感知（Rack Awareness）副本放置策略在“数据可靠性、写带宽开销与读局部性”之间取得了极佳工程平衡。默认 3 副本放置规则如下：当写客户端位于集群内某 DataNode 上时，第 1 副本直接写本节点；第 2 副本随机选在不同机架的某个节点（防止整架交换机或电源故障导致数据丢失）；第 3 副本选在与第 1 副本同机架但不同节点上（降低跨机架交换机带宽消耗）。",
+              "example": "机架拓扑：机架 A 有 DN1、DN2，机架 B 有 DN3。若 DN1 发起写入，副本分布即为 DN1（A）→ DN2（A）→ DN3（B），或者先跨机架再同机架（Hadoop 2.x/3.x 实际默认顺序多为 DN1→DN3(B)→DN4(B)，教材经典描述是同机架放两份、异机架放一份，核心特征一致：2 份在某机架，1 份在另一机架）。",
+              "pitfall": "如果 HDFS 未配置机架感知脚本，所有节点会被默认归入 /default-rack，系统无法做到真正的跨机架容灾。"
             },
             {
               "title": "流水线复制与客户端读写",
-              "summary": "读文件时通过 DFSInputStream 就近直连 DataNode；写文件时 DFSOutputStream 按分包沿三副本流水线转发并逆向回传 ACK。"
+              "summary": "读文件时通过 DFSInputStream 就近直连 DataNode；写文件时 DFSOutputStream 按分包沿三副本流水线转发并逆向回传 ACK。",
+              "detail": "读写分离且绕开 NameNode 数据通道是 HDFS 实现高吞吐的关键：读文件时，Client 向 NameNode 获取块的 DataNode 列表（按与客户端网络距离排序），随后用 DFSInputStream 直连最近且健康的 DataNode 流式拉取数据；写文件时，Client 用 DFSOutputStream 将数据切分为 64KB Packet，仅发往流水线第一个 DataNode，由各节点边落盘边向下游节点串联转发，全部写完后 ACK 确认包沿逆向回传至客户端。",
+              "example": "写入 3 副本时，客户端自身的上行网络带宽只需发送 1 份数据（而非 3 份），另外 2 份由 DataNode 之间流水线并行接力传输，显著缓解客户端出口拥堵。",
+              "pitfall": "写流水线途中如果某个 DataNode 故障，客户端会关闭当前流水线、把已发送未确认的 Packet 放回队列头部，剔除坏节点后重构新流水线继续写入，后续由 NameNode 异步补齐不足的副本数。"
             },
             {
               "title": "硬件容错与编程接口实践",
-              "summary": "依靠心跳超时检测宕机并补齐副本，借助 MD5/SHA-1 校验块错误；提供 hadoop fs Shell、9870 端口 Web 界面及 FileSystem Java API。"
+              "summary": "依靠心跳超时检测宕机并补齐副本，借助 MD5/SHA-1 校验块错误；提供 hadoop fs Shell、9870 端口 Web 界面及 FileSystem Java API。",
+              "detail": "HDFS 假定“硬件故障是常态而非异常”，内置多重容错：DataNode 默认每 3 秒发送心跳、每 10 分钟或超时后判定失联（默认约 10 分 30 秒），NameNode 随即将其上数据块标记为副本不足并调度其他节点重新复制；同时每个数据块附带独立校验和文件（CRC32/MD5），读取时若校验失败会自动切换至其他健康副本并标记坏块。对外提供统一的 Shell、Web UI 与 Java API。",
+              "example": "常见 HDFS 文件操作与排查命令如下（支持 hdfs dfs 与旧版 hadoop fs）。",
+              "pitfall": "HDFS 遵循“一次写入、多次读取”（WORM）模型，不支持多用户并发随机修改文件中间某个字节，也不适合要求毫秒级响应的在线交易业务。",
+              "code": "hdfs dfs -mkdir -p /user/hadoop/input\nhdfs dfs -put local.txt /user/hadoop/input/\nhdfs dfs -cat /user/hadoop/input/local.txt\nhdfs fsck /user/hadoop/input/local.txt -files -blocks -locations"
             }
           ]
         },
@@ -799,27 +884,46 @@ window.COURSE_DATA = {
           "keyPoints": [
             {
               "title": "四维稀疏数据模型",
-              "summary": "以〈行键, 列族, 列限定符, 时间戳〉四维坐标索引字节数组，行键按字典序排列；概念视图呈稀疏二维表，物理视图按列族分离存储且不保存空单元格，节省空间与 I/O。"
+              "summary": "以〈行键, 列族, 列限定符, 时间戳〉四维坐标索引字节数组，行键按字典序排列；概念视图呈稀疏二维表，物理视图按列族分离存储且不保存空单元格，节省空间与 I/O。",
+              "detail": "HBase 是面向列族的开源 BigTable 实现，逻辑上是一张可水平扩展到数十亿行、数百万列的稀疏多维排序映射表。每个单元格（Cell）由四维坐标唯一精确定位：(RowKey, ColumnFamily:Qualifier, Timestamp) -> Value。表按 RowKey 字典序排列存储，为空的列不占用任何磁盘空间，且同一个单元格可以保存多个历史版本（按时间戳倒序排列），非常适合稀疏属性与时序版本数据。",
+              "example": "以网页快照表为例：RowKey = \"com.example/index\"，cf:html 在 t=100 与 t=200 分别存有两个版本的 HTML 内容；用户 A 若无 cf:video 列则完全不落盘占位。",
+              "pitfall": "行键（RowKey）设计是 HBase 性能命门：若直接用自增 ID 或顺序时间戳作为 RowKey，所有新写入会集中打到最后一台 RegionServer，造成严重“写热点”；工程上常通过散列前缀（Salting）、反转或哈希拼装打散。"
             },
             {
               "title": "分区分裂与三层寻址",
-              "summary": "表按行键切分为 Region 并自动等分；客户端依次经 ZooKeeper、-ROOT- 与 .META. 完成三级寻址（容量达 2^34 个 Region）并缓存路由。"
+              "summary": "表按行键切分为 Region 并自动等分；客户端依次经 ZooKeeper、-ROOT- 与 .META. 完成三级寻址（容量达 2^34 个 Region）并缓存路由。",
+              "detail": "当单张表的行数持续增长时，HBase 会按 RowKey 范围横向切分为多个连续的 Region（默认上限达到阈值后自动分裂为两个子 Region），并均衡分配给集群中的 RegionServer。为快速定位任意 RowKey 落在哪台服务器上，早期教材描述了经典三层寻址：ZooKeeper → -ROOT- 表 → .META. 表 → 用户 Region；HBase 0.96 之后简化为两层（ZooKeeper 直接指向 hbase:meta 系统表），同时客户端会缓存位置映射，常规读写无需每次查 ZooKeeper。",
+              "example": "寻址链路（教材经典三层）：Client → ZooKeeper 查 -ROOT- 位置 → 读 -ROOT- 查 .META. 位置 → 读 .META. 查目标用户 Region 所在 RegionServer → 直连读写数据。",
+              "pitfall": "HBase 新版（0.96+）已移除 -ROOT- 表，由 ZooKeeper 直接记录 hbase:meta 位置。但考教材第 3 版选择题时仍需熟记 -ROOT- → .META. → 用户 Region 的经典三层逻辑。"
             },
             {
               "title": "三大功能组件协同架构",
-              "summary": "Client 通过 RPC 直连 RegionServer 读写；ZooKeeper 负责 Master 选主、状态监控与根表定位；HMaster 专注建表、负载均衡与迁移。"
+              "summary": "Client 通过 RPC 直连 RegionServer 读写；ZooKeeper 负责 Master 选主、状态监控与根表定位；HMaster 专注建表、负载均衡与迁移。",
+              "detail": "HBase 集群由三大核心角色协同工作：ZooKeeper 负责选举唯一活跃 Master（避免脑裂）、监控 RegionServer 上下线心跳并保存元数据表入口；HMaster 负责表的 DDL 操作（建/删/改表）、Region 分配与负载均衡，但它不参与实际读写数据流；RegionServer 真正承载用户 Region，直接响应客户端的 Get/Put/Scan 请求并管理底层的 HFile 读写与分裂。",
+              "example": "即便 HMaster 短期宕机重启，只要 ZooKeeper 与 RegionServer 正常运行，已有表的正常读写请求依然不受中断（仅暂停建表、迁移等管理操作）。",
+              "pitfall": "HBase 本身并不直接管理磁盘硬件冗余，所有物理 HFile 和 WAL（HLog）都持久化在底层的 HDFS 之上，由 HDFS 副本机制保证数据可靠性。"
             },
             {
               "title": "Store 刷写与文件合并",
-              "summary": "每个 Region 按列族分设 Store，内含内存 MemStore 与磁盘 StoreFile（HDFS 压缩 HFile）；满阈值 Flush 落盘，过多时触发合并分裂。"
+              "summary": "每个 Region 按列族分设 Store，内含内存 MemStore 与磁盘 StoreFile（HDFS 压缩 HFile）；满阈值 Flush 落盘，过多时触发合并分裂。",
+              "detail": "HBase 底层采用 LSM-Tree（日志结构合并树）写入思想，把随机写转化为顺序写：每个 Region 按列族划分为独立的 Store，Store 内包含一块内存缓冲 MemStore 和若干不可变磁盘文件 StoreFile（底层格式为 HDFS 上的 HFile）。新写入先按顺序追加到 HLog 并写入 MemStore；当 MemStore 写满（默认 128MB）便刷盘（Flush）生成一个有序不可变的新 StoreFile；当小 StoreFile 数量增多时触发合并（Minor/Major Compaction），提升读性能并物理清理已删除或过期版本数据。",
+              "example": "读取数据时，HBase 必须合并查询 MemStore + 多个 StoreFile（配合 BlockCache 缓存和布隆过滤器 BloomFilter 跳过不含目标行的 HFile），并按时间戳取最新版本返回。",
+              "pitfall": "HBase 的“删除”操作（Delete）并非立刻抹掉磁盘字节，而是写入一条墓碑标记（Tombstone）；真正释放磁盘空间要等到 Major Compaction 执行时。"
             },
             {
               "title": "HLog 预写日志容错恢复",
-              "summary": "同一 RegionServer 上所有 Region 共用单个 HLog 顺序追加写以减少寻址；宕机时由 Master 按 Region 拆分并交新节点重放恢复。"
+              "summary": "同一 RegionServer 上所有 Region 共用单个 HLog 顺序追加写以减少寻址；宕机时由 Master 按 Region 拆分并交新节点重放恢复。",
+              "detail": "由于新写入的数据暂存在 RegionServer 内存的 MemStore 中，一旦机器突然断电就会丢失内存数据。HLog（新版称 WAL，Write-Ahead Log）是先写日志机制：所有变更在写入 MemStore 之前必须先顺序持久化追加到 HDFS 上的 HLog 文件中（同一台 RegionServer 共享一个 HLog 以减少磁盘寻道）。当 RegionServer 宕机后，HMaster 通过 ZooKeeper 感知并拆分回放对应的 HLog，将未刷盘记录重放到新接管的 Region 上实现零丢失恢复。",
+              "example": "故障恢复顺序：ZK 检测到 RegionServer 临时节点失效 → HMaster 接管并将失效节点的 HLog 按 Region 切分（Log Splitting）→ 将 Region 重新分配至健康节点 → 新节点重放各自 HLog 恢复 MemStore 状态。",
+              "pitfall": "为了极端写入吞吐，HBase 允许单条 Put 关闭 WAL（Durability.SKIP_WAL），但这意味着宕机时未刷盘数据将永久丢失，一般只用于可重新计算的日志导入场景。"
             },
             {
               "title": "多元访问接口与局限权衡",
-              "summary": "支持 Java API、Shell、Thrift/REST 与 Pig/Hive；具备高伸缩与多版本特性，但仅支持行键索引与单行原子性，不支持多表连接。"
+              "summary": "支持 Java API、Shell、Thrift/REST 与 Pig/Hive；具备高伸缩与多版本特性，但仅支持行键索引与单行原子性，不支持多表连接。",
+              "detail": "HBase 提供丰富的访问途径：HBase Shell（适合快速验证建表与读写）、原生 Java Client API（最高效，支持批量 Put/Scan 与 Filter）、REST/Thrift 网关（供 Python/Go 等跨语言调用）以及与 MapReduce/Spark/Hive 的集成接口。但在选型上要清楚它的局限：不支持原生 SQL、不支持多表 JOIN、不支持跨行 ACID 事务，且二级索引能力较弱。",
+              "example": "常用 HBase Shell 建表与读写示例（创建表 student，含列族 info、score）。",
+              "pitfall": "切勿在一个 HBase 表里创建过多列族（官方建议通常不超过 2–3 个），因为每个列族都有独立 MemStore 且刷盘时会联动所有列族，过多列族会产生大量小文件与严重 I/O 放大。",
+              "code": "create 'student', 'info', 'score'\nput 'student', '2026001', 'info:name', 'Lin'\nput 'student', '2026001', 'score:bigdata', '95'\nget 'student', '2026001'\nscan 'student'"
             }
           ]
         },
@@ -830,27 +934,45 @@ window.COURSE_DATA = {
           "keyPoints": [
             {
               "title": "四大类非关系模型",
-              "summary": "典型 NoSQL 分为键值型（Redis）、列族型（HBase）、文档型（MongoDB）与图数据库（Neo4j），分别适配高速缓存、海量宽表、半结构化文档索引与复杂关联遍历。"
+              "summary": "典型 NoSQL 分为键值型（Redis）、列族型（HBase）、文档型（MongoDB）与图数据库（Neo4j），分别适配高速缓存、海量宽表、半结构化文档索引与复杂关联遍历。",
+              "detail": "NoSQL（Not Only SQL）并非否定 SQL，而是针对半结构化、非结构化及高并发水平扩展需求提供的互补数据库家族。四大类别各有鲜明模型特征：键值库（Redis/Memcached）像超大哈希表，适合极速缓存与会话；列族库（HBase/Cassandra）按列簇存储海量稀疏宽表；文档库（MongoDB/CouchDB）直接存 JSON/BSON 嵌套文档并支持内部字段索引；图库（Neo4j）用顶点、有向边和属性表达强关系，避免昂贵的多表 JOIN。",
+              "example": "同一电商平台往往组合使用多种 NoSQL：Redis 存购物车与秒杀库存，MongoDB 存结构多变的商品详情 JSON，HBase 存海量用户行为日志，Neo4j 做黑产欺诈关系网络挖掘。",
+              "pitfall": "注意不要混淆“列族数据库（HBase）”与“分析型列式数仓（ClickHouse/Parquet）”——HBase 主打在线低延迟随机读写，列式数仓主打批量聚合统计压缩扫描。"
             },
             {
               "title": "CAP定理三选二权衡",
-              "summary": "分布式系统无法兼得强一致性、可用性与分区容忍性。因分区必然发生，设计常在 CP（HBase、Neo4j）与 AP（Dynamo、Cassandra）间取舍。"
+              "summary": "分布式系统无法兼得强一致性、可用性与分区容忍性。因分区必然发生，设计常在 CP（HBase、Neo4j）与 AP（Dynamo、Cassandra）间取舍。",
+              "detail": "Eric Brewer 提出的 CAP 定理指出，一个分布式数据系统无法同时完全满足强一致性（Consistency）、高可用性（Availability）与分区容错性（Partition Tolerance）。由于真实广域网/机房网络抖动与断连不可避免（P 必须保留），分布式系统在发生网络分区时只能在 CP（宁可暂时拒绝部分写请求也要保数据一致）和 AP（优先响应可用读写，容忍短时读到旧副本）之间权衡。",
+              "example": "典型取舍：ZooKeeper、HBase、etcd 偏向 CP（宁愿短暂不可用也不能脑裂出现双主）；Cassandra、DynamoDB（默认配置）与 DNS 偏向 AP（先保证读写响应，事后同步修复一致）。",
+              "pitfall": "最大误区是把 CAP 当作“任何时刻三选二、平时也只能有两项”。准确表述是：当且仅当发生网络分区（P）时，才必须在 C 与 A 之间二选一；网络正常时系统完全可以同时做到 C 与 A。"
             },
             {
               "title": "关系数据库在 Web 2.0 局限",
-              "summary": "关系库难以应对十亿级记录查询、每秒万级并发及突发流量横向扩展，且 ACID 强事务、严格实时读写与复杂多表连接在多数互联网场景下代价高昂，反而成为性能负担。"
+              "summary": "关系库难以应对十亿级记录查询、每秒万级并发及突发流量横向扩展，且 ACID 强事务、严格实时读写与复杂多表连接在多数互联网场景下代价高昂，反而成为性能负担。",
+              "detail": "关系型数据库（RDBMS）诞生于单机与企业 ERP 时代，在 Web 2.0 高并发浪潮下暴露三大典型瓶颈：第一，高并发读写（每秒数万次写入）导致磁盘 I/O 与锁竞争骤增；第二，海量数据（PB 级）下表膨胀使索引失效、纵向买昂贵小型机成本失控；第三，高扩展与高可用要求严苛，传统严格 ACID 强一致性与僵硬的固定表模式（Schema）阻碍了敏捷迭代和水平分片。",
+              "example": "在传统 MySQL 单表里，给千万级订单表执行一次 ALTER TABLE 新增字段往往会触发锁表或漫长重建，而 MongoDB 允许新订单直接带上新 JSON 字段平滑写入。",
+              "pitfall": "NoSQL 兴起并不等于关系型数据库被淘汰。银行账本、订单支付扣款等需要严密 ACID 强事务与复杂 SQL 关联的核心业务，依然高度依赖 RDBMS 或 NewSQL。"
             },
             {
               "title": "BASE 柔性事务模型",
-              "summary": "与 ACID 刚性事务相对，BASE 倡导基本可用（允许局部节点故障仍服务）、软状态（副本同步存在短暂滞后）与最终一致性，以短暂一致性窗口换取高可用与横向扩展。"
+              "summary": "与 ACID 刚性事务相对，BASE 倡导基本可用（允许局部节点故障仍服务）、软状态（副本同步存在短暂滞后）与最终一致性，以短暂一致性窗口换取高可用与横向扩展。",
+              "detail": "BASE 是对 AP 倾向系统的工程总结，与传统 ACID（原子、一致、隔离、持久）形成对照：Basically Available（基本可用）允许在极端故障下损失部分非核心性能或功能（例如秒杀高峰降级推荐栏、延长响应时间）；Soft State（软状态）允许不同节点副本之间存在中间同步过渡态而不立刻报错；Eventually Consistent（最终一致性）保证在不再产生新更新后，经过一段时间所有副本最终收敛到同一状态。",
+              "example": "朋友圈点赞就是典型的 BASE：你点赞后页面立刻显示红心（软状态/基本可用），远端好友可能晚 1 秒才刷到最新赞数，但稍后所有人看到的总数必然收敛一致（最终一致性）。",
+              "pitfall": "不要把“最终一致性”理解为“永久不一致”或“数据会丢”——它的前提是副本同步协议会在有限时间窗口内完成收敛修复。"
             },
             {
               "title": "最终一致性五种变体",
-              "summary": "依据不一致性窗口内进程读取规则，最终一致性细分为因果一致性、读己之所写一致性、会话一致性、单调读一致性与单调写一致性，满足不同并发场景的读写语义需求。"
+              "summary": "依据不一致性窗口内进程读取规则，最终一致性细分为因果一致性、读己之所写一致性、会话一致性、单调读一致性与单调写一致性，满足不同并发场景的读写语义需求。",
+              "detail": "为满足不同业务对“弱一致性”的细腻体验诉求，最终一致性演化出五种常见变体：因果一致性（有因果关系的操作必须按序可见，如“回复”不能早于“主帖”出现）、读己之所写（用户改完自己的昵称或订单后刷新必须立刻看到新版）、会话一致性（同一登录会话内保证读己之所写）、单调读（读到新版本后绝不会倒退回更老的版本）与单调写（同一客户端的连续写操作按顺序串行落库）。",
+              "example": "典型例子：你在个人资料页把头像从 A 改成 B 后立刻刷新，如果路由到了尚未同步的从库却还显示 A，就破坏了“读己之所写”（通常可通过写后短时强制读主库来解决）。",
+              "pitfall": "单调读和读己之所写侧重点不同：读己之所写强调“我自己刚写入的必须可见”，单调读强调“我连续两次读取绝不出现时间倒流”。"
             },
             {
               "title": "从 NoSQL 到 NewSQL 演进",
-              "summary": "大数据时代形成 OldSQL、NoSQL 与 NewSQL 三阵营共存格局；NewSQL（如 Spanner、VoltDB）兼具 SQL/ACID 事务与分布式横向扩展。"
+              "summary": "大数据时代形成 OldSQL、NoSQL 与 NewSQL 三阵营共存格局；NewSQL（如 Spanner、VoltDB）兼具 SQL/ACID 事务与分布式横向扩展。",
+              "detail": "经历早期 NoSQL 牺牲 SQL 与事务带来的开发痛点后，行业演进出 NewSQL（代表产品：Google Spanner、TiDB、CockroachDB、OceanBase），试图融合两派所长：对外继续兼容标准 SQL 接口与分布式 ACID 强事务，对内采用分布式分片存储与共识协议（Paxos/Raft）实现类似 NoSQL 的水平扩展能力，从而打通大规模 OLTP 与 HTAP（混合事务/分析）场景。",
+              "example": "例如国内广泛应用的 TiDB 通过计算层（TiDB Server）与存储层（TiKV + Raft 多副本）分离，既能用 MySQL 协议直连，又能通过增加节点线性扩展存储容量与并发写入。",
+              "pitfall": "NewSQL 并非全面碾压所有场景——对于纯粹的超低延迟内存缓存（Redis）或非结构化图遍历（Neo4j），专用 NoSQL 依然拥有更低的资源开销与更优的专有性能。"
             }
           ]
         },
@@ -861,27 +983,45 @@ window.COURSE_DATA = {
           "keyPoints": [
             {
               "title": "云数据库概念与特性",
-              "summary": "云数据库以 SaaS 模式提供透明云端数据服务，具备动态可扩展、多节点冗余高可用、多租户按需付费低成本、兼容标准协议易用性、高性能、免维护与安全隔离七大特性。"
+              "summary": "云数据库以 SaaS 模式提供透明云端数据服务，具备动态可扩展、多节点冗余高可用、多租户按需付费低成本、兼容标准协议易用性、高性能、免维护与安全隔离七大特性。",
+              "detail": "云数据库并非某种全新的数据存储理论，而是把传统关系型或 NoSQL 数据库依托云计算虚拟化平台，以 SaaS/DBaaS（数据库即服务）形式按需对外交付。其七大核心特性分别直击自建痛点：动态可扩展（按负载弹性增减实例与存储）、高可用性（多副本容灾自动切换）、低成本（多租户共享池与按需付费）、易用性（兼容标准 SQL/协议）、高性能（SSD/缓存/读写分离优化）、免维护（云端自动备份打补丁）与安全隔离（加密、审计与访问控制）。",
+              "example": "初创团队使用阿里云 RDS 或 Amazon RDS 时，无需购买物理服务器和聘请专职 DBA，几分钟即可开通带主备容灾和自动快照备份的 MySQL 实例。",
+              "pitfall": "使用云数据库并不意味着“用户零安全责任”——云厂商负责底层硬件与平台高可用，但账号权限划分、强口令、白名单与业务 SQL 防注入仍属于用户责任边界。"
             },
             {
               "title": "UMP系统架构与组件",
-              "summary": "UMP 采用 Erlang 与 Mnesia，以 Controller 管元数据、Proxy 路由限流、Agent 管实例，借 ZooKeeper 与 RabbitMQ 协同。"
+              "summary": "UMP 采用 Erlang 与 Mnesia，以 Controller 管元数据、Proxy 路由限流、Agent 管实例，借 ZooKeeper 与 RabbitMQ 协同。",
+              "detail": "阿里巴巴 UMP（Unified MySQL Platform）是教材重点剖析的经典分布式云数据库系统。它基于高并发 Erlang 语言与分布式内存数据库 Mnesia 构建管控核心，各组件职责清晰：Mnesia 保存全局租户映射与元数据；Controller 负责集群监控、创建/销毁实例、调度扩缩容与故障恢复；Proxy 为用户提供统一透明连接入口，完成路由、鉴权、读写分离与限流；Agent 部署在每台物理宿主机上，负责实际拉起与管理本机 MySQL 实例；ZooKeeper 承担状态监测与选主，RabbitMQ 异步传递控制指令。",
+              "example": "当用户在控制台新建数据库实例时，Controller 会先挑选负载较低的宿主机并下发指令给对应 Agent 创建 MySQL 进程，再更新 Mnesia 路由表通知 Proxy 开始转发流量。",
+              "pitfall": "选择题常考组件职责混淆：记住 Controller 管控制决策与恢复、Agent 驻留宿主机管 MySQL 进程、Proxy 管透明路由/分库分表/读写分离、ZK 管健康探测与协调。"
             },
             {
               "title": "与传统及 NoSQL 数据库关系",
-              "summary": "云数据库并非全新数据模型，而是服务化交付形态，后端可采用关系模型（MySQL、SQL Server）或非关系模型（MongoDB、Redis），以低成本满足中小企业与弹性业务需求。"
+              "summary": "云数据库并非全新数据模型，而是服务化交付形态，后端可采用关系模型（MySQL、SQL Server）或非关系模型（MongoDB、Redis），以低成本满足中小企业与弹性业务需求。",
+              "detail": "从技术谱系看，传统关系数据库（RDBMS）与 NoSQL 定义的是“底层数据模型与事务语义”，而云数据库定义的是“交付模式与运维形态”。因此云数据库既可以托管关系模型（MySQL、PostgreSQL、SQL Server），也可以托管非关系模型（MongoDB、Redis、DynamoDB）。它特别适合业务波动大、初期预算紧张、缺乏专职 DBA 团队的中小企业以及需要快速弹性的互联网应用。",
+              "example": "大促活动期间，电商公司可以在云端临时将只读实例从 2 台扩到 10 台扛住查询峰值，大促结束后缩回 2 台并停止计费，避免自建机房的设备闲置浪费。",
+              "pitfall": "并非“上云的数据库就一定是分布式数据库”——单主备架构的托管 RDS 同样属于云数据库，而是否支持自动水平分片取决于具体产品形态。"
             },
             {
               "title": "主流云数据库产品矩阵",
-              "summary": "含 Amazon（SimpleDB、DynamoDB、RDS）、Google Cloud SQL、基于 VM 簇与 Fabric 的 SQL Azure 及阿里云 RDS、腾讯云。"
+              "summary": "含 Amazon（SimpleDB、DynamoDB、RDS）、Google Cloud SQL、基于 VM 簇与 Fabric 的 SQL Azure 及阿里云 RDS、腾讯云。",
+              "detail": "主流云数据库产品呈现“关系型托管 + NoSQL 托管”双轨并进格局：Amazon 提供托管关系库 RDS、早期键值/属性库 SimpleDB 及全托管超低延迟 NoSQL 服务 DynamoDB；Google 提供托管 MySQL/PostgreSQL 的 Cloud SQL；Microsoft 提供基于虚拟机簇与 Fabric 控制层的 SQL Azure；国内代表包括阿里云 RDS（底层即演化自 UMP 等技术体系）与腾讯云 CDB，广泛支撑政务、电商与游戏业务。",
+              "example": "架构对比：Amazon RDS 面向常规兼容 MySQL/PostgreSQL 的业务迁移；DynamoDB 面向需要毫秒级弹性吞吐、无固定模式的超大规模键值/文档场景。",
+              "pitfall": "在教材版本里，Amazon SimpleDB 被作为典型早期云数据库例子介绍，但如今现代 AWS 云原生架构中绝大多数新项目已转向更成熟的 DynamoDB。"
             },
             {
               "title": "UMP 容灾与读写分离机制",
-              "summary": "UMP 配双主 MySQL，ZooKeeper 测故障并由 Controller 经 RabbitMQ 通知 Proxy 无感切换；读写分离时写后 300ms 内读走主库。"
+              "summary": "UMP 配双主 MySQL，ZooKeeper 测故障并由 Controller 经 RabbitMQ 通知 Proxy 无感切换；读写分离时写后 300ms 内读走主库。",
+              "detail": "为保证单点硬件损坏不中断业务，UMP 给每个用户实例配置了双主 MySQL（Master1 与 Master2）。ZooKeeper 持续探测节点存活状态；一旦发现当前主库宕机，Controller 立即通过 RabbitMQ 广播变更指令，由 Proxy 自动将流量无感切换至备用主库。读写分离方面，为消除异步复制延迟造成的“刚写完马上查却查不到”问题，UMP 在写操作后的 300ms 时间窗内会强制将后续读请求路由至主库，过窗后再交由从库分担。",
+              "example": "场景：用户在 12:00:00.000 修改订单地址（走主库），在 12:00:00.120 刷新订单详情页（仍在 300ms 内，Proxy 自动定向读主库），确保读己之所写一致体验。",
+              "pitfall": "切勿误以为读写分离后所有读请求都永远走从库——写后极短窗口（UMP 设定 300ms）内必须走主库，否则会触发主从复制延迟带来的数据“丢失假象”。"
             },
             {
               "title": "分库分表与资源隔离安全",
-              "summary": "Proxy 支持 SQL 重写与分库分表结果合并；借愚公系统不停机迁库扩缩容，以 cgroup 和 QPS 限流隔离租户，辅以 SSL、白名单与 SQL 拦截。"
+              "summary": "Proxy 支持 SQL 重写与分库分表结果合并；借愚公系统不停机迁库扩缩容，以 cgroup 和 QPS 限流隔离租户，辅以 SSL、白名单与 SQL 拦截。",
+              "detail": "面对单库容量上限与多租户争抢资源风险，UMP 在 Proxy 层集成了透明 SQL 解析与重写引擎，支持自动分库分表路由与跨分片结果聚合合并，业务代码无需侵入大量分片逻辑。需要在线扩容迁移时，由“愚公系统”在后台完成全量拷贝与增量 binlog 同步，实现不停机平滑迁移。安全与隔离方面，借助 Linux cgroup 隔离 CPU/内存/磁盘 IO，配合 Proxy 级 QPS 限流防止“噪音邻居”，并辅以 SSL 加密传输、IP 白名单及高危 SQL 拦截规则。",
+              "example": "某租户突发慢查询导致连接飙升时，cgroup 与 QPS 限流会将其资源使用约束在配额内，避免拖垮同一物理宿主机上其他正常租户的数据库实例。",
+              "pitfall": "跨分片 JOIN、跨分片强事务与 ORDER BY ... LIMIT 大偏移分页在分库分表下开销远高于单机库，设计分片键时应尽量保证核心查询落在单个分片内。"
             }
           ]
         }
@@ -1291,6 +1431,145 @@ window.COURSE_DATA = {
               "caption": "传统单机关系数据库（如单节点 MySQL、SQL Server、PostgreSQL）将事务置于同一主机，放弃跨分区扩展（P），从而同时兼顾 ACID 强一致与本地可用性。"
             }
           ]
+        },
+        {
+          "chapterId": "ch6",
+          "demoTitle": "阿里 UMP 云数据库双主容灾与读写分离流程",
+          "nodes": [
+            {
+              "id": "client",
+              "label": "业务客户端",
+              "x": 12,
+              "y": 50
+            },
+            {
+              "id": "proxy",
+              "label": "UMP Proxy",
+              "x": 36,
+              "y": 50
+            },
+            {
+              "id": "ctrl",
+              "label": "Controller / MQ",
+              "x": 60,
+              "y": 16
+            },
+            {
+              "id": "zk",
+              "label": "ZooKeeper",
+              "x": 86,
+              "y": 16
+            },
+            {
+              "id": "m1",
+              "label": "MySQL 主库1",
+              "x": 64,
+              "y": 64
+            },
+            {
+              "id": "m2",
+              "label": "MySQL 备主2",
+              "x": 88,
+              "y": 80
+            }
+          ],
+          "edges": [
+            {
+              "id": "e_c_p",
+              "from": "client",
+              "to": "proxy",
+              "label": "1.统一SQL接入"
+            },
+            {
+              "id": "e_p_m1",
+              "from": "proxy",
+              "to": "m1",
+              "label": "2.写/300ms内读"
+            },
+            {
+              "id": "e_m1_m2",
+              "from": "m1",
+              "to": "m2",
+              "label": "3.双主异步复制"
+            },
+            {
+              "id": "e_zk_m1",
+              "from": "zk",
+              "to": "m1",
+              "label": "4.心跳故障探测"
+            },
+            {
+              "id": "e_zk_c",
+              "from": "zk",
+              "to": "ctrl",
+              "label": "5.上报主库失联"
+            },
+            {
+              "id": "e_ctrl_p",
+              "from": "ctrl",
+              "to": "proxy",
+              "label": "6.MQ通知切换"
+            },
+            {
+              "id": "e_p_m2",
+              "from": "proxy",
+              "to": "m2",
+              "label": "7.无感切换流量"
+            }
+          ],
+          "steps": [
+            {
+              "stepTitle": "客户端经由统一 Proxy 接入并执行读写路由",
+              "activeNodes": [
+                "client",
+                "proxy",
+                "m1"
+              ],
+              "activeEdges": [
+                "e_c_p",
+                "e_p_m1"
+              ],
+              "caption": "应用无需感知底层多台 MySQL 的真实 IP，所有 SQL 经由 Proxy 鉴权、限流与解析；正常情况下写请求发往主库 1，且在写操作后 300ms 内的读请求也强制走主库以防主从延迟。"
+            },
+            {
+              "stepTitle": "双主 MySQL 异步同步数据保障高可用",
+              "activeNodes": [
+                "m1",
+                "m2"
+              ],
+              "activeEdges": [
+                "e_m1_m2"
+              ],
+              "caption": "每个租户实例由两台主从配置的 MySQL 组成双主架构；日常只激活主库 1 承接写入，变更日志异步复制到备主 2，普通只读查询在超过 300ms 窗口后可分流降低主库压力。"
+            },
+            {
+              "stepTitle": "ZooKeeper 探测故障并上报 Controller",
+              "activeNodes": [
+                "zk",
+                "m1",
+                "ctrl"
+              ],
+              "activeEdges": [
+                "e_zk_m1",
+                "e_zk_c"
+              ],
+              "caption": "当主库 1 所在宿主机宕机或进程失联时，ZooKeeper 会快速检测到心跳异常并将故障事件通知管控核心 Controller。"
+            },
+            {
+              "stepTitle": "经 RabbitMQ 下发切换指令，Proxy 无感接管",
+              "activeNodes": [
+                "ctrl",
+                "proxy",
+                "m2",
+                "client"
+              ],
+              "activeEdges": [
+                "e_ctrl_p",
+                "e_p_m2"
+              ],
+              "caption": "Controller 通过 RabbitMQ 异步通知所有 Proxy 刷新路由表，流量无缝切至备主 2；后台随后调度 Agent 在新宿主机重建缺失副本，恢复双机热备状态。"
+            }
+          ]
         }
       ],
       "comparisons": [
@@ -1419,6 +1698,92 @@ window.COURSE_DATA = {
               ]
             }
           ]
+        },
+        {
+          "chapterId": "ch3",
+          "title": "HDFS 与 GFS 及传统本地文件系统对比",
+          "dimensions": [
+            "部署规模与硬件假设",
+            "数据块大小",
+            "容错与冗余机制",
+            "典型读写模式",
+            "元数据管理与一致性"
+          ],
+          "items": [
+            {
+              "name": "传统本地文件系统 (ext4/NTFS)",
+              "values": [
+                "单机磁盘，假定硬件故障率低",
+                "通常 4 KB",
+                "依赖单机 RAID/定期备份",
+                "低延迟随机读写、原地修改",
+                "本地 inode，严格 POSIX 一致"
+              ]
+            },
+            {
+              "name": "Google GFS",
+              "values": [
+                "大规模廉价集群，故障视为常态",
+                "默认 64 MB",
+                "默认 3 副本 + 校验和自动修复",
+                "大文件追加写、高吞吐流式读",
+                "单 Master，支持多客户端并发追加"
+              ]
+            },
+            {
+              "name": "Hadoop HDFS",
+              "values": [
+                "开源分布式集群，面向廉价 x86 节点",
+                "教材默认 64 MB，Hadoop 3.x 为 128 MB",
+                "默认 3 副本（3.x 可选纠删码 EC）",
+                "一次写入、多次流式读取（WORM）",
+                "NameNode 内存维护命名空间，不支持随机改写"
+              ]
+            }
+          ]
+        },
+        {
+          "chapterId": "ch4",
+          "title": "HBase 与传统关系数据库及 HDFS 对比",
+          "dimensions": [
+            "数据模型",
+            "读写延迟与模式",
+            "事务与 SQL 支持",
+            "水平扩展方式",
+            "最典型适用场景"
+          ],
+          "items": [
+            {
+              "name": "关系数据库 (MySQL)",
+              "values": [
+                "固定 Schema 二维关系表",
+                "毫秒级低延迟随机读写",
+                "完整 ACID 事务 + 标准 SQL / JOIN",
+                "垂直扩容为主，分库分表复杂",
+                "订单交易、账本结算、核心 ERP"
+              ]
+            },
+            {
+              "name": "分布式文件系统 (HDFS)",
+              "values": [
+                "非结构化/任意字节文件目录树",
+                "高吞吐批式流读，不支持随机改写",
+                "无事务、无索引、无 SQL",
+                "横向增加 DataNode 线性扩展",
+                "原始日志归档、数仓底层、离线批处理"
+              ]
+            },
+            {
+              "name": "HBase (依托 HDFS)",
+              "values": [
+                "稀疏多维列族表（RowKey+列+时间戳）",
+                "毫秒级点查与批量 Range Scan",
+                "仅支持单行原子性，无原生 SQL/JOIN",
+                "按 RowKey 分裂 Region 自动均衡扩容",
+                "海量宽表、时序监控、消息与画像实时检索"
+              ]
+            }
+          ]
         }
       ],
       "labs": [
@@ -1427,8 +1792,7 @@ window.COURSE_DATA = {
           "labId": "实验2",
           "title": "熟悉常用的HDFS操作",
           "goal": "理解 HDFS 在 Hadoop 体系中的角色，熟练使用 hadoop fs Shell 命令及 FileSystem/FSDataInputStream 等 Java API 完成文件上传、下载、查看、合并与过滤操作。",
-          "commands": "# 启动 HDFS 守护进程并创建目录\nstart-dfs.sh\nhadoop fs -mkdir -p /user/hadoop/input\n# 上传本地文本文件并查看目录与内容\nhadoop fs -put ./student_scores.txt /user/hadoop/input/\nhadoop fs -ls /user/hadoop/input\nhadoop fs -cat /user/hadoop/input/student_scores.txt\nhadoop fs -get /user/hadoop/input/student_scores.txt ./download.txt\nhadoop fs -getmerge /user/hadoop/input ./merged_scores.txt\nhadoop fs -rm /user/hadoop/input/student_scores.txt",
-          "commandList": [
+          "commands": [
             "# 启动 HDFS 守护进程并创建目录",
             "start-dfs.sh",
             "hadoop fs -mkdir -p /user/hadoop/input",
@@ -1446,8 +1810,7 @@ window.COURSE_DATA = {
           "labId": "实验3",
           "title": "熟悉常用的HBase操作",
           "goal": "掌握 HBase 集群启停及 HBase Shell 常用 DDL/DML 指令（建表、插入、单点 Get、全表 Scan、统计与删表），并能基于 Java API 完成表结构转换与单元格增删改查。",
-          "commands": "# 启动 HBase 集群并进入交互式 Shell\nstart-hbase.sh\nhbase shell\ncreate 'student', 'score'\nput 'student', 'zhangsan', 'score:English', '69'\nput 'student', 'zhangsan', 'score:Math', '86'\nscan 'student'\nget 'student', 'zhangsan', {COLUMN => 'score:English'}\ndescribe 'student'\ncount 'student'",
-          "commandList": [
+          "commands": [
             "# 启动 HBase 集群并进入交互式 Shell",
             "start-hbase.sh",
             "hbase shell",
@@ -1465,8 +1828,7 @@ window.COURSE_DATA = {
           "labId": "实验4",
           "title": "NoSQL和关系数据库的操作比较",
           "goal": "针对同一份学生成绩数据，分别使用 MySQL、HBase、Redis 与 MongoDB 的 Shell 及 Java 客户端完成建表/写入、查询与更新操作，深入体会四类数据模型的差异。",
-          "commands": "# MySQL 与 Redis 键值对操作示例\nmysql -u root -p -e \"USE bigdata_lab; SELECT Computer FROM student WHERE Name='zhangsan';\"\nredis-cli HSET student.zhangsan English 69 Math 86 Computer 77\nredis-cli HGETALL student.zhangsan\nredis-cli HGET student.zhangsan Computer\n# MongoDB 文档集合插入、投影查询与更新\nmongosh --eval \"use bigdata_lab; db.student.insertOne({name:'zhangsan', score:{English:69, Math:86, Computer:77}})\"\nmongosh --eval \"use bigdata_lab; db.student.find({name:'zhangsan'}, {score:1, _id:0})\"\nmongosh --eval \"use bigdata_lab; db.student.updateOne({name:'lisi'}, {$set:{'score.Math':95}})\"",
-          "commandList": [
+          "commands": [
             "# MySQL 与 Redis 键值对操作示例",
             "mysql -u root -p -e \"USE bigdata_lab; SELECT Computer FROM student WHERE Name='zhangsan';\"",
             "redis-cli HSET student.zhangsan English 69 Math 86 Computer 77",
@@ -1490,7 +1852,8 @@ window.COURSE_DATA = {
             "让海量几 KB 级别的小文件合并保存在 NameNode 内存中直接计算"
           ],
           "answerIndex": 3,
-          "explanation": "大块设计可分摊寻址开销、简化存储管理并减轻 NameNode 元数据压力；但每个文件、目录和块在 NameNode 中均约占 150 字节元数据，海量小文件反而会耗尽 NameNode 内存。"
+          "explanation": "大块设计可分摊寻址开销、简化存储管理并减轻 NameNode 元数据压力；但每个文件、目录和块在 NameNode 中均约占 150 字节元数据，海量小文件反而会耗尽 NameNode 内存。",
+          "difficulty": "基础"
         },
         {
           "chapterId": "ch3",
@@ -1502,7 +1865,8 @@ window.COURSE_DATA = {
             "客户端每次写入数据前都必须先由 SecondaryNameNode 分配目标 DataNode 列表"
           ],
           "answerIndex": 1,
-          "explanation": "SecondaryNameNode 通过通知 NameNode 切换 EditLog.new 并合并 FsImage 与 EditLog 来压缩日志、缩短重启时间，但它无法同步切换期间的新增操作，不能替代 NameNode 作为热备份。"
+          "explanation": "SecondaryNameNode 通过通知 NameNode 切换 EditLog.new 并合并 FsImage 与 EditLog 来压缩日志、缩短重启时间，但它无法同步切换期间的新增操作，不能替代 NameNode 作为热备份。",
+          "difficulty": "进阶"
         },
         {
           "chapterId": "ch3",
@@ -1514,7 +1878,8 @@ window.COURSE_DATA = {
             "第 1 副本置于 NameNode 所在主机，其余 2 个副本随机分布"
           ],
           "answerIndex": 2,
-          "explanation": "两个副本位于同一机架不同节点、第 3 个副本位于另一机架，既保证了单个机架断电或交换机故障时数据仍可恢复，又减少了跨机架写传输带宽消耗。"
+          "explanation": "两个副本位于同一机架不同节点、第 3 个副本位于另一机架，既保证了单个机架断电或交换机故障时数据仍可恢复，又减少了跨机架写传输带宽消耗。",
+          "difficulty": "综合"
         },
         {
           "chapterId": "ch4",
@@ -1526,7 +1891,8 @@ window.COURSE_DATA = {
             "〈数据库, 数据表, 行号, 列号〉；空值与非空值等长补零对齐存储"
           ],
           "answerIndex": 1,
-          "explanation": "HBase 是稀疏多维排序映射表，通过〈行键, 列族, 列限定符, 时间戳〉定位 byte[] 值；物理存储按列族分离，未赋值的空列不会占用任何物理存储空间。"
+          "explanation": "HBase 是稀疏多维排序映射表，通过〈行键, 列族, 列限定符, 时间戳〉定位 byte[] 值；物理存储按列族分离，未赋值的空列不会占用任何物理存储空间。",
+          "difficulty": "基础"
         },
         {
           "chapterId": "ch4",
@@ -1538,7 +1904,8 @@ window.COURSE_DATA = {
             "HLog 预写日志 -> MemStore -> StoreFile -> HMaster"
           ],
           "answerIndex": 1,
-          "explanation": "客户端先读 ZooKeeper 获取不可分裂的 -ROOT- 表地址，再查 -ROOT- 表找到 .META. 表对应分区，最后从 .META. 表获得用户 Region 所在 RegionServer 地址并直连读写。"
+          "explanation": "客户端先读 ZooKeeper 获取不可分裂的 -ROOT- 表地址，再查 -ROOT- 表找到 .META. 表对应分区，最后从 .META. 表获得用户 Region 所在 RegionServer 地址并直连读写。",
+          "difficulty": "进阶"
         },
         {
           "chapterId": "ch4",
@@ -1550,7 +1917,8 @@ window.COURSE_DATA = {
             "MemStore 中的数据即使在 RegionServer 宕机后也不会丢失，无需任何日志重放"
           ],
           "answerIndex": 2,
-          "explanation": "同一 RegionServer 上所有 Region 共用单个 HLog 顺序追加以减少磁盘寻址；节点故障时 Master 按 Region 拆分遗留 HLog 并交由新 RegionServer 重放恢复未刷盘的 MemStore 数据。"
+          "explanation": "同一 RegionServer 上所有 Region 共用单个 HLog 顺序追加以减少磁盘寻址；节点故障时 Master 按 Region 拆分遗留 HLog 并交由新 RegionServer 重放恢复未刷盘的 MemStore 数据。",
+          "difficulty": "综合"
         },
         {
           "chapterId": "ch5",
@@ -1562,7 +1930,8 @@ window.COURSE_DATA = {
             "传统行式关系数据库（SQL Server）"
           ],
           "answerIndex": 1,
-          "explanation": "键值数据库的 Value 对数据库透明不可见，无法基于内容建索引；文档数据库不仅能按 Key 定位，还能解析文档结构并基于内部字段构建索引和复杂查询。"
+          "explanation": "键值数据库的 Value 对数据库透明不可见，无法基于内容建索引；文档数据库不仅能按 Key 定位，还能解析文档结构并基于内部字段构建索引和复杂查询。",
+          "difficulty": "基础"
         },
         {
           "chapterId": "ch5",
@@ -1574,7 +1943,8 @@ window.COURSE_DATA = {
             "BASE 理论中的“软状态”要求系统任何时刻均保持强同步无滞后"
           ],
           "answerIndex": 1,
-          "explanation": "传统单机关系数据库属 CA（放弃 P）；HBase、BigTable、Neo4j 等属 CP（分区时宁可等待同步或暂停部分服务）；Dynamo、Cassandra 属 AP，依托软状态允许短暂异步滞后最终达到一致。"
+          "explanation": "传统单机关系数据库属 CA（放弃 P）；HBase、BigTable、Neo4j 等属 CP（分区时宁可等待同步或暂停部分服务）；Dynamo、Cassandra 属 AP，依托软状态允许短暂异步滞后最终达到一致。",
+          "difficulty": "进阶"
         },
         {
           "chapterId": "ch5",
@@ -1586,7 +1956,8 @@ window.COURSE_DATA = {
             "硬状态事务隔离性（Isolation）"
           ],
           "answerIndex": 2,
-          "explanation": "“读己之所写”一致性是因果一致性的特例，保证同一进程执行更新后自己总能读到最新写入值；而单调写一致性仅保证来自同一进程的写操作按序执行。"
+          "explanation": "“读己之所写”一致性是因果一致性的特例，保证同一进程执行更新后自己总能读到最新写入值；而单调写一致性仅保证来自同一进程的写操作按序执行。",
+          "difficulty": "综合"
         },
         {
           "chapterId": "ch5",
@@ -1598,7 +1969,8 @@ window.COURSE_DATA = {
             "强迫用户手动编写 MapReduce 作业替代一切单表主键查询"
           ],
           "answerIndex": 1,
-          "explanation": "NewSQL 旨在融合传统关系数据库（OldSQL）的 ACID 强事务、关系模型及 SQL 生态，与 NoSQL 的高并发、分布式横向扩展能力。"
+          "explanation": "NewSQL 旨在融合传统关系数据库（OldSQL）的 ACID 强事务、关系模型及 SQL 生态，与 NoSQL 的高并发、分布式横向扩展能力。",
+          "difficulty": "基础"
         },
         {
           "chapterId": "ch6",
@@ -1610,7 +1982,8 @@ window.COURSE_DATA = {
             "每次写入后暂停业务并由愚公系统全量重建从库实例"
           ],
           "answerIndex": 1,
-          "explanation": "UMP 在写操作发生后开启计时器（默认 300 ms），窗口期内的读请求由 Proxy 强制转发至主库，窗口期外再均衡分发至主从库实现透明读写分离。"
+          "explanation": "UMP 在写操作发生后开启计时器（默认 300 ms），窗口期内的读请求由 Proxy 强制转发至主库，窗口期外再均衡分发至主从库实现透明读写分离。",
+          "difficulty": "进阶"
         },
         {
           "chapterId": "ch6",
@@ -1622,13 +1995,114 @@ window.COURSE_DATA = {
             "日志分析服务器；RRDtool 统计"
           ],
           "answerIndex": 1,
-          "explanation": "Controller 服务器依托 Mnesia 维护元数据与路由表并由 ZooKeeper 选出总管；物理机内多 MySQL 实例共存时采用 cgroup 限制进程组资源，而多用户共享同实例时在 Proxy 端限制 QPS。"
+          "explanation": "Controller 服务器依托 Mnesia 维护元数据与路由表并由 ZooKeeper 选出总管；物理机内多 MySQL 实例共存时采用 cgroup 限制进程组资源，而多用户共享同实例时在 Proxy 端限制 QPS。",
+          "difficulty": "综合"
+        },
+        {
+          "chapterId": "ch3",
+          "difficulty": "进阶",
+          "question": "关于 HDFS 写入流水线（Pipeline）与容错机制，以下描述正确的是？",
+          "options": [
+            "客户端需要同时向 3 台 DataNode 各自上传一份完整文件数据，占用 3 倍客户端出口带宽",
+            "NameNode 在磁盘上永久保存“数据块到具体 DataNode IP”的静态映射表，重启后无需 DataNode 上报",
+            "客户端仅将 64KB 数据包推给首节点 DataNode，再沿流水线转发，确认 ACK 沿逆向回传",
+            "若读取某数据块时 CRC 校验失败，HDFS 会直接删除整个文件并停止服务"
+          ],
+          "answerIndex": 2,
+          "explanation": "HDFS 写入采用流水线接力复制以节省客户端带宽；Block 位置映射由 DataNode 启动后通过 BlockReport 动态重建；读到坏块会自动改读其他健康副本并标记修复。"
+        },
+        {
+          "chapterId": "ch3",
+          "difficulty": "综合",
+          "question": "如果一个 HDFS 集群长期存放 1 亿个大小为 2 KB 的小文件，最先出现瓶颈的资源通常是？",
+          "options": [
+            "DataNode 的总磁盘空间被迅速耗尽（每个文件都强制占满 128 MB 物理空间）",
+            "NameNode 的内存被海量文件/目录/块元数据对象耗尽",
+            "SecondaryNameNode 的 GPU 显存不足",
+            "网络交换机不支持传输小于 4 KB 的 TCP 包"
+          ],
+          "answerIndex": 1,
+          "explanation": "物理磁盘仍按实际文件大小占用空间，不会强制浪费 128 MB 磁盘；但每个文件、目录及块元数据约占 NameNode 150 字节内存，海量小文件极易撑爆 NameNode 内存。"
+        },
+        {
+          "chapterId": "ch4",
+          "difficulty": "进阶",
+          "question": "在 HBase 写入与删除数据过程中，以下关于 MemStore、StoreFile 与墓碑标记的描述正确的是？",
+          "options": [
+            "执行 Delete 操作后会立刻物理擦除 HDFS 上对应 HFile 中的旧字节",
+            "新写入的数据必须先顺序写入 HLog（WAL），再写入内存中的 MemStore，写满后刷盘生成不可变 StoreFile",
+            "为了提升查询速度，建议每张 HBase 表尽量划分 20 个以上独立列族",
+            "HBase 原生支持跨多张表的多行 ACID 强事务与复杂 SQL JOIN"
+          ],
+          "answerIndex": 1,
+          "explanation": "HBase 基于 LSM-Tree 思路先写 HLog 保障故障恢复，再写 MemStore 并异步 Flush 为不可变 HFile；删除仅写 Tombstone 墓碑标记，待 Major Compaction 时物理清理；列族一般建议不超过 2–3 个。"
+        },
+        {
+          "chapterId": "ch4",
+          "difficulty": "基础",
+          "question": "当 HBase 中的 HMaster 短暂宕机重启时，对集群正在进行的业务影响是？",
+          "options": [
+            "所有用户的 Get/Put/Scan 读写请求立即全部失败中断",
+            "底层 HDFS 中的全部 HFile 数据会被清空",
+            "只要 ZooKeeper 与 RegionServer 正常，已有表的正常读写不受中断，仅暂停建表、删表及迁移等管理操作",
+            "所有 Region 自动合并回单台服务器"
+          ],
+          "answerIndex": 2,
+          "explanation": "HMaster 不处于实际数据读写路径上，客户端通过缓存和 ZooKeeper/Meta 直连 RegionServer，因此 HMaster 短时故障不影响已有表的数据读写。"
+        },
+        {
+          "chapterId": "ch5",
+          "difficulty": "综合",
+          "question": "某用户刚在个人设置页修改了昵称，紧接着刷新页面却又看到旧昵称。这说明系统违背了哪一种最终一致性变体？",
+          "options": [
+            "单调写一致性（Monotonic Writes）",
+            "读己之所写一致性（Read-Your-Writes Consistency）",
+            "强线性一致性中的磁盘校验",
+            "图数据库 ACID 原子性"
+          ],
+          "answerIndex": 1,
+          "explanation": "用户写入新值后自己立刻读取却看到了旧版本，属于典型的“读己之所写”缺失；工程上常通过写后短时间强制读主库来保障该语义。"
+        },
+        {
+          "chapterId": "ch6",
+          "difficulty": "基础",
+          "question": "以下关于云数据库与传统关系数据库、NoSQL 数据库关系的说法，正确的是？",
+          "options": [
+            "云数据库提出了一种与关系模型和键值模型完全不同的全新数据模型",
+            "云数据库是一种服务化交付与部署形态，底层既可以承载关系数据库，也可以承载 NoSQL 数据库",
+            "使用云数据库意味着所有网络安全责任完全由云厂商承担，用户无需设置白名单与权限",
+            "云数据库只能部署在公有云上，不支持单主备高可用形态"
+          ],
+          "answerIndex": 1,
+          "explanation": "云数据库的核心创新在于“DBaaS 服务化与弹性虚拟化交付”，底层完全可以采用 MySQL/SQL Server 等关系模型或 MongoDB/Redis 等非关系模型。"
+        },
+        {
+          "chapterId": "ch6",
+          "difficulty": "进阶",
+          "question": "在阿里 UMP 云数据库系统中，为什么会在写操作后的 300ms 时间窗口内将读请求强制路由至主库？",
+          "options": [
+            "主库 CPU 性能永远是所有从库总和的 10 倍",
+            "为防止异步主从复制尚未同步完成导致的短时脏旧读，保障读写分离体验",
+            "因为 Proxy 无法解析 SELECT 查询语句",
+            "用于每隔 300ms 自动清空一次 Mnesia 元数据表"
+          ],
+          "answerIndex": 1,
+          "explanation": "双主/主从采用异步复制，写入后极短时间内从库可能尚未追平最新日志；强制 300ms 内读走主库能以极小代价消除“刚改完刷新却没生效”的问题。"
+        },
+        {
+          "chapterId": "ch6",
+          "difficulty": "综合",
+          "question": "在阿里 UMP 多租户共享宿主机场景下，主要依靠哪两项机制避免个别租户突发流量拖垮同机其他租户？",
+          "options": [
+            "人工重启物理机与禁用 SQL 语法",
+            "Linux cgroup 资源隔离与 Proxy 层 QPS 限流",
+            "将所有租户数据合并到同一张无索引大表中",
+            "关闭 SSL 加密传输以释放内存"
+          ],
+          "answerIndex": 1,
+          "explanation": "UMP 结合底层操作系统 cgroup（限制 CPU/内存/磁盘 IO）与 Proxy 层的 QPS 限流实现多租户资源隔离，辅以 SSL、白名单和高危 SQL 拦截保障安全。"
         }
-      ],
-      "folder": "M2_storage",
-      "partTitle": "第二篇 大数据存储与管理",
-      "pageEstimate": "82 页（课件约 32 页）",
-      "ownerRole": "成员 A（基础与分布式存储）"
+      ]
     },
     {
       "id": "M3",
@@ -1653,27 +2127,46 @@ window.COURSE_DATA = {
           "keyPoints": [
             {
               "title": "分而治之与本地计算",
-              "summary": "将大数据集拆分为独立分片并行处理，遵循“计算向数据靠拢”原则，尽量在数据节点运行 Map 任务，减少海量数据跨网搬移。"
+              "summary": "将大数据集拆分为独立分片并行处理，遵循“计算向数据靠拢”原则，尽量在数据节点运行 Map 任务，减少海量数据跨网搬移。",
+              "detail": "MapReduce 的核心哲学是“移动计算比移动数据更划算”（Data Locality）。在 TB/PB 级数据规模下，把海量原始文件通过网络拉到远端计算节点会导致交换机严重拥塞；因此 JobTracker/ResourceManager 会优先把 Map 任务直接调度到存有对应 HDFS 数据块副本的 DataNode（或同机架节点）上就近执行，通过“拆分成独立子任务并行映射 → 归并汇总”把复杂分布式编程简化为两个纯函数。",
+              "example": "例如统计 1 TB 文本词频：直接按 128MB 切分成约 8000 个切片，由集群节点各自在本地磁盘读取并输出局部词频，网络传输量骤降为汇总后的少量键值对。",
+              "pitfall": "注意 MapReduce 只适合批处理、高吞吐、离线容忍分钟级以上延迟的任务，并不适合实时流式毫秒响应或需要高频内存迭代的机器学习算法。"
             },
             {
               "title": "核心洗牌与归并机制",
-              "summary": "Shuffle 连接 Map 与 Reduce，涵盖 Map 端 100MB 缓存按 80% 溢写（分区、排序、合并）及 Reduce 端拉取与多路归并。"
+              "summary": "Shuffle 连接 Map 与 Reduce，涵盖 Map 端 100MB 缓存按 80% 溢写（分区、排序、合并）及 Reduce 端拉取与多路归并。",
+              "detail": "Shuffle（洗牌）是连接 Map 端和 Reduce 端、决定 MapReduce 性能的核心阶段。在 Map 端：输出先写入默认 100MB 环形内存缓冲区，达到 80% 阈值后后台溢写（Spill）到磁盘，期间执行 Partition（分区）、Sort（按键排序）以及可选的 Combine（预聚合），最后将多个溢写文件归并为一个按分区有序的文件。在 Reduce 端：并行通过 HTTP 从各个 Map 节点拉取（Fetch）对应分区数据，经归并排序（Merge）后按相同 Key 聚合成 <key, Iterable<value>> 喂给 Reduce。",
+              "example": "以 WordCount 为例：Map 输出 (\"big\",1), (\"data\",1), (\"big\",1) → 溢写排序归并为 (\"big\",[1,1]), (\"data\",[1]) → 按 hash(key) % numReducers 路由给同一 Reducer 保证相同单词必然落到同一节点汇总。",
+              "pitfall": "MapReduce 每一轮计算结束的中间结果都要落盘到 HDFS 或本地磁盘，这也是多轮迭代任务（如 PageRank、K-Means）下 MapReduce 远慢于 Spark 的根本原因。"
             },
             {
               "title": "Map 与 Reduce 键值映射模型",
-              "summary": "开发者只需编写处理键值对的 Map 与 Reduce 函数，分布式存储、任务调度、负载均衡、容错及网络通信均由框架自动完成。"
+              "summary": "开发者只需编写处理键值对的 Map 与 Reduce 函数，分布式存储、任务调度、负载均衡、容错及网络通信均由框架自动完成。",
+              "detail": "MapReduce 用严格的键值对数据流统一表达所有并行任务：map(k1, v1) -> list(k2, v2) 与 reduce(k2, list(v2)) -> list(k3, v3)。框架内部自动完成并发线程管理、数据分片、网络传输、按键分组和失败任务重算，开发者只需关注业务逻辑如何从输入行提取 <k2, v2> 以及如何对相同 k2 的值集合进行归约。",
+              "example": "WordCount 核心伪逻辑如右图所示：输入是 <字节偏移量, 行文本>，输出是 <单词, 总出现次数>。",
+              "pitfall": "切勿误以为 Reduce 任务数量永远只能是 1 个——Reducer 数量可通过 job.setNumReduceTasks(n) 设置（设为 0 时表示仅执行 Map 阶段，直接把结果写入 HDFS，无 Shuffle 开销）。",
+              "code": "map(offset, line):\n  for word in line.split():\n    emit(word, 1)\n\nreduce(word, counts):\n  emit(word, sum(counts))"
             },
             {
               "title": "逻辑切分与完整执行阶段",
-              "summary": "InputFormat 校验并逻辑切分 InputSplit，RecordReader 转为键值对交 Map 处理，经 Shuffle 整理后写回 HDFS。"
+              "summary": "InputFormat 校验并逻辑切分 InputSplit，RecordReader 转为键值对交 Map 处理，经 Shuffle 整理后写回 HDFS。",
+              "detail": "完整作业运行经历五大有序阶段：① InputFormat 对 HDFS 文件执行逻辑切分生成 InputSplit（每个 Split 对应一个 Map 任务，且默认大小近似 HDFS Block 以保本地性）；② Map 阶段读取记录并输出中间 KV；③ Shuffle 阶段完成分区、排序、溢写与跨节点拉取归并；④ Reduce 阶段聚合计算；⑤ OutputFormat 将最终结果以 part-r-00000 等文件写入 HDFS 输出目录。",
+              "example": "若某个 HDFS 输出目录在作业提交前已存在，MapReduce 会默认直接抛 FileAlreadyExistsException 终止作业，以防误覆盖历史计算结果。",
+              "pitfall": "InputSplit 是逻辑切片（仅记录文件路径、起始偏移和长度），而 Block 是物理存储块；Map 数量由 Split 数量决定，并非直接等于文件个数。"
             },
             {
               "title": "Combiner 本地预聚合优化",
-              "summary": "在 Map 端溢写或归并阶段对相同键的值提前聚合以削减网络带宽，但前提是绝不能改变 Reduce 任务的最终计算语义。"
+              "summary": "在 Map 端溢写或归并阶段对相同键的值提前聚合以削减网络带宽，但前提是绝不能改变 Reduce 任务的最终计算语义。",
+              "detail": "Combiner 本质上是运行在 Map 节点本地的“微型 Reducer”，它在 Map 溢写或归并阶段先对相同 Key 的值做一次局部聚合，极大压缩网络传输给 Reduce 端的数据量。但 Combiner 的启用必须满足严格数学前提：运算必须满足结合律与交换律，且输出键值类型与 Reduce 输入一致；同时框架不保证 Combiner 一定执行（可能执行 0 次、1 次或多次），因此业务逻辑不能依赖 Combiner 的副作用。",
+              "example": "求总和（SUM）、最大值（MAX）、最小值（MIN）、计数（COUNT）可以直接用 Combiner；求平均值（AVG）不能直接把 Reduce 当 Combiner（因为 avg(avg(1,2), 3) != avg(1,2,3)），而需改传 (局部和, 局部个数)。",
+              "pitfall": "考试最高频陷阱之一：“Combiner 可以直接用于求平均值的 Reduce 函数吗？”——答案是不能！必须保留分子与分母二元组做可合并聚合。"
             },
             {
               "title": "关系代数与矩阵运算应用",
-              "summary": "除词频统计外，MapReduce 还广泛用于关系选择、投影、集合运算、自然连接与分组聚合，以及分条矩阵-向量与矩阵乘法。"
+              "summary": "除词频统计外，MapReduce 还广泛用于关系选择、投影、集合运算、自然连接与分组聚合，以及分条矩阵-向量与矩阵乘法。",
+              "detail": "虽然 MapReduce 语法偏底层，但几乎所有经典数据代数操作都能改写成 MapReduce 任务：关系代数的选择（WHERE）只需 Map 过滤、投影（SELECT）只需 Map 裁剪字段；并/交/差/分组聚合借助 Shuffle 按 Key 分组即可完成；自然连接（JOIN）通过将两表按连接键打标签（Reduce-side Join）或把小表加载进内存（Map-side Join）实现；矩阵乘法则按结果矩阵坐标 (i, k) 作为中间 Key 汇聚对应行列元素求和。",
+              "example": "过滤 age > 25 且仅取 name 列只需 Map-only 作业（Reducer 数为 0），无需任何跨节点 Shuffle 网络通信，效率极高。",
+              "pitfall": "在多表关联时若大表遇到倾斜键（例如大量 user_id = NULL 的脏数据），会导致单个 Reducer 收到远超其他节点的数据发生长尾甚至 OOM，称为“数据倾斜”。"
             }
           ]
         },
@@ -1684,27 +2177,45 @@ window.COURSE_DATA = {
           "keyPoints": [
             {
               "title": "高可用双活备份与联邦",
-              "summary": "HDFS 2.0 设置 Active/Standby 双名称节点，依托共享存储（NFS/QJM/ZooKeeper）同步状态防单点故障；联邦通过多命名空间横向扩容。"
+              "summary": "HDFS 2.0 设置 Active/Standby 双名称节点，依托共享存储（NFS/QJM/ZooKeeper）同步状态防单点故障；联邦通过多命名空间横向扩容。",
+              "detail": "Hadoop 1.0 最大短板是单 NameNode 带来“单点故障（SPOF）”与“单机内存容量天花板”。Hadoop 2.0 引入两项独立又互补的机制：HDFS HA（高可用）通过 Active/Standby 双 NameNode 共享 EditLog（通常基于 Quorum Journal Manager + ZooKeeper Failover Controller 自动选主），解决宕机单点风险；HDFS Federation（联邦）则允许集群部署多个相互独立的 NameNode，各自管理不同命名空间目录树并共享底层同一组 DataNode 存储池，突破单机内存元数据上限。",
+              "example": "大型互联网集群可配置 Namespace-A（日志业务）、Namespace-B（交易数仓），每个 Namespace 内部再配一对 Active/Standby NameNode 实现 HA，同时把数据统一存进底层 DataNode 集群池。",
+              "pitfall": "务必区分 HA 与 Federation 的目的：HA 解决的是“单点故障高可用”（主备切换），Federation 解决的是“命名空间内存瓶颈与业务隔离”（多命名空间横向扩展），二者不是替代关系。"
             },
             {
               "title": "YARN三组件解耦调度",
-              "summary": "拆分原 JobTracker 职责：ResourceManager 管全局资源，ApplicationMaster 管单应用调度与容错，NodeManager 管单节点容器。"
+              "summary": "拆分原 JobTracker 职责：ResourceManager 管全局资源，ApplicationMaster 管单应用调度与容错，NodeManager 管单节点容器。",
+              "detail": "YARN（Yet Another Resource Negotiator）遵循“分权解耦”理念，将 Hadoop 1.0 中臃肿的 JobTracker 拆成全局资源管理与作业级任务调度两层：全局 ResourceManager（RM） 只管集群整体资源分配（内置 Scheduler 调度器与 ApplicationsManager）；每个节点上的 NodeManager（NM） 负责本机 CPU/内存汇报与 Container 容器启停监控；而每个提交的作业会启动专属的 ApplicationMaster（AM），向 RM 申请资源并直接指挥 NM 执行具体任务与容错。",
+              "example": "提交一个 Spark 作业时，RM 先在某台 NM 上拉起一个 Spark 的 ApplicationMaster；随后该 AM 自行向 RM 申请更多 Executor 容器，RM 完全不关心 Spark 内部 DAG 如何切分。",
+              "pitfall": "ResourceManager 内部只关心资源量（如 4 vCore、8 GB 内存）而不跟踪每个具体 Task 的进度或重试——单个 Task 失败由该作业自己的 ApplicationMaster 负责重拉。"
             },
             {
               "title": "Hadoop 1.0 架构局限分析",
-              "summary": "早期版本存在抽象层次低、表达受限、须手动管依赖、多轮迭代反复读写 HDFS 效率低、Reduce 须等 Map 全结束及仅支持离线批处理。"
+              "summary": "早期版本存在抽象层次低、表达受限、须手动管依赖、多轮迭代反复读写 HDFS 效率低、Reduce 须等 Map 全结束及仅支持离线批处理。",
+              "detail": "Hadoop 1.0 由 JobTracker + TaskTracker 构成，在实际生产中暴露三大结构性缺陷：① 单点故障与扩展瓶颈：单个 JobTracker 同时承担资源分配、作业监控与任务调度，集群规模超过约 4000 节点即不堪重负；② 资源利用率低：强制静态划分为 Map Slot 与 Reduce Slot，Map 阶段完成后空闲的 Map Slot 无法借给 Reduce 使用；③ 架构僵化：只支持 MapReduce 单一框架，企业无法与 Spark/Flink/Storm 共享同一批硬件资源。",
+              "example": "如果某集群配置 1000 个 Map Slot 和 200 个 Reduce Slot，在 Reduce 收尾阶段即便 1000 个 Map Slot 全部闲置，也只能干等 200 个 Reduce Slot 慢慢跑完。",
+              "pitfall": "YARN 的核心突破就在于把“资源槽位 Slot”升级为“统一弹性容器 Container”，不再区分 Map/Reduce 专用槽，且可同时托管 MR、Spark、Tez、Flink 等多种引擎。"
             },
             {
               "title": "容器化动态资源与多框架",
-              "summary": "YARN 以封装 CPU、内存与磁盘的容器替代固定 Map/Reduce 槽位，避免槽位闲置浪费，实现“一个集群多个框架”统一调度。"
+              "summary": "YARN 以封装 CPU、内存与磁盘的容器替代固定 Map/Reduce 槽位，避免槽位闲置浪费，实现“一个集群多个框架”统一调度。",
+              "detail": "YARN 中的 Container（容器） 是对集群多维计算资源的抽象封装（包含内存、vCore CPU 等配额，Hadoop 3.x 还支持 GPU 与 FPGA）。借助 Capacity Scheduler（容量调度器）和 Fair Scheduler（公平调度器），不同部门与作业队列可以按权重公平共享或抢占空闲资源，实现“一个集群、多套计算框架并行混部”，显著降低独立维护多套集群的运维与硬件成本。",
+              "example": "离线报表队列夜间占满 90% 集群资源；白天交互式 Spark 查询提交后，Fair Scheduler 会在秒级内为其腾出配额，无需等夜间大作业全部结束。",
+              "pitfall": "YARN 容器默认通过进程监控与 cgroup 限制资源，如果某个任务申请 2 GB 内存却实际消耗 3 GB，NodeManager 会主动 Kill 该容器并报 Container killed by YARN for exceeding memory limits。"
             },
             {
               "title": "Pig 数据流与 Tez 引擎优化",
-              "summary": "Pig 将 Pig Latin 脚本自动编译为 MapReduce 简化 ETL；Tez 拆解 Map/Reduce 为元操作组装大 DAG，消除多余落盘步骤。"
+              "summary": "Pig 将 Pig Latin 脚本自动编译为 MapReduce 简化 ETL；Tez 拆解 Map/Reduce 为元操作组装大 DAG，消除多余落盘步骤。",
+              "detail": "在 MapReduce 生态演进中，Apache Pig 提供面向数据流的脚本语言 Pig Latin（适合 ETL 数据清洗管道，底层编译为 MR 或 Tez），降低了手写 Java MapReduce 的门槛；而 Apache Tez 则把多步链式 MapReduce 改造为单个 DAG（有向无环图）执行引擎，消除了“A → HDFS 落盘 → B → HDFS 落盘 → C”之间的反复写盘与作业重复启动开销，使 Hive 查询速度常提升数倍。",
+              "example": "一个 3 表 JOIN 加 GROUP BY 的 SQL：传统 MR 需拆成 3 个独立串行 MR 作业落盘两次；Tez 将其编排为一个 DAG，中间数据直接通过网络管道流式传递给下游算子。",
+              "pitfall": "注意 Tez 本身不是像 Spark 那样主打内存迭代的独立开发 API 框架，它更常作为 Hive / Pig 的底层高性能 DAG 执行引擎运行在 YARN 之上。"
             },
             {
               "title": "Kafka 分布式消息交换枢纽",
-              "summary": "高吞吐分布式发布/订阅消息系统，兼顾在线低延迟与离线高吞吐，在企业大数据平台中统一接入异构系统并削峰填谷。"
+              "summary": "高吞吐分布式发布/订阅消息系统，兼顾在线低延迟与离线高吞吐，在企业大数据平台中统一接入异构系统并削峰填谷。",
+              "detail": "Apache Kafka 是高吞吐、分布式的发布-订阅消息队列与事件流总线，在大数据架构中扮演“削峰填谷与系统解耦枢纽”。它按 Topic（主题）组织消息，每个 Topic 横向切分为多个有序的 Partition（分区）并分布到多台 Broker 节点；借助操作系统 PageCache、磁盘顺序追加写与 Linux sendfile 零拷贝技术，单集群即可支撑百万级 TPS 写入。消费者通过 Consumer Group（消费组）实现并行消费与广播，并用 Offset（偏移量）支持故障回溯重放。",
+              "example": "大促秒杀流量峰值达每秒 10 万单时，Web 网关先异步写入 Kafka；下游 Flink 实时统计大屏、Hive 离线入湖、风控反欺诈三个系统以各自消费组独立订阅同一 Topic，互不拖累。",
+              "pitfall": "Kafka 仅保证单个 Partition 内部消息严格有序，不保证跨多个 Partition 的全局严格有序；此外同一个 Partition 同一时刻最多只能被同一消费组里的一个消费者线程消费。"
             }
           ]
         },
@@ -1715,27 +2226,46 @@ window.COURSE_DATA = {
           "keyPoints": [
             {
               "title": "数据仓库架构与类SQL",
-              "summary": "Hive 自身不存储数据，而是依托 HDFS 存储与 MapReduce/Tez/Spark 执行，借助类 SQL 的 HiveQL 降低批处理分析门槛。"
+              "summary": "Hive 自身不存储数据，而是依托 HDFS 存储与 MapReduce/Tez/Spark 执行，借助类 SQL 的 HiveQL 降低批处理分析门槛。",
+              "detail": "Apache Hive 是构建在 Hadoop 之上的开源数据仓库工具，它通过 HiveQL（类 SQL） 让熟悉 SQL 的数据分析师无需编写 Java MapReduce 代码即可分析 PB 级静态结构化/半结构化数据。它的底层核心是将结构化“表定义（Schema）”保存在关系型 Metastore（如 MySQL）中，而真实表数据仍作为普通文件存放在 HDFS 上，采用“读时模式（Schema on Read）”——建表加载数据时不强校验每一行格式，查询读取时才按分隔符动态解析。",
+              "example": "与传统 RDBMS 的“写时模式（Schema on Write）”相比，Hive 只需把日志文件 LOAD DATA 移动进 HDFS 对应目录即可完成入仓，导入 TB 级数据仅需秒级。",
+              "pitfall": "Hive 并非在线事务数据库（OLTP）：它不适合高频单行增删改和毫秒级点查（即便支持有限 ACID 事务表，本质上仍面向 T+1 离线批处理 OLAP 分析）。"
             },
             {
               "title": "SQL编译优化与执行",
-              "summary": "驱动模块用 Antlr 将 SQL 解析为抽象语法树（AST），依次转为查询块与操作树，经逻辑与物理优化后编译生成 MapReduce 计划。"
+              "summary": "驱动模块用 Antlr 将 SQL 解析为抽象语法树（AST），依次转为查询块与操作树，经逻辑与物理优化后编译生成 MapReduce 计划。",
+              "detail": "当你执行一条 HiveQL 语句时，Driver 驱动模块会经历五个核心步骤将其变成集群分布式任务：① 解析器（Parser）：借助 ANTLR 将 SQL 字符串转化为抽象语法树（AST）；② 语义分析器（Semantic Analyzer）：结合 Metastore 校验表/列/数据类型，生成逻辑查询块（QueryBlock）；③ 逻辑计划生成与优化器（Logical Plan & Optimizer）：执行谓词下推、列裁剪、合并小 MapJoin 等优化；④ 物理计划生成器（Physical Plan）：将逻辑算子编译为 MapReduce / Tez / Spark 的有向无环图作业；⑤ 执行引擎（Executor）：提交至 YARN 运行并汇总结果。",
+              "example": "谓词下推优化示例：在 JOIN 前先把 WHERE dt=\"2026-12-01\" 过滤条件推到表扫描阶段，减少 90% 无关数据进入后续 Shuffle 网络传输。",
+              "pitfall": "考试高频点：Hive 元数据（表名、列名、分区、HDFS 路径）并不存在 HDFS 里，而是存在外部关系数据库 Metastore（默认 Derby 仅限单连接，生产必换 MySQL/PostgreSQL）。"
             },
             {
               "title": "Hive 三大模块与访问接口",
-              "summary": "由用户接口（CLI/Beeline、HWI、JDBC、ODBC、Thrift）、驱动模块（编译/优化/执行器）及基于 MySQL/Derby 的 Metastore 组成。"
+              "summary": "由用户接口（CLI/Beeline、HWI、JDBC、ODBC、Thrift）、驱动模块（编译/优化/执行器）及基于 MySQL/Derby 的 Metastore 组成。",
+              "detail": "Hive 系统架构可分为三大模块：用户接口层（CLI 命令行、HiveServer2 + Beeline JDBC/ODBC 客户端、Web UI）、核心驱动与编译层（Driver 编译器/优化器/执行器，以及独立的 Metastore 元数据服务）、以及底层存储计算依赖层（HDFS 文件存储 + YARN/MapReduce/Tez/Spark 执行引擎）。工程上推荐用 Beeline 连接 HiveServer2，以支持多用户并发与 Kerberos/Ranger 权限管控。",
+              "example": "常用 HiveQL 创建分区表与汇总查询示例如下。",
+              "pitfall": "分清分区（Partition）和分桶（Bucket）：分区在 HDFS 上表现为独立子目录（适合低基数字段如日期 dt），分桶则是同一目录下按哈希拆分的多个文件（适合高基数字段如 user_id 优化 JOIN 与抽样）。",
+              "code": "CREATE TABLE logs (\n  user_id STRING, action STRING\n) PARTITIONED BY (dt STRING)\nROW FORMAT DELIMITED FIELDS TERMINATED BY '\\t';\n\nSELECT action, COUNT(*) AS cnt\nFROM logs WHERE dt = '2026-12-01'\nGROUP BY action;"
             },
             {
               "title": "表类型与集合数据类型管理",
-              "summary": "内部表删除时同步清理元数据与数据，外部表仅删元数据；列支持 ARRAY、MAP、STRUCT 集合类型，并支持按分区字段裁剪扫描。"
+              "summary": "内部表删除时同步清理元数据与数据，外部表仅删元数据；列支持 ARRAY、MAP、STRUCT 集合类型，并支持按分区字段裁剪扫描。",
+              "detail": "Hive 表按数据生命周期管理方式分为内部表（Managed Table）与外部表（External Table）：删除内部表时，Metastore 元数据与 HDFS 上的实际数据文件会一并删除；而删除外部表时，仅删除元数据，HDFS 原始数据安全保留（非常适合多部门共享的原始数据湖层）。此外，Hive 还原生支持 ARRAY、MAP、STRUCT 等复杂集合数据类型，避免把半结构化日志强行拆成多张关联表。",
+              "example": "数据湖建表规范：ODS（原始贴源层）几乎全部建为 EXTERNAL TABLE，避免误执行 DROP TABLE 导致不可恢复的原始业务日志丢失。",
+              "pitfall": "千万记住：DROP TABLE 对内部表会删掉 HDFS 数据文件，对外部表只删表定义不动数据——这是大数据面试和期末考试必考题！"
             },
             {
               "title": "Hive HA 高可用代理架构",
-              "summary": "为避免单实例端口不响应或进程丢失，Hive HA 将多实例纳入资源池并由 HAProxy 统一转发，异常实例入黑名单并周期性重启。"
+              "summary": "为避免单实例端口不响应或进程丢失，Hive HA 将多实例纳入资源池并由 HAProxy 统一转发，异常实例入黑名单并周期性重启。",
+              "detail": "在生产多用户并发访问场景下，单台 HiveServer2 和单台 Metastore 同样面临单点宕机和连接过载风险。Hive HA 高可用方案通常在前端部署 ZooKeeper 集群 + HAProxy / Nginx 代理：多个 HiveServer2 实例启动后自动向 ZooKeeper 注册临时服务节点，客户端（JDBC/Beeline）连接统一入口（通过 ZooKeeper 发现模式或代理负载均衡），当某台实例挂掉时自动将新连接路由至存活实例，实现高可用与水平扩展。",
+              "example": "Beeline 的 ZK 服务发现 JDBC 连接串形态为：jdbc:hive2://zk1:2181,zk2:2181,zk3:2181/;serviceDiscoveryMode=zooKeeper;zooKeeperNamespace=hiveserver2。",
+              "pitfall": "HiveServer2 无状态可水平扩展，但后端共享的 Metastore 底层 MySQL 也必须做主备高可用（如双主/MHA 或云 RDS），否则 MySQL 挂了整个 Hive HA 仍会失效。"
             },
             {
               "title": "Impala 内存 MPP 实时查询",
-              "summary": "参照 Dremel 设计的开源引擎，复用 Hive 元数据与 HDFS/HBase，由 Impalad、State Store 与 CLI 协同直接下发计划树，避免落盘。"
+              "summary": "参照 Dremel 设计的开源引擎，复用 Hive 元数据与 HDFS/HBase，由 Impalad、State Store 与 CLI 协同直接下发计划树，避免落盘。",
+              "detail": "Cloudera 开源的 Impala 旨在补齐 Hive 批处理延迟高的短板。虽然两者共享同一套 HDFS 数据与 Hive Metastore 元数据（支持无缝互查），但 Impala 完全绕过 MapReduce，采用 C++ 编写的 MPP（大规模并行处理）内存分布式架构：每个节点部署守护进程 impalad，中间结果直接通过内存高速交换而非落盘，因此交互式 BI 探查与即席 SQL 查询延迟通常比传统 Hive 快 10–100 倍。",
+              "example": "经典互补架构（冷热/长短分层）：ETL 大规模清洗、长时间复杂批加工交给容错极强的 Hive（Tez/Spark）；面向领导大屏与分析师秒级拖拽探查的查询交给 Impala。",
+              "pitfall": "Impala 高速的代价是容错能力弱于 Hive——它要求查询数据放得进集群内存，且单个节点中途故障时整个查询通常需要重跑（无 MR 落盘检查点）。"
             }
           ]
         },
@@ -1746,27 +2276,46 @@ window.COURSE_DATA = {
           "keyPoints": [
             {
               "title": "弹性分布式数据集RDD",
-              "summary": "只读分区记录集合，提供粗粒度转换与行动两类算子，依靠惰性调用、内存缓存及基于血缘（Lineage）的分区重算机制实现高效容错。"
+              "summary": "只读分区记录集合，提供粗粒度转换与行动两类算子，依靠惰性调用、内存缓存及基于血缘（Lineage）的分区重算机制实现高效容错。",
+              "detail": "RDD（Resilient Distributed Dataset，弹性分布式数据集）是 Spark 最核心的抽象，代表一个不可变、可分区、可并行计算的数据集合。它具备五大核心属性：分区列表、作用在每个分片上的计算函数、与其他 RDD 的依赖关系列表、可选的 Partitioner 分区器以及首选计算位置（数据本地性）。Spark 将 RDD 算子分为两类：Transformation（转换算子，如 map/filter/flatMap，惰性求值不立即触发计算）与 Action（行动算子，如 count/collect/saveAsTextFile，真正触发作业提交）。",
+              "example": "一段典型的 Spark 词频统计代码如右所示：前三行只是构建执行血缘 DAG，直到最后 collect() 或 saveAsTextFile() 被调用才真正开始分布式计算。",
+              "pitfall": "RDD 的“弹性容错”并非依靠把数据默认存 3 副本到内存，而是依靠记录 Lineage（血缘依赖关系）——当某节点分区丢失时，只需沿着血缘仅重算丢失的那一小部分分区即可恢复。",
+              "code": "val text = sc.textFile(\"hdfs:///input\")\nval counts = text.flatMap(_.split(\" \"))\n                 .map((_, 1))\n                 .reduceByKey(_ + _)\ncounts.collect()"
             },
             {
               "title": "宽窄依赖与阶段切分",
-              "summary": "窄依赖（如 map、filter）支持单节点流水线优化；宽依赖（如 groupByKey）涉及 Shuffle，DAGScheduler 遇宽依赖断开划分 Stage。"
+              "summary": "窄依赖（如 map、filter）支持单节点流水线优化；宽依赖（如 groupByKey）涉及 Shuffle，DAGScheduler 遇宽依赖断开划分 Stage。",
+              "detail": "RDD 之间的血缘依赖严格分为窄依赖（Narrow Dependency）和宽依赖（Wide Dependency）：窄依赖中父 RDD 的每个分区最多只被子 RDD 的一个分区使用（如 map、filter、union），算子可以在同一节点内存里直接流水线融合（Pipeline）；宽依赖中父 RDD 的一个分区会被子 RDD 的多个分区依赖（如 groupByKey、reduceByKey、join），必然触发跨节点网络 Shuffle。DAGScheduler 正是从后往前遇到宽依赖就切分出一个新 Stage（阶段），同一 Stage 内的所有 Task 并行流水执行。",
+              "example": "WordCount 中 flatMap 与 map 是窄依赖，与 textFile 合并进同一个 Stage 0；遇到宽依赖 reduceByKey 时切分出 Stage 1，Stage 0 写出 Shuffle 文件后 Stage 1 才开始拉取归约。",
+              "pitfall": "优先使用 reduceByKey 而非 groupByKey：前者会在 Shuffle 前先在 Map 端做局部预聚合（类似 Combiner），极大降低网络传输量与 OOM 风险。"
             },
             {
               "title": "Spark 与 Hadoop 执行对比",
-              "summary": "相比 MapReduce 迭代必写 HDFS，Spark 将中间结果驻留内存并采用多线程 Executor，减少进程启动开销，且兼容 YARN 与 HDFS。"
+              "summary": "相比 MapReduce 迭代必写 HDFS，Spark 将中间结果驻留内存并采用多线程 Executor，减少进程启动开销，且兼容 YARN 与 HDFS。",
+              "detail": "相比 Hadoop MapReduce，Spark 速度可提升 10–100 倍（内存场景），核心原因在于三点：① 内存驻留与复用：中间数据集可缓存（cache()/persist()）在集群内存中，多轮迭代（ML/图计算）无需反复写读 HDFS；② 通用 DAG 引擎：一次提交可将复杂多步逻辑编译为全局 DAG，消除多轮 MR 作业启动与落盘开销；③ 线程级任务调度：Executor 是常驻 JVM 进程，Task 以轻量级线程复用线程池，比 MR 每个 Task 独立拉起 JVM 进程快得多。",
+              "example": "在 20 轮逻辑回归迭代训练中，MapReduce 需要读写 HDFS 20 次并反复启停 JVM；Spark 只需第 1 轮把训练样本 cache() 进内存，后续 19 轮直接从内存高速扫描。",
+              "pitfall": "并不是说 Spark 永远“纯内存运行”——当数据超出 Executor 内存时，Spark 仍可依据存储级别（如 MEMORY_AND_DISK）自动溢出到磁盘，并依然拥有比 MR 更优的 DAG 调度优势。"
             },
             {
               "title": "BDAS 一体化生态技术栈",
-              "summary": "以 Spark Core 为底座，集成 Spark SQL、Spark Streaming、Structured Streaming、MLlib 与 GraphX，实现数据共享。"
+              "summary": "以 Spark Core 为底座，集成 Spark SQL、Spark Streaming、Structured Streaming、MLlib 与 GraphX，实现数据共享。",
+              "detail": "Spark 不只是单个批处理引擎，而是构建在 Spark Core（RDD 引擎） 之上的 BDAS（Berkeley Data Analytics Stack）一体化技术栈：上层统一提供 Spark SQL（结构化 DataFrame/Dataset 与 Catalyst 优化器）、Spark Streaming / Structured Streaming（实时微批流计算）、MLlib（分布式机器学习算法库）与 GraphX（分布式图计算引擎），底层无缝衔接 HDFS、HBase、Kafka 与 YARN/Kubernetes，实现“一套引擎、统一 API、全栈复用”。",
+              "example": "一个推荐系统工程可以在同一个 Spark 应用里先用 Spark SQL 读取 Hive 日志清洗特征，再调用 MLlib 训练协同过滤模型，最后通过 GraphX 补充社交关系特征。",
+              "pitfall": "不要以为 Spark 完全取代了 Hadoop——生产环境中 Spark 最常运行在 HDFS 存储 + YARN 调度 之上，二者是极佳的互补搭档。"
             },
             {
               "title": "Spark Shuffle 写读改进",
-              "summary": "Map 端将多个桶写入同一数据文件并生成索引文件减少小文件；Reduce 端采用基于 HashMap 的 Aggregator 边拉取边聚合。"
+              "summary": "Map 端将多个桶写入同一数据文件并生成索引文件减少小文件；Reduce 端采用基于 HashMap 的 Aggregator 边拉取边聚合。",
+              "detail": "早期 Spark 采用 Hash Shuffle，每个 Map Task 会为每个下游 Reduce 分区单独创建一个文件，导致集群文件数按 M × R 爆炸式增长（打开海量文件句柄耗尽内存与随机磁盘 I/O）。自 Spark 1.2/2.0 起全面切换为 Sort Shuffle：每个 Map Task 在内存中按目标分区 ID 与 Key 排序，最终只输出 2 个文件（1 个数据文件 .data + 1 个索引偏移文件 .index），将文件总数骤降为 2 × M，大幅提升大规模集群稳定性。",
+              "example": "当有 1000 个 Map Task 和 1000 个 Reduce Task 时：未优化 Hash Shuffle 会产生 100 万个小文件，而 Sort Shuffle 仅产生 2000 个文件。",
+              "pitfall": "如果下游不需要按 Key 排序且分区数较少（默认 ≤ 200），Spark Sort Shuffle 会走 BypassMergeSortShuffle 快速路径，跳过排序开销直接先写临时分区再合并成一个大文件。"
             },
             {
               "title": "五种部署模式与集群融合",
-              "summary": "支持 Local、Standalone、Mesos、YARN 与 Kubernetes 五种部署模式；与 Hadoop 统一部署于 YARN 可实现弹性伸缩与存储共享。"
+              "summary": "支持 Local、Standalone、Mesos、YARN 与 Kubernetes 五种部署模式；与 Hadoop 统一部署于 YARN 可实现弹性伸缩与存储共享。",
+              "detail": "Spark 提供灵活的五种部署运行模式适应不同阶段需求：① Local（单机多线程，适合开发调试）；② Standalone（Spark 自带简易主从调度器）；③ YARN（最经典企业生产模式，与 Hive/HBase/MR 共享集群资源，含 Client 与 Cluster 两种 Driver 位置模式）；④ Mesos（早期通用资源调度框架）；⑤ Kubernetes（K8s）（云原生时代主流容器化调度模式，按 Pod 动态弹性拉起 Driver 与 Executor）。",
+              "example": "YARN-Client 模式下 Driver 跑在提交客户端本机（方便看实时日志交互调试，但客户端断网作业即挂）；YARN-Cluster 模式下 Driver 跑在集群内某个 NodeManager 上，适合定时生产调度。",
+              "pitfall": "在生产定时任务中切勿长期使用 yarn-client 模式在某一台边缘提交机上堆积上百个 Driver 进程，否则提交机内存和网卡会迅速被打满。"
             }
           ]
         }
@@ -2176,6 +2725,143 @@ window.COURSE_DATA = {
               "caption": "TaskScheduler 结合数据本地性与延时调度将任务发往 Executor 执行，中间 RDD 可由 BlockManager 驻留内存以支撑后续迭代，结束后注销释放资源。"
             }
           ]
+        },
+        {
+          "chapterId": "ch9",
+          "demoTitle": "Hive HQL 编译执行与元数据解析全流程",
+          "nodes": [
+            {
+              "id": "cli",
+              "label": "Beeline / CLI",
+              "x": 12,
+              "y": 50
+            },
+            {
+              "id": "drv",
+              "label": "Driver / Parser",
+              "x": 35,
+              "y": 26
+            },
+            {
+              "id": "meta",
+              "label": "Metastore(MySQL)",
+              "x": 35,
+              "y": 78
+            },
+            {
+              "id": "opt",
+              "label": "Optimizer 优化器",
+              "x": 60,
+              "y": 26
+            },
+            {
+              "id": "yarn",
+              "label": "YARN / Tez / MR",
+              "x": 84,
+              "y": 26
+            },
+            {
+              "id": "hdfs",
+              "label": "HDFS 数据文件",
+              "x": 84,
+              "y": 78
+            }
+          ],
+          "edges": [
+            {
+              "id": "e_sql",
+              "from": "cli",
+              "to": "drv",
+              "label": "1.提交HiveQL"
+            },
+            {
+              "id": "e_meta_q",
+              "from": "drv",
+              "to": "meta",
+              "label": "2.查询表结构/路径"
+            },
+            {
+              "id": "e_meta_r",
+              "from": "meta",
+              "to": "drv",
+              "label": "3.返回Schema元数据"
+            },
+            {
+              "id": "e_opt",
+              "from": "drv",
+              "to": "opt",
+              "label": "4.语义校验生成逻辑计划"
+            },
+            {
+              "id": "e_exec",
+              "from": "opt",
+              "to": "yarn",
+              "label": "5.编译为物理DAG提交"
+            },
+            {
+              "id": "e_io",
+              "from": "yarn",
+              "to": "hdfs",
+              "label": "6.按读时模式扫描计算"
+            },
+            {
+              "id": "e_ret",
+              "from": "hdfs",
+              "to": "cli",
+              "label": "7.回传查询结果集"
+            }
+          ],
+          "steps": [
+            {
+              "stepTitle": "客户端提交 SQL 并由 Parser 构建抽象语法树",
+              "activeNodes": [
+                "cli",
+                "drv"
+              ],
+              "activeEdges": [
+                "e_sql"
+              ],
+              "caption": "用户通过 Beeline/HiveServer2 或 CLI 提交 HiveQL 查询，Driver 调用 Parser（基于 ANTLR）将 SQL 字符串解析为抽象语法树（AST）。"
+            },
+            {
+              "stepTitle": "访问关系型 Metastore 获取表结构与 HDFS 路径",
+              "activeNodes": [
+                "drv",
+                "meta"
+              ],
+              "activeEdges": [
+                "e_meta_q",
+                "e_meta_r"
+              ],
+              "caption": "语义分析器向外部关系数据库 Metastore（生产通常为 MySQL）查询表名、字段类型、分区目录与分隔符等元数据，验证 SQL 语法语义是否合法。"
+            },
+            {
+              "stepTitle": "执行谓词下推、列裁剪与逻辑/物理计划优化",
+              "activeNodes": [
+                "drv",
+                "opt"
+              ],
+              "activeEdges": [
+                "e_opt"
+              ],
+              "caption": "优化器将 WHERE 过滤条件尽可能推到表扫描阶段（谓词下推），剔除无关列（列裁剪），并把逻辑算子转化为 MapReduce、Tez 或 Spark 物理执行 DAG。"
+            },
+            {
+              "stepTitle": "提交 YARN 并行扫描 HDFS 并返回结果",
+              "activeNodes": [
+                "opt",
+                "yarn",
+                "hdfs",
+                "cli"
+              ],
+              "activeEdges": [
+                "e_exec",
+                "e_io",
+                "e_ret"
+              ],
+              "caption": "计算引擎在 YARN 上调度任务并行读取 HDFS 目录中的原始文件，按“读时模式”解析分隔符完成聚合，最后将结果回传给客户端展示。"
+            }
+          ]
         }
       ],
       "comparisons": [
@@ -2291,6 +2977,49 @@ window.COURSE_DATA = {
               ]
             }
           ]
+        },
+        {
+          "chapterId": "ch7",
+          "title": "MapReduce 与 Spark 及 Flink 计算范式对比",
+          "dimensions": [
+            "核心数据抽象",
+            "中间数据存储",
+            "典型处理延迟",
+            "容错机制",
+            "最擅长场景"
+          ],
+          "items": [
+            {
+              "name": "Hadoop MapReduce",
+              "values": [
+                "磁盘键值对 (Key-Value)",
+                "每轮强制落盘 HDFS / 本地磁盘",
+                "分钟级～小时级",
+                "Task 失败重试 + HDFS 副本",
+                "超大规模 T+1 离线批处理、容错优先"
+              ]
+            },
+            {
+              "name": "Apache Spark",
+              "values": [
+                "RDD / DataFrame / Dataset",
+                "优先内存驻留，不足时溢写磁盘",
+                "秒级（批）/ 亚秒级（微批）",
+                "Lineage 血缘关系按分区局部重算",
+                "迭代计算、SQL 数仓、机器学习与特征工程"
+              ]
+            },
+            {
+              "name": "Apache Flink",
+              "values": [
+                "有界/无界数据流（DataStream）",
+                "内存态流转 + 托管状态后端",
+                "毫秒级低延迟（原生流）",
+                "Chandy-Lamport 异步 Checkpoint",
+                "实时风控、事件驱动应用、流批一体分析"
+              ]
+            }
+          ]
         }
       ],
       "labs": [
@@ -2299,8 +3028,7 @@ window.COURSE_DATA = {
           "labId": "实验5",
           "title": "MapReduce初级编程实践",
           "goal": "掌握 Hadoop 3.1.3 环境下 MapReduce 程序的编码、编译打包与提交运行流程，实现分布式词频统计、文件合并去重及数据排序等经典批处理任务。",
-          "commands": "# 1. 准备 HDFS 输入目录并上传待统计文本\nhdfs dfs -mkdir -p /user/hadoop/input\nhdfs dfs -put ./input/*.txt /user/hadoop/input/\n# 2. 提交 MapReduce 词频统计作业并查看输出结果\n./bin/hadoop jar WordCount.jar WordCount /user/hadoop/input /user/hadoop/output\n./bin/hadoop fs -cat /user/hadoop/output/*\n# 3. 本地编译并打包 WordCount.java（Hadoop 3.1.3）\ncd /usr/local/hadoop\nexport CLASSPATH=\"/usr/local/hadoop/share/hadoop/common/hadoop-common-3.1.3.jar:/usr/local/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-client-core-3.1.3.jar:/usr/local/hadoop/share/hadoop/common/lib/commons-cli-1.2.jar:$CLASSPATH\"\njavac WordCount.java\njar -cvf WordCount.jar ./WordCount*.class",
-          "commandList": [
+          "commands": [
             "# 1. 准备 HDFS 输入目录并上传待统计文本",
             "hdfs dfs -mkdir -p /user/hadoop/input",
             "hdfs dfs -put ./input/*.txt /user/hadoop/input/",
@@ -2319,8 +3047,7 @@ window.COURSE_DATA = {
           "labId": "实验6",
           "title": "熟悉Hive的基本操作",
           "goal": "理解 Hive 作为数据仓库在 Hadoop 体系中的角色，熟练使用 HiveQL 创建内部表与外部分区表、动态加载股票与股息数据集并完成多表关联统计查询。",
-          "commands": "# 1. 创建股票内部表 stocks（逗号分隔）\nhive -e \"CREATE TABLE IF NOT EXISTS stocks (exchange STRING, symbol STRING, ymd STRING, price_open FLOAT, price_high FLOAT, price_low FLOAT, price_close FLOAT, volume INT, price_adj_close FLOAT) ROW FORMAT DELIMITED FIELDS TERMINATED BY ',';\"\n# 2. 创建外部分区表 dividends（按 exchange 与 symbol 分区）\nhive -e \"CREATE EXTERNAL TABLE IF NOT EXISTS dividends (ymd STRING, dividend FLOAT) PARTITIONED BY (exchange STRING, symbol STRING) ROW FORMAT DELIMITED FIELDS TERMINATED BY ',';\"\n# 3. 导入本地数据集 stocks.csv 至内部表\nhive -e \"LOAD DATA LOCAL INPATH '/home/hadoop/stocks.csv' OVERWRITE INTO TABLE stocks;\"\n# 4. 开启动态分区向 dividends 分区表插入数据\nhive -e \"SET hive.exec.dynamic.partition.mode=nonstrict; INSERT OVERWRITE TABLE dividends PARTITION (exchange, symbol) SELECT ymd, dividend, exchange, symbol FROM dividends_unpartitioned;\"\n# 5. 查询 IBM 自 2000 年起派息交易日的收盘价\nhive -e \"SELECT s.ymd, s.price_close, d.dividend FROM stocks s JOIN dividends d ON (s.ymd = d.ymd AND s.symbol = d.symbol) WHERE s.symbol = 'IBM' AND s.ymd >= '2000-01-01';\"",
-          "commandList": [
+          "commands": [
             "# 1. 创建股票内部表 stocks（逗号分隔）",
             "hive -e \"CREATE TABLE IF NOT EXISTS stocks (exchange STRING, symbol STRING, ymd STRING, price_open FLOAT, price_high FLOAT, price_low FLOAT, price_close FLOAT, volume INT, price_adj_close FLOAT) ROW FORMAT DELIMITED FIELDS TERMINATED BY ',';\"",
             "# 2. 创建外部分区表 dividends（按 exchange 与 symbol 分区）",
@@ -2338,8 +3065,7 @@ window.COURSE_DATA = {
           "labId": "实验7",
           "title": "Spark初级编程实践",
           "goal": "掌握 Spark Shell 交互式 RDD 转换与行动操作（读取本地与 HDFS 文件统计行数、词频及去重），以及使用 sbt 编译打包并提交独立 Spark 应用程序。",
-          "commands": "# 1. 启动 Spark Shell 并统计本地与 HDFS 文件行数\n./bin/spark-shell\nval textFile = sc.textFile(\"file:///home/hadoop/test.txt\")\ntextFile.count()\nval hdfsFile = sc.textFile(\"hdfs://localhost:9000/user/hadoop/test.txt\")\nhdfsFile.flatMap(line => line.split(\" \")).map(word => (word, 1)).reduceByKey((a, b) => a + b).collect()\n# 2. 使用 sbt 打包独立 Scala 应用并提交运行\ncd ~/sparkapp\n/usr/local/sbt/sbt package\n/usr/local/spark/bin/spark-submit --class \"SimpleApp\" ~/sparkapp/target/scala-2.11/simple-project_2.11-1.0.jar",
-          "commandList": [
+          "commands": [
             "# 1. 启动 Spark Shell 并统计本地与 HDFS 文件行数",
             "./bin/spark-shell",
             "val textFile = sc.textFile(\"file:///home/hadoop/test.txt\")",
@@ -2364,7 +3090,8 @@ window.COURSE_DATA = {
             "Reduce 任务与 Map 任务同样必须严格遵循“计算向数据靠拢”的本地性原则"
           ],
           "answerIndex": 2,
-          "explanation": "InputSplit 只是记录数据位置与长度的逻辑切分；不同 Map 任务及不同 Reduce 任务之间互不通信；只有 Map 阶段全部完成后 Reduce 才开始计算，且只有 Map 需要考虑数据局部性。"
+          "explanation": "InputSplit 只是记录数据位置与长度的逻辑切分；不同 Map 任务及不同 Reduce 任务之间互不通信；只有 Map 阶段全部完成后 Reduce 才开始计算，且只有 Map 需要考虑数据局部性。",
+          "difficulty": "基础"
         },
         {
           "chapterId": "ch7",
@@ -2376,7 +3103,8 @@ window.COURSE_DATA = {
             "所有 MapReduce 任务（如求全局算术平均值）都可以直接使用同一个 Reducer 作为 Combiner"
           ],
           "answerIndex": 3,
-          "explanation": "Combiner 绝不能改变 Reduce 任务的最终计算语义。累加、求最大值等满足结合律与交换律的场景适用 Combiner，而直接求平均值等场景若先局部求平均再汇总会导致结果错误。"
+          "explanation": "Combiner 绝不能改变 Reduce 任务的最终计算语义。累加、求最大值等满足结合律与交换律的场景适用 Combiner，而直接求平均值等场景若先局部求平均再汇总会导致结果错误。",
+          "difficulty": "综合"
         },
         {
           "chapterId": "ch7",
@@ -2388,7 +3116,8 @@ window.COURSE_DATA = {
             "50 轮归并得到 10 个大文件"
           ],
           "answerIndex": 1,
-          "explanation": "每轮最多归并 io.sort.factor（默认 10）个溢写文件，50 个溢写文件经 5 轮归并得到 5 个大文件，这些大文件不再继续归并成单个大文件，而是直接输入 Reduce 任务以减少磁盘读写开销。"
+          "explanation": "每轮最多归并 io.sort.factor（默认 10）个溢写文件，50 个溢写文件经 5 轮归并得到 5 个大文件，这些大文件不再继续归并成单个大文件，而是直接输入 Reduce 任务以减少磁盘读写开销。",
+          "difficulty": "综合"
         },
         {
           "chapterId": "ch8",
@@ -2400,7 +3129,8 @@ window.COURSE_DATA = {
             "HDFS 联邦架构中只要存在多个名称节点，便不再需要为单个名称节点部署后备节点"
           ],
           "answerIndex": 2,
-          "explanation": "Secondary NameNode 仅负责定期合并 FsImage 与 EditLog，无法提供热备份；HDFS HA 解决单点故障但本质仍是单活跃名称节点；HDFS 联邦解决了扩展性、吞吐量与隔离性，但每个名称节点仍需各自配置后备节点解决单点故障。"
+          "explanation": "Secondary NameNode 仅负责定期合并 FsImage 与 EditLog，无法提供热备份；HDFS HA 解决单点故障但本质仍是单活跃名称节点；HDFS 联邦解决了扩展性、吞吐量与隔离性，但每个名称节点仍需各自配置后备节点解决单点故障。",
+          "difficulty": "综合"
         },
         {
           "chapterId": "ch8",
@@ -2412,7 +3142,8 @@ window.COURSE_DATA = {
             "Resource Scheduler（资源调度器）"
           ],
           "answerIndex": 1,
-          "explanation": "YARN 将原 JobTracker 的三大功能拆分：ResourceManager 负责全局资源管理与分配，ApplicationMaster 负责单个应用的资源二次分配、任务调度监控与失败重启，NodeManager 负责单节点上抽象 Container 的生命周期管理。"
+          "explanation": "YARN 将原 JobTracker 的三大功能拆分：ResourceManager 负责全局资源管理与分配，ApplicationMaster 负责单个应用的资源二次分配、任务调度监控与失败重启，NodeManager 负责单节点上抽象 Container 的生命周期管理。",
+          "difficulty": "进阶"
         },
         {
           "chapterId": "ch9",
@@ -2424,7 +3155,8 @@ window.COURSE_DATA = {
             "删除 Hive 的外部表（EXTERNAL TABLE）时，会同步彻底删除 HDFS 上的原始数据文件"
           ],
           "answerIndex": 2,
-          "explanation": "Hive 依赖 HDFS 存储数据、Metastore 存储元数据，仅支持有限索引，因底层作业调度开销延迟多达分钟级；删除外部表时仅删除元数据而不删除 HDFS 上的实际数据。"
+          "explanation": "Hive 依赖 HDFS 存储数据、Metastore 存储元数据，仅支持有限索引，因底层作业调度开销延迟多达分钟级；删除外部表时仅删除元数据而不删除 HDFS 上的实际数据。",
+          "difficulty": "进阶"
         },
         {
           "chapterId": "ch9",
@@ -2436,7 +3168,8 @@ window.COURSE_DATA = {
             "物理执行计划（Physical Plan）"
           ],
           "answerIndex": 1,
-          "explanation": "Hive 编译流程依次为：由 Antlr 对 SQL 进行词法语法解析生成抽象语法树（AST）-> 遍历 AST 转为查询块（QueryBlock）-> 生成逻辑操作树（OperatorTree）-> 逻辑优化 -> 生成 MapReduce 任务 -> 物理优化 -> 执行器运行。"
+          "explanation": "Hive 编译流程依次为：由 Antlr 对 SQL 进行词法语法解析生成抽象语法树（AST）-> 遍历 AST 转为查询块（QueryBlock）-> 生成逻辑操作树（OperatorTree）-> 逻辑优化 -> 生成 MapReduce 任务 -> 物理优化 -> 执行器运行。",
+          "difficulty": "综合"
         },
         {
           "chapterId": "ch9",
@@ -2448,7 +3181,8 @@ window.COURSE_DATA = {
             "当内存放不下中间数据时，Impala 会自动将中间数据溢写到外存磁盘继续完成大批量任务"
           ],
           "answerIndex": 3,
-          "explanation": "Hive 在内存不足时会利用外存保证批量任务完成，而 Impala 在内存放不下数据时不会利用外存，因此更适合输出数据较小的交互式查询。"
+          "explanation": "Hive 在内存不足时会利用外存保证批量任务完成，而 Impala 在内存放不下数据时不会利用外存，因此更适合输出数据较小的交互式查询。",
+          "difficulty": "进阶"
         },
         {
           "chapterId": "ch10",
@@ -2460,7 +3194,8 @@ window.COURSE_DATA = {
             "输入数据集是否存储在 HDFS 还是本地文件系统"
           ],
           "answerIndex": 1,
-          "explanation": "DAGScheduler 从后向前反向解析 RDD 依赖图：窄依赖（如 map、filter）可在同一 Stage 内实施流水线（Pipeline）优化，一旦遇到宽依赖（如 groupByKey、非协同分区 join）就断开并切分出新的 Stage。"
+          "explanation": "DAGScheduler 从后向前反向解析 RDD 依赖图：窄依赖（如 map、filter）可在同一 Stage 内实施流水线（Pipeline）优化，一旦遇到宽依赖（如 groupByKey、非协同分区 join）就断开并切分出新的 Stage。",
+          "difficulty": "综合"
         },
         {
           "chapterId": "ch10",
@@ -2472,13 +3207,140 @@ window.COURSE_DATA = {
             "完全将 Shuffle 中间数据保存在内存而不写入任何本地磁盘文件"
           ],
           "answerIndex": 2,
-          "explanation": "为避免 m×r 个小文件压垮文件系统，Spark Map 端将多个桶写入同一个数据文件并生成索引文件；Reduce 端通常无需强制排序，通过 HashMap 结构的 Aggregator 边拉取边聚合（内存不足时仍会溢写磁盘）。"
+          "explanation": "为避免 m×r 个小文件压垮文件系统，Spark Map 端将多个桶写入同一个数据文件并生成索引文件；Reduce 端通常无需强制排序，通过 HashMap 结构的 Aggregator 边拉取边聚合（内存不足时仍会溢写磁盘）。",
+          "difficulty": "基础"
+        },
+        {
+          "chapterId": "ch7",
+          "difficulty": "进阶",
+          "question": "在 MapReduce 中，以下哪一种聚合运算不能直接把 Reduce 函数原样当作 Combiner 在 Map 端使用？",
+          "options": [
+            "统计每个单词出现的总次数（SUM）",
+            "计算每个分组中的最大值（MAX）",
+            "直接计算每个分组的算术平均值（AVG）",
+            "计算每个分组中的最小值（MIN）"
+          ],
+          "answerIndex": 2,
+          "explanation": "Combiner 要求操作满足结合律与交换律。平均值不满足结合律（局部平均再平均不等于全局平均），需改用“(局部和, 局部个数)”二元组才能安全合并。"
+        },
+        {
+          "chapterId": "ch7",
+          "difficulty": "基础",
+          "question": "如果一个 MapReduce 作业只需要执行数据过滤（WHERE）和字段裁剪（SELECT），无需跨节点聚合，最佳优化方式是？",
+          "options": [
+            "将 Reduce 任务数设为 0（Map-only 作业），彻底跳过 Shuffle 阶段",
+            "把 HDFS 副本数改为 10 份",
+            "把所有数据强制发送到单个 Reducer 进行排序",
+            "禁用 InputSplit 切分，只启动 1 个 Map 任务"
+          ],
+          "answerIndex": 0,
+          "explanation": "只需过滤与投影的任务属于 Embarrassingly Parallel，设为 0 个 Reducer 可直接输出 Map 结果至 HDFS，省去全部 Shuffle 排序与网络传输开销。"
+        },
+        {
+          "chapterId": "ch8",
+          "difficulty": "进阶",
+          "question": "Hadoop 2.0 中，HDFS Federation（联邦）与 HDFS HA（高可用）分别主要解决什么问题？",
+          "options": [
+            "HA 解决计算引擎只能跑 MR 的问题；Federation 解决磁盘坏道校验问题",
+            "HA 解决单 NameNode 单点故障问题；Federation 解决单个 NameNode 内存元数据容量天花板及命名空间隔离问题",
+            "两者功能完全相同，生产中只能二选一",
+            "HA 用来替换 YARN 的资源调度；Federation 用来替换 ZooKeeper"
+          ],
+          "answerIndex": 1,
+          "explanation": "HA 通过 Active/Standby 双活实现故障自动切换；Federation 通过多个独立 NameNode 共享底层 DataNode 存储池来突破单机内存元数据上限。"
+        },
+        {
+          "chapterId": "ch8",
+          "difficulty": "综合",
+          "question": "在 Apache Kafka 分布式消息系统中，关于消息顺序性与消费组的表述正确的是？",
+          "options": [
+            "Kafka 保证同一个 Topic 下跨所有 Partition 的消息全局严格有序",
+            "Kafka 仅保证单个 Partition 内部消息按写入顺序有序；同一时刻一个 Partition 最多被同一消费组内的一个消费者消费",
+            "Kafka 通过把所有消息永久保存在 JVM 堆内存中实现零拷贝",
+            "Kafka 必须依赖关系型数据库 MySQL 存储每条业务消息"
+          ],
+          "answerIndex": 1,
+          "explanation": "Kafka 基于磁盘顺序追加写与 OS PageCache/sendfile 零拷贝；顺序性仅在单个 Partition 内严格成立，且同消费组内消费者与分区为互斥分配关系。"
+        },
+        {
+          "chapterId": "ch8",
+          "difficulty": "基础",
+          "question": "与链式串行执行的传统 MapReduce 相比，Apache Tez 引擎的核心加速机制是？",
+          "options": [
+            "把 HDFS 数据全部转移到客户端本地笔记本磁盘",
+            "将多步作业编排为单个有向无环图（DAG），减少中间结果反复落盘 HDFS 与作业重复启停开销",
+            "强制关闭所有节点的数据校验与容错",
+            "仅允许单线程执行 SQL 查询"
+          ],
+          "answerIndex": 1,
+          "explanation": "Tez 把原本需要多个独立 MR 作业串行落盘的任务整合为单个 DAG 执行计划，大幅降低 Hive/Pig 等复杂查询的 I/O 与调度延迟。"
+        },
+        {
+          "chapterId": "ch9",
+          "difficulty": "基础",
+          "question": "在 Hive 中执行 DROP TABLE 删除一张表时，内部表（Managed）与外部表（External）的关键区别是？",
+          "options": [
+            "内部表仅删元数据保留 HDFS 数据；外部表同时删除元数据和数据",
+            "内部表会同时删除 Metastore 元数据与 HDFS 上的实际数据；外部表仅删除元数据而保留 HDFS 原始数据",
+            "外部表不能使用 WHERE 子句过滤",
+            "内部表不支持 PARTITIONED BY 分区"
+          ],
+          "answerIndex": 1,
+          "explanation": "正因外部表删除时不会误删底层数据文件，企业数据湖的原始贴源层（ODS）通常统一建为 EXTERNAL TABLE。"
+        },
+        {
+          "chapterId": "ch9",
+          "difficulty": "进阶",
+          "question": "以下关于 Hive 中“分区（Partition）”与“分桶（Bucket）”的说法，正确的是？",
+          "options": [
+            "分区对应 HDFS 上的独立子目录（适合低基数字段如日期），分桶对应同一目录下的多个哈希拆分文件（适合高基数字段）",
+            "分区只能用于外部表，分桶只能用于内部表",
+            "分桶会为每个不同用户 ID 单独创建一个 HDFS 子目录",
+            "二者在底层物理存储上完全一致，没有任何区别"
+          ],
+          "answerIndex": 0,
+          "explanation": "分区通过目录隔离实现分区裁剪（如 dt=2026-12-01），若用在超高基数字段会引发小文件风暴；分桶通过哈希取模切分成固定数量文件，利于抽样和 Bucket MapJoin。"
+        },
+        {
+          "chapterId": "ch10",
+          "difficulty": "进阶",
+          "question": "在 Spark 编程中，为什么通常推荐使用 reduceByKey 而不是 groupByKey 来完成按键汇总？",
+          "options": [
+            "groupByKey 属于窄依赖，而 reduceByKey 属于宽依赖",
+            "reduceByKey 会在 Shuffle 网络传输前先在 Map 端进行局部预聚合，显著降低网络 I/O 和 OOM 风险",
+            "groupByKey 不支持分布式运行，只能在 Driver 单机执行",
+            "reduceByKey 会跳过所有 Transformation 惰性求值直接落盘"
+          ],
+          "answerIndex": 1,
+          "explanation": "两者都是宽依赖并会触发 Shuffle，但 reduceByKey 自带类似 Combiner 的 Map 端预聚合，能大幅减少跨节点传输的数据体积。"
+        },
+        {
+          "chapterId": "ch10",
+          "difficulty": "基础",
+          "question": "在以下 Spark 算子中，属于 Action（行动算子，会立即触发作业执行）的是？",
+          "options": [
+            "map()",
+            "filter()",
+            "flatMap()",
+            "collect()"
+          ],
+          "answerIndex": 3,
+          "explanation": "map、filter、flatMap 均为惰性求值的 Transformation 转换算子，只记录血缘 DAG；collect() 等行动算子才真正触发集群计算并返回结果。"
+        },
+        {
+          "chapterId": "ch10",
+          "difficulty": "综合",
+          "question": "关于 Spark 1.2/2.0 后默认采用的 Sort Shuffle 相对于早期 Hash Shuffle 的核心改进，表述正确的是？",
+          "options": [
+            "将每个 Map Task 输出的文件数从 R 个缩减为 2 个（.data 与 .index），避免海量小文件耗尽句柄与磁盘随机 I/O",
+            "取消了所有 Shuffle 磁盘文件，要求集群内存必须大于总数据量 10 倍",
+            "把所有数据集中到 Driver 节点进行单线程排序",
+            "只允许在 Local 模式下运行，不再支持 YARN"
+          ],
+          "answerIndex": 0,
+          "explanation": "Hash Shuffle 生成 M × R 个小文件导致扩展性崩溃；Sort Shuffle 每个 Map 仅产出数据与索引 2 个文件（总数 2 × M），大幅提升大规模作业稳定性。"
         }
-      ],
-      "folder": "M3_batch",
-      "partTitle": "第三篇 大数据处理与分析",
-      "pageEstimate": "88 页（课件约 32 页）",
-      "ownerRole": "成员 B（批处理数仓与主站架构）"
+      ]
     },
     {
       "id": "M4",
@@ -2503,23 +3365,38 @@ window.COURSE_DATA = {
           "keyPoints": [
             {
               "title": "流数据特征与实时计算",
-              "summary": "流数据具有持续快速到达、潜在无穷、顺序可控性差等特征，价值随时间流逝而降低；传统关系数据库与 MapReduce 离线批处理均无法满足秒级至毫秒级实时响应需求。"
+              "summary": "流数据具有持续快速到达、潜在无穷、顺序可控性差等特征，价值随时间流逝而降低；传统关系数据库与 MapReduce 离线批处理均无法满足秒级至毫秒级实时响应需求。",
+              "detail": "传统批处理遵循“先静态持久化存储，再批量查询计算”的假设，但现实中大量数据像水流一样持续产生（如金融交易、点击流、IoT 传感器）。流数据具备五大典型特征：数据实时到达、次序独立且可能乱序、规模庞大且无限无界、数据易逝（通常无法全部持久化重读）以及处理价值随延迟呈指数衰减。因此流计算采取“内存驻留、事件驱动、即来即算”的范式，将时效性从小时级压缩至毫秒/秒级。",
+              "example": "信用卡盗刷风控必须在刷卡请求发出的 100ms 内 完成异常判定并拦截；如果等到半夜 T+1 批处理再发现异常，资金早已被转走。",
+              "pitfall": "实时流计算并非追求“任何场景都要毫秒级”——许多统计看板 1–5 秒更新一次就足够了，盲目追求极低延迟反而会抬高运维成本与丢数风险。"
             },
             {
               "title": "流计算三阶段处理流程",
-              "summary": "流计算涵盖数据实时采集（Agent、Collector 与 Store 三层架构）、流处理引擎持续内存计算，以及实时查询服务主动向用户推送结果三个核心阶段。"
+              "summary": "流计算涵盖数据实时采集（Agent、Collector 与 Store 三层架构）、流处理引擎持续内存计算，以及实时查询服务主动向用户推送结果三个核心阶段。",
+              "detail": "完整的实时流计算系统遵循“数据采集 → 数据处理 → 结果服务”三阶段流水线：采集层通过 Flume/Logstash/Kafka 将多源异构事件解耦缓冲并平滑流量毛刺；处理层由流式引擎（Storm/Spark Streaming/Flink）执行过滤、连接、状态累加与时间窗口聚合；服务层将实时计算结果写入低延迟存储（Redis/HBase/Elasticsearch/ClickHouse）或直接推送至大屏仪表盘与告警规则引擎。",
+              "example": "典型“双十一”实时大屏链路：订单支付网关 → Kafka → Flink 窗口实时求和 → Redis/Druid → 前端每秒刷新曲线。",
+              "pitfall": "流处理系统中绝不能缺少消息队列缓冲层（如 Kafka）：若让业务系统直接 RPC 同步调用流计算引擎，一旦下游抖动或升级就会反向拖垮上游交易主链路。"
             },
             {
               "title": "Storm 拓扑与元组抽象模型",
-              "summary": "Storm 将流数据抽象为无限 Tuple 序列，由 Spout 注入并经 Bolt 构成 Topology，支持 Shuffle 与 Fields 等 6 种分组路由。"
+              "summary": "Storm 将流数据抽象为无限 Tuple 序列，由 Spout 注入并经 Bolt 构成 Topology，支持 Shuffle 与 Fields 等 6 种分组路由。",
+              "detail": "Apache Storm 是经典的原生逐条流计算框架，用 Topology（拓扑） 表示一个常驻不停止的有向无环流处理网络。拓扑内含两类核心组件：Spout（数据源喷口） 负责从 Kafka 等外部源源不断地读取并发射元组；Bolt（处理单元螺栓） 负责执行过滤、计算、写库或继续向下游发射。数据基本单元是 Tuple（元组，命名值列表），上下游间通过分组策略（如 Shuffle 随机轮询、Fields 按字段哈希）控制数据流向。",
+              "example": "WordCount Topology：SentenceSpout 发射句子 → ShuffleGrouping 随机分发给 SplitBolt 切词 → FieldsGrouping(\"word\") 确保相同单词发往同一 CountBolt 精准累加。",
+              "pitfall": "如果把 SplitBolt → CountBolt 之间的分组策略错配成 ShuffleGrouping，同一个单词会被拆散到不同 Task 中统计，最终词频结果一定是错的！"
             },
             {
               "title": "Storm 主从架构与无状态容错",
-              "summary": "Storm 采用 Master-Worker 架构，Nimbus 分发任务、Supervisor 启停进程；二者均快速失败且无状态，依赖 ZooKeeper 协调恢复。"
+              "summary": "Storm 采用 Master-Worker 架构，Nimbus 分发任务、Supervisor 启停进程；二者均快速失败且无状态，依赖 ZooKeeper 协调恢复。",
+              "detail": "Storm 采用主从架构：Nimbus（类似 JobTracker，负责接收任务、分配调度与监控）、Supervisor（驻留各工作节点，负责启停本机 Worker 进程）与 ZooKeeper（负责全集群协调与心跳状态持久化）。Storm 巧妙地设计成 Nimbus 和 Supervisor 本身无状态（Stateless）——所有调度元数据都存在 ZooKeeper 中，即使 Nimbus 短暂宕机，正在运行的 Worker 进程依然不受影响，实现快速恢复。",
+              "example": "数据可靠性保障靠 Acker 机制（异或树追踪 Tuple 衍生链）：当下游 Bolt 全部 ack 成功，异或值为 0 即通知 Spout 确认消费；超时未归零则由 Spout 触发 fail() 重发（至少一次语义）。",
+              "pitfall": "Storm 早期原生架构的短板是吞吐量相对受限、且原生状态管理较弱，难以轻松实现精确一次（Exactly-Once）语义；工程上后来常配合 Trident 微批或迁移到 Flink。"
             },
             {
               "title": "Spark Streaming 微批离散流",
-              "summary": "以固定时间片（通常 0.5 至 2 秒）将输入流切分为离散化数据流 DStream 并转换为 RDD 序列执行，兼容批流逻辑与 RDD 容错，但难以达到毫秒级延迟。"
+              "summary": "以固定时间片（通常 0.5 至 2 秒）将输入流切分为离散化数据流 DStream 并转换为 RDD 序列执行，兼容批流逻辑与 RDD 容错，但难以达到毫秒级延迟。",
+              "detail": "Spark Streaming 没有另起炉灶重造逐条流引擎，而是采用“微批处理（Micro-Batch）”巧思：按固定时间间隔（如 1 秒、2 秒）将无界数据流切分为一连串极小的静态 Batch，内部抽象为 DStream（Discretized Stream，离散化流），本质上就是一个随时间推移不断生成的 RDD 序列。因此它能直接复用 Spark 成熟的 RDD 生态（SQL/MLlib）并获得极高吞吐与简单容错，但代价是最小端到端延迟通常受限于批间隔（亚秒～秒级）。",
+              "example": "设置批间隔 Seconds(5) 时，系统每 5 秒就把这段时间到达的 Kafka 数据打包成一个新 RDD，执行熟悉的 flatMap / reduceByKey 转换。",
+              "pitfall": "注意区分 Batch Interval（批间隔，多久切一批） 与 Window Duration（窗口长度，一共回看多久的数据）、Slide Duration（滑动步长，多久输出一次窗口结果）——后两者必须是批间隔的整数倍。"
             }
           ]
         },
@@ -2530,27 +3407,46 @@ window.COURSE_DATA = {
           "keyPoints": [
             {
               "title": "流处理架构与批流一体",
-              "summary": "以共享消息队列和有状态流处理层替代集中式事务数据库，将有界批数据视作无界流的特殊子集，实现流批统一引擎并消除 Lambda 架构的多系统运维开销。"
+              "summary": "以共享消息队列和有状态流处理层替代集中式事务数据库，将有界批数据视作无界流的特殊子集，实现流批统一引擎并消除 Lambda 架构的多系统运维开销。",
+              "detail": "早期大数据架构常采用 Lambda 架构（维护一套 Spark/Hive 离线批处理链路 + 一套 Storm 实时流链路，查询时合并结果），导致“两套代码、双倍运维、口径难对齐”。Apache Flink 提出批流一体（True Streaming）核心世界观：把无界实时流视为最通用的本质，把有界批数据视为流的一种特例（Kappa 架构思想），用同一套事件驱动引擎与 API 同时覆盖毫秒级流计算和海量批处理。",
+              "example": "Flink 处理数据时每到达一条记录立刻触发算子计算（原生逐条流，不像 Spark Streaming 先攒批），因此能轻松实现几十毫秒级的端到端延迟。",
+              "pitfall": "虽然 Lambda 与 Kappa 架构都被广泛讨论，但若历史数据需要极复杂回溯重算且团队已有成熟 Hive 离线数仓，很多企业依然采用渐进式演进策略，并非一刀切推翻。"
             },
             {
               "title": "高吞吐低延迟与窗口状态",
-              "summary": "实现 Google Dataflow 模型，兼具毫秒级延迟与高吞吐；提供时间与计数驱动的翻滚、滚动及会话窗口，并支持有状态计算与精确一次（Exactly-Once）容错。"
+              "summary": "实现 Google Dataflow 模型，兼具毫秒级延迟与高吞吐；提供时间与计数驱动的翻滚、滚动及会话窗口，并支持有状态计算与精确一次（Exactly-Once）容错。",
+              "detail": "Flink 能同时兼顾“高吞吐”与“低延迟”，归功于精细的网络缓冲刷新策略与一等公民级的状态窗口能力。围绕乱序事件流，Flink 区分三种时间语义：Event Time（事件发生时间）、Ingestion Time（进入 Flink 时间） 与 Processing Time（算子处理时间），并通过 Watermark（水位线） 机制在“等待迟到数据以保准确”和“及时触发窗口输出以保低延迟”之间取得可控平衡。",
+              "example": "当设置允许最大乱序 5 秒时，Watermark = 当前观察到的最大事件时间 - 5s；只有当 Watermark 越过窗口结束时间（如 10:00:00），该窗口才会触发最终聚合计算。",
+              "pitfall": "如果业务场景涉及跨网络传输延迟、移动端离线补传或历史日志回放，必须使用 Event Time + Watermark；若误用 Processing Time，同一份历史数据每次重跑的结果都会不同。"
             },
             {
               "title": "独立内存管理与增量迭代",
-              "summary": "Flink 通过二进制序列化自主管理 JVM 内存以规避垃圾回收导致的停顿与溢出；同时支持增量迭代优化，仅聚焦热点变化数据重算从而缩减后续迭代规模。"
+              "summary": "Flink 通过二进制序列化自主管理 JVM 内存以规避垃圾回收导致的停顿与溢出；同时支持增量迭代优化，仅聚焦热点变化数据重算从而缩减后续迭代规模。",
+              "detail": "在 JVM 之上跑大型流式状态容易引发频繁 Full GC 卡顿与内存溢出。Flink 抛弃把大量对象直接交给 JVM 堆管理的做法，自主设计了托管内存管理器（MemoryManager），将对象序列化为紧凑的二进制字节数组存放在预分配内存页中，直接基于二进制做排序与哈希比较，大幅减少 GC 停顿并支持内存不足时优雅溢写磁盘。此外，Flink 支持原生循环迭代（Iterate），让图算法和机器学习只计算每轮发生变化的数据子集（增量迭代）。",
+              "example": "连接百万级活跃用户的状态窗口时，配合 RocksDB 状态后端（本地 SSD + 增量 Checkpoint），Flink 可以可靠维护远超单机内存容量的 TB 级大状态。",
+              "pitfall": "不要误以为所有 Flink 作业都在用 JVM 默认堆存状态——大数据量生产任务通常会切换为 EmbeddedRocksDBStateBackend，以换取超大状态容量与稳定性。"
             },
             {
               "title": "三层技术栈与主从执行架构",
-              "summary": "技术栈分物理部署层、Runtime 核心层与 API&Libraries 层；运行时由 JobManager 协调资源并向 TaskManager 分发任务。"
+              "summary": "技术栈分物理部署层、Runtime 核心层与 API&Libraries 层；运行时由 JobManager 协调资源并向 TaskManager 分发任务。",
+              "detail": "Flink 运行时由三层技术栈（底层 Deploy 部署层、核心 Runtime 引擎层、上层 API 与生态库）支撑，集群采用经典主从协同架构：JobManager 负责调度执行图、协调 Checkpoint 与故障恢复；TaskManager 是实际工作节点，按 Task Slot（任务槽） 隔离内存并并发执行具体 Subtask。同一作业的不同算子可通过 Operator Chaining（算子链） 合并进同一个线程内直接传递对象，省去序列化与线程切换开销。",
+              "example": "假设 2 台 TaskManager 各配 4 个 Slot，则集群总共有 8 个可用并行槽；若一个作业设置全局并行度为 6，则默认会占用 6 个 Slot 执行（允许不同算子共享 Slot）。",
+              "pitfall": "Flink 中 TaskManager 内的 Slot 只隔离内存，不严格隔离 CPU——同一 TaskManager 上的所有 Slot 共享该进程的 JVM 与 CPU 资源。"
             },
             {
               "title": "四级分层编程模型抽象",
-              "summary": "提供从底层有状态数据流、核心 DataStream/DataSet API、关系 Table API 到最高层 SQL 接口的四级统一编程抽象。"
+              "summary": "提供从底层有状态数据流、核心 DataStream/DataSet API、关系 Table API 到最高层 SQL 接口的四级统一编程抽象。",
+              "detail": "Flink 提供从底层灵活到高层易用的四级分层 API 抽象：① 最底层 Stateful Stream Processing（ProcessFunction）：可直接操作原始事件、托管状态与定时器，实现复杂自定义逻辑；② DataStream / DataSet API：核心算子层（map、keyBy、window、reduce）；③ Table API：面向结构化表的声明式函数编程接口；④ 最顶层 Flink SQL：完全基于标准 SQL 的批流统一查询语言，让分析师零 Java/Scala 代码即可构建实时数仓。",
+              "example": "最常用的 Flink 实时词频统计骨架如下（演示 DataStream + 窗口聚合模式）。",
+              "pitfall": "初学者常纠结该学 DataStream 还是 Flink SQL：常规 ETL 与实时大屏优先用 Flink SQL / Table API（开发快、自带优化器）；涉及复杂状态机或自定义乱序定时器才下沉到 ProcessFunction。",
+              "code": "env.socketTextStream(\"localhost\", 9999)\n   .flatMap((line, out) -> { for (String w : line.split(\" \")) out.collect(Tuple2.of(w, 1)); })\n   .keyBy(t -> t.f0)\n   .window(TumblingProcessingTimeWindows.of(Time.seconds(5)))\n   .sum(1)\n   .print();"
             },
             {
               "title": "三大典型应用与检查点机制",
-              "summary": "涵盖事件驱动型应用（本地状态访问、异步增量检查点与保存点 Savepoint 升级）、批量与连续流式数据分析应用，以及低延迟持续数据流水线应用。"
+              "summary": "涵盖事件驱动型应用（本地状态访问、异步增量检查点与保存点 Savepoint 升级）、批量与连续流式数据分析应用，以及低延迟持续数据流水线应用。",
+              "detail": "Flink 支撑三大典型应用：事件驱动型应用（实时欺诈风控、异常告警）、数据分析型应用（实时指标报表、滚动窗口统计）与 数据管道型应用（CDC 实时同步 MySQL 变更入湖）。其可靠性基石是源于 Chandy-Lamport 分布式快照算法的异步 Checkpoint（检查点） 机制：JobManager 周期性向数据源注入特殊标记 Barrier（屏障），Barrier 随数据流穿过所有算子；当算子收到来自各上游分支的 Barrier 对齐后，异步将自身当前状态快照持久化至 HDFS/S3，从而在任意节点故障时回滚重放并保证 Exactly-Once（精确一次） 语义。",
+              "example": "配合支持事务的两阶段提交（2PC）Sink（如 Kafka 事务生产者），Flink 即可实现“Source 偏移 → 算子状态 → 下游存储”全链路端到端精确一次。",
+              "pitfall": "区分 Checkpoint 与 Savepoint：Checkpoint 由系统自动周期触发用于故障恢复，作业取消默认清理；Savepoint 则由用户手动触发生成持久化快照，用于发版升级或集群迁移后无损续跑。"
             }
           ]
         },
@@ -2561,23 +3457,38 @@ window.COURSE_DATA = {
           "keyPoints": [
             {
               "title": "图计算痛点与BSP模型",
-              "summary": "通用图计算软件分为实时图数据库与基于消息传递的并行批引擎；后者基于 BSP 整体同步并行模型，每个超步依次包含局部计算、消息通信与栅栏同步三组件。"
+              "summary": "通用图计算软件分为实时图数据库与基于消息传递的并行批引擎；后者基于 BSP 整体同步并行模型，每个超步依次包含局部计算、消息通信与栅栏同步三组件。",
+              "detail": "社交网络、知识图谱、网页链接和金融风控交易网都属于大规模稀疏图（高关联、局部结构复杂）。用传统 MapReduce 或关系型数据库处理图遍历（如最短路径、多跳欺诈圈、PageRank）会因反复全表/全图 JOIN 与每轮落盘产生灾难性 I/O。Google Pregel 采用 BSP（Bulk Synchronous Parallel，整体同步并行） 模型：把整个计算划分为一连串全局同步的 Superstep（超步），每个超步内所有处理器在各自本地内存并行计算并异步发消息，最后通过全局同步屏障（Barrier）统一进入下一超步。",
+              "example": "在 10 亿顶点的社交图中寻找 3 度好友：BSP 只需 3 个内存超步传递邻居消息即可完成，而 SQL 自连接 3 次几乎必定导致内存与磁盘爆炸。",
+              "pitfall": "BSP 模型的全局同步屏障带来著名的“木桶效应（Straggler）”：如果某个分区顶点度数极高（如千万粉丝大 V 节点），所有其他已完成计算的节点都必须原地等待该慢节点完成当前超步。"
             },
             {
               "title": "顶点中心超步迭代模型",
-              "summary": "采用以顶点为中心的纯消息传递模型，各顶点在超步中并行执行 Compute() 读取上一超步消息并更新状态，无需计算时调用 VoteToHalt() 转为非活跃态。"
+              "summary": "采用以顶点为中心的纯消息传递模型，各顶点在超步中并行执行 Compute() 读取上一超步消息并更新状态，无需计算时调用 VoteToHalt() 转为非活跃态。",
+              "detail": "Pregel 提出“以顶点为中心（Think Like a Vertex）”的直观编程范式：开发者只需重写顶点自身的 Compute(messages) 函数，在超步 S 中每个活跃顶点做三件事：① 读取上一超步 S-1 发来的所有消息；② 更新自身顶点值与状态；③ 沿出边向其他顶点发送将在超步 S+1 可见的消息，随后可主动调用 VoteToHalt() 进入休眠。当所有顶点都处于休眠状态且无待投递消息时，整个图计算自动收敛终止（若休眠顶点收到新消息，会被自动重新唤醒）。",
+              "example": "以“求全图最大值”为例：每个顶点把当前值发给邻居；若收到比自己更大的值就更新并继续广播，否则投票休眠 VoteToHalt()；几轮超步后全部节点均持有全局最大值并自动停机。",
+              "pitfall": "超步 S 内发出的消息只能在超步 S+1 被读取，绝不能在同一超步内立即生效——这是避免并行竞态条件、保证计算结果确定性的关键约束。"
             },
             {
               "title": "Combiner与Aggregator协同",
-              "summary": "对于满足交换律与结合律的操作，可启用 Combiner 在发送前合并发往同顶点的消息以降低通信开销，并利用 Aggregator 在超步间完成全图局部归约与全局协同。"
+              "summary": "对于满足交换律与结合律的操作，可启用 Combiner 在发送前合并发往同顶点的消息以降低通信开销，并利用 Aggregator 在超步间完成全图局部归约与全局协同。",
+              "detail": "在大规模集群中，如果某个大 V 顶点同时向同一分区内目标顶点发送上百万条冗余消息，网络带宽会瞬间被打满。Pregel 提供两类协同优化原语：Combiner（消息合并器） 在发送端把发往同一目标顶点的多条可交换/结合消息提前合并成 1 条（如把多条增量求和或取最大）；Aggregator（全局聚合器） 则在超步间收集全图所有顶点的局部统计值（如全图收敛误差总和、活跃顶点数），归约成单一全局数值并广播给下一超步的所有顶点。",
+              "example": "在 PageRank 迭代中，可以利用 Aggregator 每轮统计所有顶点本轮权值变化绝对值之和 delta_sum；一旦 delta_sum < 1e-6，全局通知所有顶点提前终止迭代。",
+              "pitfall": "Combiner 只能合并发往同一目标顶点且满足结合/交换律的消息；对于需要保留每条独立发送者信息的场景，绝不能随意开启 Combiner。"
             },
             {
               "title": "拓扑冲突处理与主从容错机制",
-              "summary": "图拓扑修改遵循先删边后删点、先加点后加边的局部有序原则并支持自定义 Handler；Master 按哈希取模划分分区，通过 Ping 心跳与超步检查点恢复失效分区。"
+              "summary": "图拓扑修改遵循先删边后删点、先加点后加边的局部有序原则并支持自定义 Handler；Master 按哈希取模划分分区，通过 Ping 心跳与超步检查点恢复失效分区。",
+              "detail": "Pregel 允许顶点在运行期动态增删顶点与边（Topology Mutation）。当同一超步里多个顶点发出的拓扑修改请求产生冲突（如同时删除同一条边，或先删点再往该点加边）时，框架遵循两条内置局部有序规则：① 先删边后删点；② 先加点后加边，且未覆盖的极端冲突交给开发者自定义的 Handler 解决。在容错方面，Master 按顶点 ID 哈希取模划分分区并分发给 Worker，借助周期性 Ping 心跳探测节点存活，每隔若干超步将分区状态保存为检查点（Checkpoint）；一旦某 Worker 宕机，只需回滚恢复到最近检查点重算后续超步即可。",
+              "example": "相比每步都要全图重启的策略，如果每 10 个超步存一次检查点，第 43 步发生单机宕机时只需从第 40 步检查点重新跑 3 个超步。",
+              "pitfall": "若某个 Worker 失联，Pregel 的标准恢复是让集群协调回退到上一检查点（或者在开启日志机制时仅对缺失分区重放消息），并非依赖单机本地硬盘副本。"
             },
             {
               "title": "PageRank在Pregel与MR对比",
-              "summary": "在 PageRank（0.15/N+0.85*sum）迭代中，MapReduce 将图视作键值对每轮传递整图链接产生大量 I/O，而 Pregel 驻留内存按顶点超步高效收敛。"
+              "summary": "在 PageRank（0.15/N+0.85*sum）迭代中，MapReduce 将图视作键值对每轮传递整图链接产生大量 I/O，而 Pregel 驻留内存按顶点超步高效收敛。",
+              "detail": "经典网页排名算法 PageRank 公式为 PR(u) = (1 - d)/N + d × Σ(PR(v)/L(v))（通常阻尼系数 d = 0.85）。用 MapReduce 实现时，每轮迭代都必须把“整个图的邻接表结构 + 当前 PR 值”打包重新 Shuffle 写入并读出 HDFS，图结构本身不会变却被反复无意义搬运；而 Pregel 直接把整张图与顶点状态驻留分布式内存，每轮超步只在网络中传递极轻量的 PR 数值消息，执行效率往往提升一个数量级以上。",
+              "example": "当图包含 10 亿条边、需要迭代 30 轮时，MapReduce 要反复读写几十 TB 的图拓扑结构；Pregel 仅在初始化加载一次图，后续 30 轮内存超步只传浮点数权重贡献值。",
+              "pitfall": "计算 PageRank 时要特别注意“悬挂节点（Dangling Nodes，出度为 0 的页面）”——如果不把它们的权重均匀重分配回全图，总权重会随迭代不断泄漏归零。"
             }
           ]
         },
@@ -2588,23 +3499,38 @@ window.COURSE_DATA = {
           "keyPoints": [
             {
               "title": "数据可视化概念与演进",
-              "summary": "将数据项映射为单个图元素并呈现多维属性值，从 1854 年霍乱地图、南丁格尔鸡冠花图演进至计算机图形学与大数据时代，助力高效洞察数据内在规律。"
+              "summary": "将数据项映射为单个图元素并呈现多维属性值，从 1854 年霍乱地图、南丁格尔鸡冠花图演进至计算机图形学与大数据时代，助力高效洞察数据内在规律。",
+              "detail": "数据可视化（Data Visualization）通过将抽象的数据属性映射为人类视觉系统最敏感的图形通道——位置、长度、角度、面积、颜色与形状，把原本枯燥的百万行数字转化为一目了然的模式与异常。历史上诸多经典案例印证了它的价值：1854 年约翰·斯诺绘制伦敦霍乱地图精准锁定污染水井；南丁格尔用玫瑰图（鸡冠花图）直观揭露野战医院卫生条件才是士兵主要死因，推动了医疗制度改革。",
+              "example": "著名的“安斯库姆四重奏（Anscombe's Quartet）”中四组数据的均值、方差与相关系数几乎完全相同，但只要画出散点图就会发现分布形态截然不同——这正是不可只看汇总统计量而必须可视化的经典证明。",
+              "pitfall": "视觉通道辨识度有高低之分：人类对“位置和长度”（条形图、折线图）的精确判断远高于“角度和面积”（饼图、气泡图），因此对比数值大小时优先选柱状图而非扇区过多的饼图。"
             },
             {
               "title": "大数据可视化的四大作用",
-              "summary": "承担实时观测跟踪动态参数、引导用户通过调整设置参与交互探索分析、借助关系图谱辅助理解复杂关联，以及以直观图表新闻增强数据吸引力四大职能。"
+              "summary": "承担实时观测跟踪动态参数、引导用户通过调整设置参与交互探索分析、借助关系图谱辅助理解复杂关联，以及以直观图表新闻增强数据吸引力四大职能。",
+              "detail": "在大数据全链路中，可视化不只是“画几张漂亮 PPT”，而是承担四大关键职能：① 实时观测：像驾驶舱仪表盘一样持续监控服务器负载、交易量与攻击态势；② 交互探索：允许用户通过缩放、筛选、下钻主动参与假设验证；③ 关联理解：依托节点-连线图谱展示海量实体间盘根错节的拓扑依赖；④ 叙事传播：借助动态信息图表与数据新闻降低跨领域沟通门槛，提升数据洞察的说服力与吸引力。",
+              "example": "比如双十一监控大屏承担“实时观测”，运营团队在 BI 看板里按城市与类目逐层下钻定位下滑原因则属于“交互探索”。",
+              "pitfall": "切勿为追求酷炫而在仪表盘里堆砌 3D 饼图或过度动画——误导性的透视畸变和闪烁装饰反而会掩盖真实数据异常、增加阅读认知负荷。"
             },
             {
               "title": "入门与信息图表可视化工具",
-              "summary": "入门工具以 Excel 为代表；信息图表工具包括在线制图接口 Google Chart API、支持复杂网页交互的 D3 库，以及拖拽式 BI 工具 Tableau 与大数据魔镜。"
+              "summary": "入门工具以 Excel 为代表；信息图表工具包括在线制图接口 Google Chart API、支持复杂网页交互的 D3 库，以及拖拽式 BI 工具 Tableau 与大数据魔镜。",
+              "detail": "根据技术门槛与定制能力，入门与信息图表工具形成阶梯格局：入门级工具（如 Excel）零代码、普及度高，适合万级到十万级小样本快速统计作图；轻量在线制图 API（如 Google Chart API）适合网页快速嵌入；编程式交互库（如 D3.js、ECharts）直接操控 SVG/Canvas/DOM，拥有极高自定义自由度，可打造复杂的网页动态交互视觉效果；拖拽式 BI 平台（如 Tableau、大数据魔镜、Power BI）兼顾专业美观与业务零代码自助探索。",
+              "example": "本项目网站的“知识图谱”和“原理分步演示沙盒”采用原生 SVG 动态映射，思路与 D3.js 数据驱动视图（Data-Driven Documents）完全相通。",
+              "pitfall": "选择工具时要区分“报表容量”：Excel 在百万行以上极易卡死崩盘，面对海量大数据应先由 Hive/Spark/ClickHouse 完成聚合汇总，再交由前端或 BI 工具渲染。"
             },
             {
               "title": "地图时间线与高级分析工具",
-              "summary": "地图呈现选用 Fusion Tables 与 Leaflet；时序串联依托 Timetoast 与 Xtimeline；统计与图谱分析采用 R、Weka 与 Gephi。"
+              "summary": "地图呈现选用 Fusion Tables 与 Leaflet；时序串联依托 Timetoast 与 Xtimeline；统计与图谱分析采用 R、Weka 与 Gephi。",
+              "detail": "面对空间、时序与高维关系三类特殊大数据，通用柱状/折线图往往力不从心，需要借助专有可视化与高级分析工具：地理空间地图工具（如 Fusion Tables、Leaflet、Mapbox）将经纬度数据渲染为热力图、飞线与轨迹图层；时间线工具（如 Timetoast、Xtimeline）擅长串联历史事件演进脉络；高级统计与图谱分析工具（如 R 语言 ggplot2、Weka、Gephi）则把数据挖掘算法与可视化紧密结合，用于社区发现、聚类评估与百万级复杂网络布局。",
+              "example": "做城市出租车热点分析用 Leaflet 叠加 GPS 轨迹热力图；分析论文引用网络或微博大 V 传播拓扑则将边列表导入 Gephi 计算模块度与中心性后着色渲染。",
+              "pitfall": "教材提及的 Google Fusion Tables 已于 2019 年底正式关停服务，实际工程项目做交互地图应选用 Leaflet、ECharts Geo 或 Mapbox 等现代替代方案。"
             },
             {
               "title": "人机交互闭环与典型应用案例",
-              "summary": "遵循“数据—可视化—感知认知—设置探索”交互分析闭环，已广泛应用于全球实时攻击态势图、互联网网站关联地图、编程语言影响力网络与 3D 路由追踪。"
+              "summary": "遵循“数据—可视化—感知认知—设置探索”交互分析闭环，已广泛应用于全球实时攻击态势图、互联网网站关联地图、编程语言影响力网络与 3D 路由追踪。",
+              "detail": "高水平的大数据可视化不是静态单向输出，而是遵循“数据 → 可视化映射 → 人类感知认知 → 参数调整与探索 → 反向过滤新数据”的人机交互闭环。通过将计算机的高速计算能力与人类的直觉模式识别能力耦合，分析者可以在数秒内完成“总览 → 缩放过滤 → 按需查看详情”（Shneiderman 视觉信息搜索准则）。这已广泛用于全球网络实时攻击态势图、互联网站点关联图、编程语言影响力演进与 3D 路由追踪等前沿领域。",
+              "example": "本网站自带的“17 章知识图谱”就体现了交互闭环：先展示全书 17 章总览（Overview），点击筛选或拖拽节点（Zoom & Filter），再高亮前后置关系并一键跳转章节详情（Details-on-demand）。",
+              "pitfall": "千万不要把所有原始点一股脑全画在屏幕上（导致严重“视觉遮挡 Overplotting”）；海量数据渲染前应先采用抽样、分箱聚合（Binning）或层级聚类。"
             }
           ]
         }
@@ -2889,6 +3815,246 @@ window.COURSE_DATA = {
               "caption": "Master 周期性发送 Ping 检测 Worker 存活；若某 Worker 失效，Master 将其分区重分配给正常 Worker 并从最近超步检查点重新加载恢复。"
             }
           ]
+        },
+        {
+          "chapterId": "ch11",
+          "demoTitle": "实时流计算三阶段流水线（采集 · 处理 · 服务）",
+          "nodes": [
+            {
+              "id": "src",
+              "label": "多源事件流",
+              "x": 12,
+              "y": 50
+            },
+            {
+              "id": "kafka",
+              "label": "Kafka 缓冲层",
+              "x": 33,
+              "y": 50
+            },
+            {
+              "id": "win",
+              "label": "窗口/算子处理",
+              "x": 56,
+              "y": 26
+            },
+            {
+              "id": "state",
+              "label": "状态/Checkpoint",
+              "x": 56,
+              "y": 76
+            },
+            {
+              "id": "sink",
+              "label": "Redis/HBase",
+              "x": 78,
+              "y": 50
+            },
+            {
+              "id": "ui",
+              "label": "实时大屏/告警",
+              "x": 92,
+              "y": 50
+            }
+          ],
+          "edges": [
+            {
+              "id": "e_s_k",
+              "from": "src",
+              "to": "kafka",
+              "label": "1.削峰写入"
+            },
+            {
+              "id": "e_k_w",
+              "from": "kafka",
+              "to": "win",
+              "label": "2.低延迟订阅"
+            },
+            {
+              "id": "e_w_st",
+              "from": "win",
+              "to": "state",
+              "label": "3.更新/快照状态"
+            },
+            {
+              "id": "e_w_sk",
+              "from": "win",
+              "to": "sink",
+              "label": "4.增量结果落库"
+            },
+            {
+              "id": "e_sk_ui",
+              "from": "sink",
+              "to": "ui",
+              "label": "5.秒级刷新展示"
+            }
+          ],
+          "steps": [
+            {
+              "stepTitle": "多源事件写入 Kafka 实现解耦与削峰填谷",
+              "activeNodes": [
+                "src",
+                "kafka"
+              ],
+              "activeEdges": [
+                "e_s_k"
+              ],
+              "caption": "点击日志、订单支付与传感器报文持续高速产生，先异步写入分布式消息队列 Kafka 分区缓冲，防止突发流量直接压垮下游计算节点。"
+            },
+            {
+              "stepTitle": "流处理引擎即时消费并执行窗口聚合",
+              "activeNodes": [
+                "kafka",
+                "win"
+              ],
+              "activeEdges": [
+                "e_k_w"
+              ],
+              "caption": "Storm / Spark Streaming / Flink 并发订阅 Kafka 分区，在内存中实时执行过滤、清洗、关联与滚动/滑动窗口统计，即来即算。"
+            },
+            {
+              "stepTitle": "维护中间状态并周期性持久化容错快照",
+              "activeNodes": [
+                "win",
+                "state"
+              ],
+              "activeEdges": [
+                "e_w_st"
+              ],
+              "caption": "对于跨事件累加的计数或会话特征，引擎将状态托管至内存/RocksDB 并异步执行 Checkpoint，确保单机故障后可无损回溯恢复。"
+            },
+            {
+              "stepTitle": "实时写入低延迟存储并驱动大屏与告警",
+              "activeNodes": [
+                "win",
+                "sink",
+                "ui"
+              ],
+              "activeEdges": [
+                "e_w_sk",
+                "e_sk_ui"
+              ],
+              "caption": "聚合结果以毫秒～秒级推送至 Redis/HBase 或规则告警引擎，直接支撑业务监控大屏刷新与实时风控拦截。"
+            }
+          ]
+        },
+        {
+          "chapterId": "ch14",
+          "demoTitle": "人机交互数据可视化分析闭环流程",
+          "nodes": [
+            {
+              "id": "raw",
+              "label": "原始多维数据",
+              "x": 14,
+              "y": 50
+            },
+            {
+              "id": "prep",
+              "label": "清洗与聚合",
+              "x": 35,
+              "y": 26
+            },
+            {
+              "id": "vis",
+              "label": "视觉通道映射",
+              "x": 58,
+              "y": 26
+            },
+            {
+              "id": "cog",
+              "label": "感知与洞察",
+              "x": 82,
+              "y": 50
+            },
+            {
+              "id": "ctrl",
+              "label": "交互筛选设置",
+              "x": 47,
+              "y": 78
+            }
+          ],
+          "edges": [
+            {
+              "id": "e_r_p",
+              "from": "raw",
+              "to": "prep",
+              "label": "1.过滤采样分箱"
+            },
+            {
+              "id": "e_p_v",
+              "from": "prep",
+              "to": "vis",
+              "label": "2.位置/颜色/形状"
+            },
+            {
+              "id": "e_v_c",
+              "from": "vis",
+              "to": "cog",
+              "label": "3.模式/异常识别"
+            },
+            {
+              "id": "e_c_ct",
+              "from": "cog",
+              "to": "ctrl",
+              "label": "4.提出新假设"
+            },
+            {
+              "id": "e_ct_p",
+              "from": "ctrl",
+              "to": "prep",
+              "label": "5.调整条件重绘"
+            }
+          ],
+          "steps": [
+            {
+              "stepTitle": "从海量原始数据完成清洗、分箱与聚合",
+              "activeNodes": [
+                "raw",
+                "prep"
+              ],
+              "activeEdges": [
+                "e_r_p"
+              ],
+              "caption": "面对百万级以上原始记录，直接绘图会导致严重重叠遮挡（Overplotting）；需先做缺值清洗、抽样或按维度聚合汇总。"
+            },
+            {
+              "stepTitle": "将数据属性精确映射为人类敏感的视觉通道",
+              "activeNodes": [
+                "prep",
+                "vis"
+              ],
+              "activeEdges": [
+                "e_p_v"
+              ],
+              "caption": "数值对比优先映射到位置与长度（柱状/折线图），类别区分映射到色相，关系拓扑映射为节点与连线（如 D3.js / Gephi / Leaflet）。"
+            },
+            {
+              "stepTitle": "依托视觉认知发现异常趋势与隐藏关联",
+              "activeNodes": [
+                "vis",
+                "cog"
+              ],
+              "activeEdges": [
+                "e_v_c"
+              ],
+              "caption": "大脑可在百毫秒内捕捉离群点、周期峰谷和聚集簇，远比人工翻阅枯燥的二维数字表格高效。"
+            },
+            {
+              "stepTitle": "交互式调整参数并形成探索闭环",
+              "activeNodes": [
+                "cog",
+                "ctrl",
+                "prep",
+                "vis"
+              ],
+              "activeEdges": [
+                "e_c_ct",
+                "e_ct_p",
+                "e_p_v"
+              ],
+              "caption": "遵循“总览—缩放过滤—按需详情”原则，用户调整时间窗、下钻维度或阈值后实时触发新一轮数据过滤与图表重绘。"
+            }
+          ]
         }
       ],
       "comparisons": [
@@ -3052,8 +4218,7 @@ window.COURSE_DATA = {
           "labId": "实验8",
           "title": "Flink初级编程实践",
           "goal": "在 Ubuntu 环境中启动 Flink 本地集群并校验进程状态，运行批处理 WordCount 样例，使用 Netcat 模拟实时单词流完成流式词频统计，并通过 Maven 编译打包自定义 Flink 工程提交运行。",
-          "commands": "# 1. 启动 Flink 集群并检查 JobManager / TaskManager 进程\n/usr/local/flink/bin/start-cluster.sh\njps\n# 2. 提交批处理 WordCount 与 Socket 流式词频统计作业\n/usr/local/flink/bin/flink run /usr/local/flink/examples/batch/WordCount.jar\nnc -lk 9999\n/usr/local/flink/bin/flink run /usr/local/flink/examples/streaming/SocketWindowWordCount.jar --hostname localhost --port 9999\n# 3. 使用 Maven 打包并提交自定义 WordCount JAR\n/usr/local/maven/bin/mvn -f ~/flinkapp/pom.xml package\n/usr/local/flink/bin/flink run --class cn.edu.xmu.WordCount ~/flinkapp/target/simple-project-1.0.jar",
-          "commandList": [
+          "commands": [
             "# 1. 启动 Flink 集群并检查 JobManager / TaskManager 进程",
             "/usr/local/flink/bin/start-cluster.sh",
             "jps",
@@ -3078,7 +4243,8 @@ window.COURSE_DATA = {
             "批量计算完全无法使用分布式集群架构"
           ],
           "answerIndex": 1,
-          "explanation": "流计算秉承“数据的价值随着时间的流逝而降低”的基本理念，因此事件出现时应立即计算，才能在秒级或毫秒级时延内发挥最大业务价值。"
+          "explanation": "流计算秉承“数据的价值随着时间的流逝而降低”的基本理念，因此事件出现时应立即计算，才能在秒级或毫秒级时延内发挥最大业务价值。",
+          "difficulty": "基础"
         },
         {
           "chapterId": "ch11",
@@ -3090,7 +4256,8 @@ window.COURSE_DATA = {
             "GlobalGrouping（全局分组）"
           ],
           "answerIndex": 1,
-          "explanation": "FieldsGrouping 按照指定字段（如 word）分组，能够保证具有相同字段值的 Tuple 必定分配到同一个 Task 中进行局部累加计数。"
+          "explanation": "FieldsGrouping 按照指定字段（如 word）分组，能够保证具有相同字段值的 Tuple 必定分配到同一个 Task 中进行局部累加计数。",
+          "difficulty": "进阶"
         },
         {
           "chapterId": "ch11",
@@ -3102,7 +4269,8 @@ window.COURSE_DATA = {
             "Topology 运行一段时间后会自动退出并将状态写入 HDFS"
           ],
           "answerIndex": 1,
-          "explanation": "Nimbus 和 Supervisor 均采用快速失败（Fail-fast）和无状态（Stateless）设计，借助 ZooKeeper 进行协调并存放任务分配等状态信息，因此重启后可快速恢复。"
+          "explanation": "Nimbus 和 Supervisor 均采用快速失败（Fail-fast）和无状态（Stateless）设计，借助 ZooKeeper 进行协调并存放任务分配等状态信息，因此重启后可快速恢复。",
+          "difficulty": "综合"
         },
         {
           "chapterId": "ch11",
@@ -3114,7 +4282,8 @@ window.COURSE_DATA = {
             "Spark Streaming 只能运行在单机单线程模式下，无法分布式扩展"
           ],
           "answerIndex": 1,
-          "explanation": "Spark Streaming 采用微批处理方式将连续流拆分为时间片（0.5~2s），每个时间片转为一个 RDD 批次并触发 Spark 作业的 DAG 分解与调度开销，因此适合秒级准实时而非毫秒级响应。"
+          "explanation": "Spark Streaming 采用微批处理方式将连续流拆分为时间片（0.5~2s），每个时间片转为一个 RDD 批次并触发 Spark 作业的 DAG 分解与调度开销，因此适合秒级准实时而非毫秒级响应。",
+          "difficulty": "基础"
         },
         {
           "chapterId": "ch12",
@@ -3126,7 +4295,8 @@ window.COURSE_DATA = {
             "只支持无状态逐条消息处理，不再保存任何计算中间状态"
           ],
           "answerIndex": 1,
-          "explanation": "Lambda 架构同时维护批处理层和实时处理层导致平台复杂度与运维成本过高；流处理架构以消息队列和有状态流处理为核心，并用统一引擎覆盖流与批处理。"
+          "explanation": "Lambda 架构同时维护批处理层和实时处理层导致平台复杂度与运维成本过高；流处理架构以消息队列和有状态流处理为核心，并用统一引擎覆盖流与批处理。",
+          "difficulty": "进阶"
         },
         {
           "chapterId": "ch12",
@@ -3138,7 +4308,8 @@ window.COURSE_DATA = {
             "Table API -> 有状态数据流（Process Function） -> SQL -> DataStream/DataSet API"
           ],
           "answerIndex": 2,
-          "explanation": "Flink 编程模型自底向上依次为：最低级提供细粒度时间与状态控制的有状态数据流（Process Function）、核心 DataStream/DataSet API、关系型 Table API 以及最高层 SQL 接口。"
+          "explanation": "Flink 编程模型自底向上依次为：最低级提供细粒度时间与状态控制的有状态数据流（Process Function）、核心 DataStream/DataSet API、关系型 Table API 以及最高层 SQL 接口。",
+          "difficulty": "综合"
         },
         {
           "chapterId": "ch12",
@@ -3150,7 +4321,8 @@ window.COURSE_DATA = {
             "离散化流（DStream）"
           ],
           "answerIndex": 0,
-          "explanation": "Savepoint（保存点）是 Flink 中的一致性状态镜像，允许在不丢失状态的前提下对应用进行升级、扩容或启动多版本开展 A/B 测试。"
+          "explanation": "Savepoint（保存点）是 Flink 中的一致性状态镜像，允许在不丢失状态的前提下对应用进行升级、扩容或启动多版本开展 A/B 测试。",
+          "difficulty": "基础"
         },
         {
           "chapterId": "ch13",
@@ -3162,7 +4334,8 @@ window.COURSE_DATA = {
             "网页解析、外键 JOIN、定期增量快照"
           ],
           "answerIndex": 1,
-          "explanation": "BSP 模型每个超步由三个组件构成：各处理器独立异步执行局部计算、处理器群通过 Put/Get 通信交换数据，以及全局栅栏同步等待所有处理器完成当前超步。"
+          "explanation": "BSP 模型每个超步由三个组件构成：各处理器独立异步执行局部计算、处理器群通过 Put/Get 通信交换数据，以及全局栅栏同步等待所有处理器完成当前超步。",
+          "difficulty": "进阶"
         },
         {
           "chapterId": "ch13",
@@ -3174,7 +4347,8 @@ window.COURSE_DATA = {
             "跳过拓扑删除请求，仅在下一超步结束时统一增加边"
           ],
           "answerIndex": 2,
-          "explanation": "由于删除顶点会连带删除其关联出射边，且新增出射边必须依附于已存在顶点，因此 Pregel 局部有序机制先删边后删点，再先加点后加边。"
+          "explanation": "由于删除顶点会连带删除其关联出射边，且新增出射边必须依附于已存在顶点，因此 Pregel 局部有序机制先删边后删点，再先加点后加边。",
+          "difficulty": "综合"
         },
         {
           "chapterId": "ch14",
@@ -3186,13 +4360,140 @@ window.COURSE_DATA = {
             "Modest Maps 属于时间轴社区网站，Google Chart API 属于离线批处理计算引擎"
           ],
           "answerIndex": 1,
-          "explanation": "教材将可视化工具分为五类：入门级（Excel）、信息图表（Google Chart API、D3、Tableau、大数据魔镜）、地图（Google Fusion Tables、Modest Maps、Leaflet）、时间线（Timetoast、Xtimeline）和高级分析（R、Weka、Gephi）。"
+          "explanation": "教材将可视化工具分为五类：入门级（Excel）、信息图表（Google Chart API、D3、Tableau、大数据魔镜）、地图（Google Fusion Tables、Modest Maps、Leaflet）、时间线（Timetoast、Xtimeline）和高级分析（R、Weka、Gephi）。",
+          "difficulty": "基础"
+        },
+        {
+          "chapterId": "ch11",
+          "difficulty": "综合",
+          "question": "在实时流计算工程架构中，为什么通常要在业务数据源和流处理引擎之间加入 Apache Kafka 消息队列？",
+          "options": [
+            "因为 Storm/Flink 只能读取 CSV 文件，不能读取网络流",
+            "实现上下游系统解耦、突发流量削峰填谷，并支持多消费组独立订阅与偏移量回放",
+            "用于替代 HDFS 作为永久 10 年冷备份归档",
+            "因为 Kafka 会自动把 SQL 转换为 Java 字节码"
+          ],
+          "answerIndex": 1,
+          "explanation": "Kafka 作为高吞吐缓冲层可以保护流计算引擎免受突发流量冲击，同时解耦上游业务并提供故障重放与多下游共享能力。"
+        },
+        {
+          "chapterId": "ch12",
+          "difficulty": "进阶",
+          "question": "在 Apache Flink 中，当存在跨网络传输延迟和移动端离线补传等“乱序数据”场景时，应优先采用哪项机制保障窗口计算准确性？",
+          "options": [
+            "Processing Time（仅按服务器当前系统时间开窗）",
+            "Event Time（事件时间）配合 Watermark（水位线）机制",
+            "强制把所有数据发送到一个单线程中睡眠等待 1 小时",
+            "关闭 Checkpoint 机制以提升吞吐"
+          ],
+          "answerIndex": 1,
+          "explanation": "Event Time 以事件真实发生时间为基准，Watermark 允许系统容忍可控的乱序延迟并确定何时触发窗口输出，保证结果可复现且准确。"
+        },
+        {
+          "chapterId": "ch12",
+          "difficulty": "基础",
+          "question": "关于 Flink 中 Checkpoint（检查点）与 Savepoint（保存点）的差别，以下表述正确的是？",
+          "options": [
+            "Checkpoint 由系统周期自动触发用于故障恢复；Savepoint 由用户手动触发用于作业升级或迁移续跑",
+            "Savepoint 只能在作业报错崩溃后自动触发",
+            "Checkpoint 只能保存 1 个字节的状态",
+            "两者完全相同，没有任何管理和保留策略上的差别"
+          ],
+          "answerIndex": 0,
+          "explanation": "Checkpoint 面向轻量级自动容错恢复（取消作业默认可清理）；Savepoint 则是用户显式创建的稳定状态快照，适合版本升级、A/B 测试与跨集群迁移。"
+        },
+        {
+          "chapterId": "ch13",
+          "difficulty": "进阶",
+          "question": "在 Google Pregel 图计算框架中，如何判断整个 BSP 超步迭代作业已经全局收敛终止？",
+          "options": [
+            "固定执行满 10 次超步后强制结束",
+            "当所有顶点都调用了 VoteToHalt() 处于休眠状态，且系统中没有任何待投递的消息时",
+            "只要有任意 1 个顶点调用了 VoteToHalt() 就立即停止全图计算",
+            "由客户端每隔 1 秒随机终止一个 Worker 进程"
+          ],
+          "answerIndex": 1,
+          "explanation": "Pregel 中休眠顶点一旦在下一超步收到新消息就会自动重新唤醒；只有全部顶点休眠且消息队列为空时，计算才真正结束。"
+        },
+        {
+          "chapterId": "ch13",
+          "difficulty": "基础",
+          "question": "在 Pregel 中，如果需要在每个超步汇总全图所有顶点的误差绝对值之和并广播给下一超步，应该使用哪类机制？",
+          "options": [
+            "Combiner（消息合并器）",
+            "Aggregator（全局聚合器）",
+            "ShuffleGrouping（随机分组）",
+            "SecondaryNameNode（第二名称节点）"
+          ],
+          "answerIndex": 1,
+          "explanation": "Combiner 仅合并发往“同一个目标顶点”的消息以减少带宽；全图级别的统计归约与广播必须通过 Aggregator 完成。"
+        },
+        {
+          "chapterId": "ch13",
+          "difficulty": "综合",
+          "question": "同样计算大规模社交网络（10 亿条边）的 PageRank，Pregel 通常比 MapReduce 快一个数量级以上，根本原因是什么？",
+          "options": [
+            "Pregel 使用了量子计算芯片",
+            "MapReduce 每轮迭代都要反复把整张图的静态拓扑结构写读 HDFS 和 Shuffle，而 Pregel 将图驻留内存并仅传递轻量的 PR 权重消息",
+            "Pregel 会跳过阻尼系数公式计算，直接随机输出排名",
+            "MapReduce 无法处理超过 100 条边的数据"
+          ],
+          "answerIndex": 1,
+          "explanation": "PageRank 属于多轮迭代图算法，MapReduce 无状态磁盘批模型重复搬运未变化的图边表造成巨量 I/O，Pregel 则依靠内存驻留图结构与顶点消息通信高效收敛。"
+        },
+        {
+          "chapterId": "ch14",
+          "difficulty": "基础",
+          "question": "历史上著名的“1854 年伦敦霍乱地图”（约翰·斯诺）和“南丁格尔鸡冠花图”共同说明了数据可视化的核心价值在于？",
+          "options": [
+            "用尽可能炫酷的 3D 特效替代统计科学",
+            "将多维抽象数据映射为直观图形元素，帮助人类快速发现空间/时间模式与关键异常原因",
+            "减少服务器磁盘的物理容量占用",
+            "彻底取代所有数据清洗工作"
+          ],
+          "answerIndex": 1,
+          "explanation": "两例经典可视化通过把死亡人数映射到街区位置或极坐标角度/面积，迅速揭露出污染水井与卫生条件等关键致因。"
+        },
+        {
+          "chapterId": "ch14",
+          "difficulty": "进阶",
+          "question": "在数据可视化编码理论中，若需要让读者最精确地对比 8 个不同品类的销售额大小，应优先选择哪类图表与视觉通道？",
+          "options": [
+            "3D 透视旋转饼图（利用倾斜角度与面积）",
+            "普通横向或纵向条形图（利用位置与长度）",
+            "仅改变文字透明度的纯文本表格",
+            "节点随机摆动的无标签拓扑图"
+          ],
+          "answerIndex": 1,
+          "explanation": "人类视觉系统对“位置与长度”的量化判别精度显著高于“角度、面积与色彩深浅”；3D 透视饼图还会引入视觉畸变误导判断。"
+        },
+        {
+          "chapterId": "ch14",
+          "difficulty": "基础",
+          "question": "以下可视化工具与其最擅长场景的搭配，不正确的是？",
+          "options": [
+            "D3.js —— 高度自定义的网页交互式数据驱动图形（SVG/Canvas）",
+            "Gephi —— 复杂社交网络与大规模关系图谱布局分析",
+            "Leaflet —— 地理空间地图图层、标注与轨迹呈现",
+            "Excel —— 直接在单机内存里流畅渲染 5 亿行实时流式日志 scatter 图"
+          ],
+          "answerIndex": 3,
+          "explanation": "Excel 适合中小规模数据快速分析与图表制作，在超过百万行级别即达工作表上限；海量大数据需先在后端聚合后再可视化。"
+        },
+        {
+          "chapterId": "ch14",
+          "difficulty": "综合",
+          "question": "根据教材阐述的“人机交互数据可视化闭环”，合理的交互探索顺序应当遵循？",
+          "options": [
+            "直接随机展示 100 万个原始散点 → 禁止用户筛选 → 强制导出 PDF",
+            "数据 → 可视化呈现 → 感知认知 → 参数调整与探索 → 按需过滤并更新视图",
+            "删除全部原始数据 → 手工修改图表数字 → 输出美化报告",
+            "只依赖算法黑盒结论，关闭所有图表视图"
+          ],
+          "answerIndex": 1,
+          "explanation": "高质量可视化分析是一个双向循环：通过“总览—缩放过滤—按需详情”让计算算力与人类视觉认知优势互补。"
         }
-      ],
-      "folder": "M4_stream",
-      "partTitle": "第三篇 大数据处理与分析",
-      "pageEstimate": "72 页（课件约 26 页）",
-      "ownerRole": "成员 C（流图计算、行业应用与交互集成）"
+      ]
     },
     {
       "id": "M5",
@@ -3217,27 +4518,46 @@ window.COURSE_DATA = {
           "keyPoints": [
             {
               "title": "信息过载与长尾价值发掘",
-              "summary": "搜索引擎依赖明确关键词，推荐系统则通过分析历史行为主动发掘潜在兴趣，连接用户个性化偏好与海量非热门长尾商品。"
+              "summary": "搜索引擎依赖明确关键词，推荐系统则通过分析历史行为主动发掘潜在兴趣，连接用户个性化偏好与海量非热门长尾商品。",
+              "detail": "互联网进入商品与内容极大丰富的时代，“信息过载”成为核心痛点。搜索引擎属于拉取式（Pull）服务，前提是用户能清晰用关键词描述自己想要什么，擅长满足头部明确需求；而推荐系统属于主动推送式（Push）服务，利用用户的浏览、点击、收藏与评分历史挖掘潜在偏好，尤其擅长把隐藏在“长尾（Long Tail）”里的冷门优质商品精准匹配给小众兴趣人群，创造巨大的增量商业价值。",
+              "example": "亚马逊与 Netflix 的很大比例成交/观看量来自非热门排行榜的长尾图书与冷门电影——没有推荐系统，普通用户几乎不可能主动搜到它们。",
+              "pitfall": "过度迎合历史点击可能导致“信息茧房”与同质化疲劳，因此现代推荐系统通常会引入多样性（Diversity）与新颖性（Novelty）重排策略。"
             },
             {
               "title": "推荐系统三模块混合架构",
-              "summary": "完整推荐系统由用户建模、推荐对象建模与推荐算法三大模块构成，工程上结合高准确度离线计算与低延迟实时计算提升效果。"
+              "summary": "完整推荐系统由用户建模、推荐对象建模与推荐算法三大模块构成，工程上结合高准确度离线计算与低延迟实时计算提升效果。",
+              "detail": "教材将完整推荐系统拆解为三大协同模块：用户建模模块（采集人口统计、显式评分与隐式点击行为构建用户画像）、推荐对象建模模块（提取商品/内容类别、标签、文本与向量特征）以及推荐算法模块（根据两大模型计算匹配度生成 Top-N 排序）。在工程上，通常采用离线 + 实时双层混合：离线层用 Spark/Hadoop 每日批量算全量相似度与深度模型保障准确度；实时层用 Flink/Redis 毫秒级捕捉刚发生的点击行为动态微调排序。",
+              "example": "当你刚在电商 App 里搜索并浏览了 3 双跑鞋后，即便离凌晨离线任务还有 10 小时，实时推荐层也会在下次刷新首页时立刻插入相关运动装备。",
+              "pitfall": "显式反馈（如 1–5 星评分）准确但极其稀疏；工程实践中往往以更海量稠密的隐式反馈（点击、停留时长、加购、完播率）作为主力训练信号。"
             },
             {
               "title": "五大主流推荐方法体系",
-              "summary": "涵盖专家推荐、基于统计的热门推荐、基于物品特征的内容推荐、协同过滤以及有机融合多种策略的混合推荐算法。"
+              "summary": "涵盖专家推荐、基于统计的热门推荐、基于物品特征的内容推荐、协同过滤以及有机融合多种策略的混合推荐算法。",
+              "detail": "推荐方法形成由浅入深的五大谱系：① 专家推荐：靠领域编辑人工编排书单/片单（冷启动极好但不可规模化）；② 基于统计的热门推荐：按销量、评分或点击榜排序（无个性化，适合新用户兜底）；③ 基于内容推荐（Content-Based）：推荐与用户过去喜欢物品属性/标签最相似的新物品（无新物品冷启动，但难发掘跨类惊喜）；④ 协同过滤（CF）：仅利用群体行为矩阵发现相似用户或物品，无需深入理解物品内容；⑤ 混合推荐：融合多种策略扬长避短（现代工业界绝对主流）。",
+              "example": "新用户刚注册没有任何历史记录时，系统先用“热门推荐/引导选兴趣标签”破冰（解决冷启动），积累数次点击后切换为协同过滤与内容混合模型。",
+              "pitfall": "纯基于内容的推荐容易造成“只推同类”（买了微波炉一直推微波炉），而协同过滤能借群体共现行为发现“买微波炉的人常买保鲜碗”这类跨品类惊喜。"
             },
             {
               "title": "UserCF 近邻用户协同过滤",
-              "summary": "通过建立物品到用户倒排表并计算余弦相似度寻找 K 近邻，推荐邻居喜爱的新鲜物品，偏社会化但存在新用户冷启动与平方级开销。"
+              "summary": "通过建立物品到用户倒排表并计算余弦相似度寻找 K 近邻，推荐邻居喜爱的新鲜物品，偏社会化但存在新用户冷启动与平方级开销。",
+              "detail": "UserCF（基于用户的协同过滤）的核心假设是“兴趣相似的人未来也喜欢相似的东西”。工程上为避免两两遍历海量用户计算相似度，常先构建“物品 → 喜欢该物品的用户集合”倒排表，只计算至少共同喜欢过一个物品的用户对的余弦相似度 cos(u,v) = |N(u) ∩ N(v)| / sqrt(|N(u)|·|N(v)|)（也可加入热门惩罚因子降低爆款干扰），找到 Top-K 相似邻居后按相似度加权汇总邻居喜欢但目标用户未看过的物品。",
+              "example": "UserCF 偏社会化与热点发现：非常适合新闻资讯平台（大家关心同一热点事件，且新闻生命周期极短、数量更新极快，用用户兴趣圈匹配比维护物品矩阵更稳定）。",
+              "pitfall": "当网站用户数达数亿且远大于商品数时，维护 User-User 相似度矩阵的存储与计算开销呈平方级爆炸，且很难给用户给出直观的“因为你看过 X”解释。"
             },
             {
               "title": "ItemCF 物品共现协同过滤",
-              "summary": "基于用户历史行为建立用户到物品倒排表并计算物品共现相似度，偏个性化且可解释性强，广泛用于电商、电影与图书推荐。"
+              "summary": "基于用户历史行为建立用户到物品倒排表并计算物品共现相似度，偏个性化且可解释性强，广泛用于电商、电影与图书推荐。",
+              "detail": "ItemCF（基于物品的协同过滤）的核心假设是“用户过去喜欢的物品，与其高度共现的物品未来也大概率会被喜欢”。工程上构建“用户 → 历史喜欢物品集合”倒排表，统计物品对 i, j 的共同用户数，计算相似度 w(i,j) = |N(i) ∩ N(j)| / sqrt(|N(i)|·|N(j)|)（为防超级爆款主导结果，常用惩罚版本 IUF 降低活跃用户权重）。由于电商/视频平台的物品数量通常相对稳定且小于用户数，ItemCF 矩阵更容易离线预计算与缓存。",
+              "example": "Amazon、淘宝“购买了该商品的人还买了”、豆瓣“喜欢这部电影的人也喜欢”都是 ItemCF 的经典工业落地，解释性天然极强（可直接标注来源商品）。",
+              "pitfall": "常考对比口诀：用户数 ≪ 物品数、偏新闻热点与社区发现 → 选 UserCF；物品数 ≤ 用户数、偏个人历史延续与强可解释性 → 选 ItemCF。"
             },
             {
               "title": "MovieLens 电影推荐实战",
-              "summary": "基于 MovieLens 100k 评分数据集，通过数据读取预处理、物品余弦相似度矩阵构建与加权评分排序，实现 Top-N 电影推荐。"
+              "summary": "基于 MovieLens 100k 评分数据集，通过数据读取预处理、物品余弦相似度矩阵构建与加权评分排序，实现 Top-N 电影推荐。",
+              "detail": "教材第 15 章以经典的 MovieLens 100k 数据集（943 位用户、1682 部电影、约 10 万条 1–5 分评分记录）串联推荐系统完整代码闭环：① 读取 u.data / u.item 并按训练集/测试集切分（如 80%/20%）；② 构建用户-物品稀疏评分字典并计算物品间余弦相似度矩阵；③ 对目标用户未评分电影按 Top-K 相似已看电影加权预测偏好得分，排序输出 Top-N 榜单；④ 用准确率（Precision）、召回率（Recall）、RMSE/覆盖率评估离线效果。",
+              "example": "物品共现余弦相似度计算简化核心逻辑如右所示。",
+              "pitfall": "评估推荐系统不能只盯着准确率和召回率：如果模型只敢推荐最火的 10 部大片，准确率看似不低，但“长尾覆盖率”与“新颖度”会非常差，商业价值有限。",
+              "code": "def item_similarity(train):\n    C, N = {}, {}\n    for u, items in train.items():\n        for i in items:\n            N[i] = N.get(i, 0) + 1\n            for j in items:\n                if i == j: continue\n                C.setdefault(i, {})[j] = C.get(i, {}).get(j, 0) + 1\n    return {i: {j: c / (N[i]*N[j])**0.5 for j, c in js.items()} for i, js in C.items()}"
             }
           ]
         },
@@ -3248,23 +4568,38 @@ window.COURSE_DATA = {
           "keyPoints": [
             {
               "title": "搜索与通信流行病预测",
-              "summary": "传统疾控上报通常滞后一到两周；利用搜索词条或电信呼叫位置记录分析时空传播模式，可实现流感与埃博拉疫情的提前预警。"
+              "summary": "传统疾控上报通常滞后一到两周；利用搜索词条或电信呼叫位置记录分析时空传播模式，可实现流感与埃博拉疫情的提前预警。",
+              "detail": "传统流行病学监测（如美国 CDC 或医院上报体系）依赖患者就诊 → 医生确诊 → 逐级汇总报表，往往存在 1–2 周的滞后窗口。大数据方法通过实时聚合人们在搜索引擎检索“发烧/咳嗽/退烧药”的词条频次，或分析匿名化电信通话基站位置流动轨迹，可在疫情早期捕捉空间传播异常信号，实现显著提前预警。",
+              "example": "谷歌流感趋势（GFT）曾成功提前约 1–2 周拟合美国多州流感暴发曲线；非洲西非埃博拉疫情期间，研究人员也借匿名的运营商呼叫详情记录（CDR）追踪人口跨城迁徙风险路径。",
+              "pitfall": "谷歌流感趋势后期也曾出现显著高估（如 2013 年流感季因媒体大肆报道引发健康人群恐慌搜索导致偏差放大）——这警示我们：大数据相关预测必须结合持续校准与传统医学临床监测。"
             },
             {
               "title": "智慧医疗与六大基础库",
-              "summary": "构建区域健康档案信息平台，整合药品目录、居民档案、PACS 影像与 LIS 检验等六大数据库，促进资源共享并避免重复检查。"
+              "summary": "构建区域健康档案信息平台，整合药品目录、居民档案、PACS 影像与 LIS 检验等六大数据库，促进资源共享并避免重复检查。",
+              "detail": "智慧医疗的核心是打破医院之间各自为政的“信息孤岛”，建设互联互通的区域健康档案与电子病历平台。系统底层围绕六大基础数据库协同组织：药品目录数据库、居民健康档案数据库、居民电子病历数据库、PACS 医学影像数据库、LIS 实验室检验数据库与公共卫生/综合管理数据库。依托标准化接口，患者跨院转诊时医生可调阅既往影像与化验结果，大幅减少重复昂贵检查并辅助临床精准诊断。",
+              "example": "例如患者在县医院刚拍过头部 CT（写入 PACS 库），转诊至三甲医院时经患者授权即可在线调取原始 DICOM 影像，省去重复辐射与排队等待。",
+              "pitfall": "跨院数据共享最大的阻碍往往不是存储算力不足，而是不同厂商 HIS/PACS 系统缺乏统一的数据字典编码标准以及权属与责任划分问题。"
             },
             {
               "title": "生物信息学与基因组大数据",
-              "summary": "生物数据具有活性变化与维度组合爆炸特征；随着全基因组测序成本骤降，依托 NCBI、EBI 等数据中心推动生命科学向数据驱动转型。"
+              "summary": "生物数据具有活性变化与维度组合爆炸特征；随着全基因组测序成本骤降，依托 NCBI、EBI 等数据中心推动生命科学向数据驱动转型。",
+              "detail": "相比普通互联网点击日志，生物医学数据具备“活体动态变化、强个体差异、极高维且多尺度组合爆炸”的特征。得益于二代/三代高通量测序（NGS）技术飞跃，人类单人全基因组测序成本已从最初的数十亿美元骤降至百元/千元美元级，产生 PB 级基因序列、蛋白质三维结构与代谢组学数据。全球已建立 NCBI、EBI 等公共生物数据中心，推动生命科学从实验试错走向“数据密集型精准医疗”。",
+              "example": "靶向抗癌药物筛选中，可对比成千上万份肿瘤患者与健康对照的基因组突变图谱，快速锁定高相关性致病靶点并缩短新药研发周期。",
+              "pitfall": "基因组数据维度（数百万 SNP 位点）远高于样本量（常常仅几百～几千患者），直接套用复杂深度模型极易发生严重过拟合，需结合生物先验特征选择与严格交叉验证。"
             },
             {
               "title": "综合健康服务平台五层架构",
-              "summary": "围绕“治未病”与“以人为中心”，构建数据源层、技术支撑层、业务层、交互层与用户层五层体系，融合健康评估与个性化诊疗。"
+              "summary": "围绕“治未病”与“以人为中心”，构建数据源层、技术支撑层、业务层、交互层与用户层五层体系，融合健康评估与个性化诊疗。",
+              "detail": "围绕“以治病为中心”转向“以人民健康和治未病为中心”，综合健康服务平台采用五层立体体系架构：① 数据源层（穿戴设备、医院 EMR/PACS、体检报告、基因与环境数据）；② 技术支撑层（云计算/HDFS/Spark/Flink 等通用分布式存储计算与 AI 分析底座）；③ 业务应用层（慢病风险预测、健康评估、个性化诊疗与医保控费）；④ 交互层（App、医生工作站、Web 门户与接口网关）；⑤ 用户层（普通居民、医护人员、药企与卫生监管部门）。",
+              "example": "题目常考“哪一层提供通用大数据分布式存储与计算能力？”——对应的是 技术支撑层，而非业务层或数据源层。",
+              "pitfall": "穿戴设备（智能手环）采集的心率、睡眠数据虽然连续性强，但属于消费级非临床指标，只能用于健康预警与趋势参考，不能直接替代医疗级诊断仪器。"
             },
             {
               "title": "医疗健康数据脱敏与隐私合规",
-              "summary": "病历与基因数据属于高敏隐私信息，平台建设须严格落实去标识化脱敏、最小权限访问控制、操作审计与联邦学习等安全合规机制。"
+              "summary": "病历与基因数据属于高敏隐私信息，平台建设须严格落实去标识化脱敏、最小权限访问控制、操作审计与联邦学习等安全合规机制。",
+              "detail": "医疗健康数据（病历、家族遗传史、基因序列）是敏感级别最高的个人隐私之一，一旦泄露将造成不可逆损害。因此平台全生命周期必须落实安全合规防线：对外共享前执行去标识化/匿名化脱敏（切记简单删除姓名依然可能通过“邮编+生日+性别”重识别！）；系统内遵循最小权限访问控制（RBAC）与全操作审计留痕；多院联合建模时优先采用联邦学习（Federated Learning）或安全多方计算，实现“数据不出院、模型参数共享协作”。",
+              "example": "多项研究证明，仅凭“出生日期 + 性别 + 居住邮编”三个准标识符组合，就足以唯一重识别美国大部分人口，因此医疗数据发布还需配合 k-匿名或差分隐私扰动。",
+              "pitfall": "考试与实操大忌：“将包含患者姓名、身份证号和基因序列的明文原始表直接打包跨院邮件发送或公开挂载”属于严重违法违规行为。"
             }
           ]
         },
@@ -3275,27 +4610,45 @@ window.COURSE_DATA = {
           "keyPoints": [
             {
               "title": "智能物流与菜鸟骨干网",
-              "summary": "针对物流“黑大陆说”与“物流冰山说”痛点，菜鸟以电商“天网”大数据优化全国仓储与干线“地网”调度，实现预发货与智能分单。"
+              "summary": "针对物流“黑大陆说”与“物流冰山说”痛点，菜鸟以电商“天网”大数据优化全国仓储与干线“地网”调度，实现预发货与智能分单。",
+              "detail": "传统物流行业常被形容为成本高昂且难以透视的“黑大陆”与“冰山”。以菜鸟网络为代表的智能物流骨干网采用“天网 + 地网”协同模式：“天网”依托全链路电商交易大数据、运力数据与算法预测实现全国提前备货（预发货）、智能仓配路由与电子面单智能分单；“地网”则整合各地仓储园区、干线运输与末端快递驿站物理资源，把原本分散低效的物流节点织成一张数据驱动的协同网络。",
+              "example": "大促前夕，“天网”通过历史预测某款家电在华东区的需求峰值，提前 1 周把货物从工厂下沉到杭州/上海前置仓，下单后实现次日达甚至当日达。",
+              "pitfall": "菜鸟模式的精髓并非自己购买所有货车和雇佣全部快递员，而是做大数据与信息协同的“天网”底座，赋能合作伙伴共同提升“地网”周转率。"
             },
             {
               "title": "智慧城市交通环保与安防",
-              "summary": "融合交通感知三层框架、卫星遥感森林与污染监测、公交 IC 卡城市规划及高清视频跨区联网检索，全面提升城市精细化治理效能。"
+              "summary": "融合交通感知三层框架、卫星遥感森林与污染监测、公交 IC 卡城市规划及高清视频跨区联网检索，全面提升城市精细化治理效能。",
+              "detail": "智慧城市将大数据贯穿治理全场景：交通领域构建“感知层（地磁/卡口/GPS）— 传输处理层 — 应用层（信号灯自适应配时/拥堵诱导）”三层框架；城市规划与公交借助公交 IC 卡刷卡 OD（起讫点）轨迹优化线路设站；环保领域利用卫星遥感光谱影像动态监测森林覆盖与大气/水体污染；安防领域通过高清视频联网检索与跨区人车特征追踪，提升公共安全应急响应效能。",
+              "example": "通过分析数千万张公交/地铁 IC 卡的进出站刷卡时间与站点，可以精准识别“潮汐通勤瓶颈走廊”，科学增开早晚高峰区间快线。",
+              "pitfall": "智慧城市建设切忌沦为只采集不应用的“监控墙工程”；必须打通交警、环保、市政等多部门数据壁垒，形成跨部门联合研判与反馈闭环。"
             },
             {
               "title": "金融高频交易与信贷风控",
-              "summary": "运用战略顺序交易、社交媒体市场情绪量化分析及“阿里小贷”交易数据与人际网络交叉验证技术，有效化解中小企业信贷风险难题。"
+              "summary": "运用战略顺序交易、社交媒体市场情绪量化分析及“阿里小贷”交易数据与人际网络交叉验证技术，有效化解中小企业信贷风险难题。",
+              "detail": "金融是数据密度最高、对时效与风控最敏感的行业。在证券投资领域，高频/量化交易运用战略顺序交易（拆单隐藏意图）并实时抓取社交媒体情绪量化市场舆情；在普惠金融领域，传统银行因中小企业缺乏抵押物而难以放贷，“阿里小贷 / 互联网信贷风控”则交叉验证企业真实电商交易流水、物流履约、资金往来与上下游人际网络，无需传统房产抵押即可自动完成信用评估与秒级放款。",
+              "example": "某小微商户虽无厂房抵押，但过去 2 年在平台上的退款率极低、复购率高且进货流水稳定，风控模型可据此给予动态授信额度。",
+              "pitfall": "金融信贷风控模型绝不能盲目使用未经合规审核的敏感黑产数据或引发歧视性特征（如地域/性别偏见），需同时满足监管可解释性与反洗钱审计要求。"
             },
             {
               "title": "零售关联挖掘与餐饮 O2O",
-              "summary": "依托购物车分析实现“啤酒与尿布”陈列优化及客户怀孕指数精准细分，并结合线上线下 O2O 闭环驱动餐饮团购、选址与人流调控。"
+              "summary": "依托购物车分析实现“啤酒与尿布”陈列优化及客户怀孕指数精准细分，并结合线上线下 O2O 闭环驱动餐饮团购、选址与人流调控。",
+              "detail": "零售与餐饮行业借大数据实现了从“经验拍脑袋”到“精准洞察消费者”的跨越：经典“啤酒与尿布”购物车关联规则挖掘（Apriori/FP-Growth）揭示了商品隐藏共现关系，指导货架陈列与捆绑促销；美国塔吉特（Target）超市通过消费品类组合变化计算“怀孕预测指数”精准营销；餐饮与本地生活领域则依托 O2O 闭环整合线上搜索/团购/评价与线下客流数据，赋能科学选址、菜品研发与高峰排班。",
+              "example": "关联规则常用三大指标衡量：Support（支持度，共现概率）、Confidence（置信度，买 A 条件下买 B 的概率）与 Lift（提升度，是否真正正相关而非巧合，>1 才有效）。",
+              "pitfall": "“啤酒与尿布”只说明两者存在强相关关系而非严格因果，且如果仅看高置信度而忽略提升度（Lift），容易被“人人都会买的白米饭/塑料袋”等高频单品误导。"
             },
             {
               "title": "无人驾驶电信离网与电网",
-              "summary": "无人车依托多传感器每秒 1 GB 实时决策；电信通过五步离网分析留存高价值客户；智能电网借细粒度电表数据消纳新能源并预测负荷。"
+              "summary": "无人车依托多传感器每秒 1 GB 实时决策；电信通过五步离网分析留存高价值客户；智能电网借细粒度电表数据消纳新能源并预测负荷。",
+              "detail": "在工业与基础服务领域，大数据正驱动实时自治决策：无人驾驶汽车融合激光雷达、毫米波雷达、高清摄像头与 GPS，每秒产生约 1 GB 传感器流数据并需在车端毫秒级完成目标识别与路径规划；电信行业依托五步客户离网分析流程（数据采集 → 特征构建 → 建模预测 → 归因识别 → 精准挽留）留存高价值用户；智能电网利用海量智能电表细粒度用电采样实现精准负荷预测、削峰填谷与风电/光伏等波动性新能源的高效消纳。",
+              "example": "电信离网分析典型信号：当某高 ARPU 用户连续两月主叫时长骤降、频繁查询携号转网政策或客服投诉未闭环时，系统提前触发专属保底套餐或回访挽留。",
+              "pitfall": "无人驾驶避障决策绝不能把全部原始点云传到云端计算再等结果回传——网络几十毫秒的抖动都可能酿成事故，核心感知控制必须在车端边缘计算本地完成。"
             },
             {
               "title": "文体预测安全与个人大数据",
-              "summary": "从足球训练、Netflix《纸牌屋》选材与赛事预测，到云杀毒防御 0day 漏洞与犯罪热点地图，同时强调个人大数据时代的隐私保护边界。"
+              "summary": "从足球训练、Netflix《纸牌屋》选材与赛事预测，到云杀毒防御 0day 漏洞与犯罪热点地图，同时强调个人大数据时代的隐私保护边界。",
+              "detail": "大数据还深刻渗透至文化体育、网络安全与个人生活：职业足球与篮球依托穿戴传感器和视频追踪量化跑动热区与伤病风险；Netflix 分析用户暂停、快进与偏好标签助力制作热播剧《纸牌屋》；安全厂商利用云查杀与威胁情报图谱实现新型 0day 漏洞秒级全网免疫；警方依托犯罪热点地图实现警力动态巡逻。同时教材着重提醒：个人大数据时代必须守住隐私与数据权利边界，防止过度画像与算法滥用。",
+              "example": "当全球某一台安装了云安全客户端的电脑首次遇到未知可疑木马（0day）时，文件特征上传云端沙箱秒级判定后，数百万终端即可同步获得拦截规则。",
+              "pitfall": "公共安全与商业个性化便利并非没有边界——合法合规应遵循“知情同意、最小必要、目的限定与可被遗忘权”等现代数据治理原则。"
             }
           ]
         }
@@ -3557,6 +4910,128 @@ window.COURSE_DATA = {
               "caption": "血压计、血糖仪与可穿戴设备持续采集日常体征并回传数据源层，支撑“未病先防、已病早治、既病防变、愈后防复”闭环管理。"
             }
           ]
+        },
+        {
+          "chapterId": "ch17",
+          "demoTitle": "智慧城市交通感知与协同决策三层闭环",
+          "nodes": [
+            {
+              "id": "sens",
+              "label": "感知终端/IC卡",
+              "x": 12,
+              "y": 50
+            },
+            {
+              "id": "edge",
+              "label": "边缘/传输网络",
+              "x": 33,
+              "y": 50
+            },
+            {
+              "id": "store",
+              "label": "分布式存储分析",
+              "x": 56,
+              "y": 28
+            },
+            {
+              "id": "pred",
+              "label": "拥堵预测模型",
+              "x": 56,
+              "y": 76
+            },
+            {
+              "id": "ctrl",
+              "label": "信号灯/调度台",
+              "x": 82,
+              "y": 28
+            },
+            {
+              "id": "pub",
+              "label": "出行导航/公众",
+              "x": 82,
+              "y": 76
+            }
+          ],
+          "edges": [
+            {
+              "id": "e_se",
+              "from": "sens",
+              "to": "edge",
+              "label": "1.多源车流采集"
+            },
+            {
+              "id": "e_es",
+              "from": "edge",
+              "to": "store",
+              "label": "2.汇总入仓"
+            },
+            {
+              "id": "e_sp",
+              "from": "store",
+              "to": "pred",
+              "label": "3.OD与时空建模"
+            },
+            {
+              "id": "e_pc",
+              "from": "pred",
+              "to": "ctrl",
+              "label": "4.动态配时指令"
+            },
+            {
+              "id": "e_pp",
+              "from": "pred",
+              "to": "pub",
+              "label": "5.实时路况诱导"
+            }
+          ],
+          "steps": [
+            {
+              "stepTitle": "地磁、卡口、车载 GPS 与公交 IC 卡全量感知",
+              "activeNodes": [
+                "sens",
+                "edge"
+              ],
+              "activeEdges": [
+                "e_se"
+              ],
+              "caption": "城市道路终端持续采集车流量、车速、视频卡口与居民刷卡上下车记录，经边缘预处理与通信网络上传至城市交通数据平台。"
+            },
+            {
+              "stepTitle": "汇聚进入分布式存储并构建城市时空轨迹底座",
+              "activeNodes": [
+                "edge",
+                "store"
+              ],
+              "activeEdges": [
+                "e_es"
+              ],
+              "caption": "海量多源异构交通流写入 HDFS/HBase 与实时流计算管道，完成时间对齐、异常噪点清洗与路段级流量聚合。"
+            },
+            {
+              "stepTitle": "结合历史与实时数据运行 OD 分析及拥堵预测",
+              "activeNodes": [
+                "store",
+                "pred"
+              ],
+              "activeEdges": [
+                "e_sp"
+              ],
+              "caption": "利用起讫点（OD）轨迹分析识别潮汐通勤走廊，结合天气、节假日与实时车速预测未来 15–60 分钟的拥堵扩散趋势。"
+            },
+            {
+              "stepTitle": "双向闭环赋能信号灯自适应配时与公众出行导航",
+              "activeNodes": [
+                "pred",
+                "ctrl",
+                "pub"
+              ],
+              "activeEdges": [
+                "e_pc",
+                "e_pp"
+              ],
+              "caption": "一方面向交管调度中心输出动态红绿灯配时与公交加密发车方案，另一方面将最优避堵路径实时推送至公众导航 App，实现精细化城市治理。"
+            }
+          ]
         }
       ],
       "comparisons": [
@@ -3688,6 +5163,72 @@ window.COURSE_DATA = {
               ]
             }
           ]
+        },
+        {
+          "chapterId": "ch17",
+          "title": "第 17 章典型行业大数据应用特征矩阵",
+          "dimensions": [
+            "核心数据源",
+            "关键技术方法",
+            "时效性要求",
+            "典型业务价值"
+          ],
+          "items": [
+            {
+              "name": "智能物流（菜鸟骨干网）",
+              "values": [
+                "订单交易、仓储库存、干线 GPS 与面单轨迹",
+                "需求预测、路径规划、“天网+地网”协同",
+                "准实时（分钟～小时）",
+                "智能分单、前置仓预发货、降本增效"
+              ]
+            },
+            {
+              "name": "智慧城市交通/环保/安防",
+              "values": [
+                "路侧卡口、公交 IC 卡、卫星遥感与高清视频",
+                "时空感知三层框架、图像识别、OD 轨迹挖掘",
+                "实时～准实时",
+                "信号灯优化、拥堵疏导、污染监测与联网追逃"
+              ]
+            },
+            {
+              "name": "金融量化与信贷风控",
+              "values": [
+                "行情委托流、社交媒体舆情、商户交易流水",
+                "情绪分析、高频拆单、关联图网络风控",
+                "毫秒级（交易）/ 秒级（授信）",
+                "风险控制、普惠小微无抵押快速放贷"
+              ]
+            },
+            {
+              "name": "零售与餐饮 O2O",
+              "values": [
+                "购物小票篮子、会员画像、团购评价与客流",
+                "Apriori/FP-Growth 关联规则、细分指数预测",
+                "准实时～离线批处理",
+                "货架优化、精准营销、门店选址与排班"
+              ]
+            },
+            {
+              "name": "电信离网与智能电网",
+              "values": [
+                "通话/流量详单、投诉记录、智能电表采样",
+                "五步离网分析、时序负荷预测与异常检测",
+                "准实时（电网）/ T+1（离网）",
+                "高价值客户挽留、峰谷平衡与新能源消纳"
+              ]
+            },
+            {
+              "name": "无人驾驶汽车",
+              "values": [
+                "激光雷达点云、毫米波、多目视频（约 1 GB/s）",
+                "车端边缘计算、多传感器融合感知与决策",
+                "毫秒级强实时（本地闭环）",
+                "障碍物识别、安全避障与自动驾驶规划"
+              ]
+            }
+          ]
         }
       ],
       "labs": [],
@@ -3702,7 +5243,8 @@ window.COURSE_DATA = {
             "仅按商品上架时间倒序排列"
           ],
           "answerIndex": 1,
-          "explanation": "当用户规模远大于物品规模且物品关系相对稳定时，ItemCF 维护物品相似度矩阵的计算开销更低，且能依据用户自身历史交互给出清晰可信的关联解释。"
+          "explanation": "当用户规模远大于物品规模且物品关系相对稳定时，ItemCF 维护物品相似度矩阵的计算开销更低，且能依据用户自身历史交互给出清晰可信的关联解释。",
+          "difficulty": "综合"
         },
         {
           "chapterId": "ch15",
@@ -3714,7 +5256,8 @@ window.COURSE_DATA = {
             "推荐系统完全不保存用户历史行为数据，仅依据商品价格排序"
           ],
           "answerIndex": 2,
-          "explanation": "搜索引擎以用户拥有明确需求并转化为关键词为前提；推荐系统则通过分析用户历史记录主动发现潜在兴趣，有效发掘符合个性化需求的长尾商品。"
+          "explanation": "搜索引擎以用户拥有明确需求并转化为关键词为前提；推荐系统则通过分析用户历史记录主动发现潜在兴趣，有效发掘符合个性化需求的长尾商品。",
+          "difficulty": "进阶"
         },
         {
           "chapterId": "ch15",
@@ -3726,7 +5269,8 @@ window.COURSE_DATA = {
             "数据脱敏模块、加密传输模块与日志清理模块"
           ],
           "answerIndex": 1,
-          "explanation": "教材图 15-1 指出，完整推荐系统通常包含用户建模模块、推荐对象建模模块和推荐算法模块，工程上再结合离线计算与实时计算提升推荐质量。"
+          "explanation": "教材图 15-1 指出，完整推荐系统通常包含用户建模模块、推荐对象建模模块和推荐算法模块，工程上再结合离线计算与实时计算提升推荐质量。",
+          "difficulty": "综合"
         },
         {
           "chapterId": "ch16",
@@ -3738,7 +5282,8 @@ window.COURSE_DATA = {
             "传统疾控中心完全不收集医院上报的门诊病例数据"
           ],
           "answerIndex": 1,
-          "explanation": "传统自下而上医疗上报因患者重症后才就医及逐级汇总通常滞后 1~2 周；民众患病初期先求助搜索引擎，使基于搜索大数据的预测在样本量与时效上更具优势。"
+          "explanation": "传统自下而上医疗上报因患者重症后才就医及逐级汇总通常滞后 1~2 周；民众患病初期先求助搜索引擎，使基于搜索大数据的预测在样本量与时效上更具优势。",
+          "difficulty": "基础"
         },
         {
           "chapterId": "ch16",
@@ -3750,7 +5295,8 @@ window.COURSE_DATA = {
             "交互层"
           ],
           "answerIndex": 2,
-          "explanation": "综合健康服务平台五层体系架构中，数据源层负责数据汇聚，技术支撑层提供集成、评估与个性化诊疗技术，业务层对外提供各类健康与循证医学服务，交互层提供网站、移动端和 API 渠道。"
+          "explanation": "综合健康服务平台五层体系架构中，数据源层负责数据汇聚，技术支撑层提供集成、评估与个性化诊疗技术，业务层对外提供各类健康与循证医学服务，交互层提供网站、移动端和 API 渠道。",
+          "difficulty": "综合"
         },
         {
           "chapterId": "ch16",
@@ -3762,7 +5308,8 @@ window.COURSE_DATA = {
             "为提高查询吞吐量关闭全部数据访问日志与安全校验"
           ],
           "answerIndex": 2,
-          "explanation": "患者病历与基因序列属于高敏感个人隐私信息，必须落实去标识化脱敏、最小权限访问控制、访问审计以及联邦学习等“数据可用不可见”的安全措施。"
+          "explanation": "患者病历与基因序列属于高敏感个人隐私信息，必须落实去标识化脱敏、最小权限访问控制、访问审计以及联邦学习等“数据可用不可见”的安全措施。",
+          "difficulty": "进阶"
         },
         {
           "chapterId": "ch17",
@@ -3774,7 +5321,8 @@ window.COURSE_DATA = {
             "“天网”指金融结算网关，“地网”指海外海关报关系统"
           ],
           "answerIndex": 1,
-          "explanation": "教材 17.1.5 指出，“天网”是以阿里旗下电商平台为核心的大数据平台，“地网”是中国智能物流骨干网，通过“以天网数据优化地网效率”实现仓储选址优化与双 11 预发货。"
+          "explanation": "教材 17.1.5 指出，“天网”是以阿里旗下电商平台为核心的大数据平台，“地网”是中国智能物流骨干网，通过“以天网数据优化地网效率”实现仓储选址优化与双 11 预发货。",
+          "difficulty": "基础"
         },
         {
           "chapterId": "ch17",
@@ -3786,7 +5334,8 @@ window.COURSE_DATA = {
             "电信基站呼叫信令追踪"
           ],
           "answerIndex": 1,
-          "explanation": "沃尔玛从海量交易记录中挖掘商品间的关联购买规律，将尿布与啤酒相邻摆放后促进了双方销量增长；Target 百货“怀孕预测指数”则属于客户群体细分应用。"
+          "explanation": "沃尔玛从海量交易记录中挖掘商品间的关联购买规律，将尿布与啤酒相邻摆放后促进了双方销量增长；Target 百货“怀孕预测指数”则属于客户群体细分应用。",
+          "difficulty": "进阶"
         },
         {
           "chapterId": "ch17",
@@ -3798,13 +5347,88 @@ window.COURSE_DATA = {
             "应用检验 → 数据准备 → 问题定义 → 建模 → 特征分析与对策"
           ],
           "answerIndex": 2,
-          "explanation": "电信发展新客户的成本通常是留住老客户的 5 倍；教材 17.7 明确电信客户离网分析依次包括问题定义、数据准备、建模、应用检验、特征分析与对策五个步骤。"
+          "explanation": "电信发展新客户的成本通常是留住老客户的 5 倍；教材 17.7 明确电信客户离网分析依次包括问题定义、数据准备、建模、应用检验、特征分析与对策五个步骤。",
+          "difficulty": "综合"
+        },
+        {
+          "chapterId": "ch15",
+          "difficulty": "进阶",
+          "question": "相比于基于物品的协同过滤（ItemCF），基于用户的协同过滤（UserCF）通常更适合以下哪种业务场景？",
+          "options": [
+            "商品总数相对稳定且远小于注册用户数、需要给出“因你买过 X”强解释的综合电商平台",
+            "物品更新极快且生命周期短、强调群体热点与社区发现的新闻资讯平台",
+            "完全没有任何历史用户行为记录的纯静态本地 PDF 阅读器",
+            "仅包含 1 个固定商品且无需个性化的单品秒杀页"
+          ],
+          "answerIndex": 1,
+          "explanation": "UserCF 偏社会化与群体热点发现，适合新闻资讯等物品高频更新且更依赖用户兴趣圈层的场景；ItemCF 偏个人历史延续且易解释，适合电商、电影和图书。"
+        },
+        {
+          "chapterId": "ch15",
+          "difficulty": "综合",
+          "question": "在工业界推荐系统的离线评估中，如果某个模型只一味推荐全站最热门的 10 个商品，以下哪项指标最容易暴露它的严重短板？",
+          "options": [
+            "仅统计绝对点击总数",
+            "推荐列表的长尾覆盖率（Coverage）与新颖度（Novelty）",
+            "推荐服务器的机柜重量",
+            "数据库的磁盘块大小"
+          ],
+          "answerIndex": 1,
+          "explanation": "热门推荐容易获得虚高的基础命中率，但覆盖率（推荐出的商品占全库比例）与新颖度极低，无法发掘长尾商品价值并易引起用户审美疲劳。"
+        },
+        {
+          "chapterId": "ch16",
+          "difficulty": "进阶",
+          "question": "在基因组等生物医学大数据分析中，相比传统互联网行为数据，以下哪项特征最容易导致机器学习模型发生严重过拟合？",
+          "options": [
+            "特征维度（数百万基因位点）远远大于可用患者样本量（仅数百至数千例）",
+            "所有数据都是简单的 0 到 10 整数",
+            "不存在任何个体差异与环境噪声",
+            "样本量远超互联网全局网页总数"
+          ],
+          "answerIndex": 0,
+          "explanation": "典型“高维小样本（p ≫ n）”挑战是生物医学与精准医疗建模的难点，需结合特征选择、正则化与生物先验知识避免过拟合。"
+        },
+        {
+          "chapterId": "ch16",
+          "difficulty": "综合",
+          "question": "为了在“多家医院联合训练疾病预测模型”的同时守住患者隐私不出院的合规底线，以下哪种做法最科学合理？",
+          "options": [
+            "将包含患者姓名、身份证号和病历的明文 CSV 通过普通邮件群发给所有医院",
+            "仅删除姓名字段后就将“邮编+生日+性别+基因数据”直接公开上传至网盘",
+            "采用去标识化脱敏、最小权限审计与联邦学习（Federated Learning）等协同机制，做到数据不出院、参数协同建模",
+            "关闭数据库访问日志以便节省磁盘空间"
+          ],
+          "answerIndex": 2,
+          "explanation": "单删姓名仍可能通过准标识符组合（邮编+生日+性别）重识别；联邦学习配合严格脱敏与访问审计能在合规前提下实现跨机构数据价值协同。"
+        },
+        {
+          "chapterId": "ch17",
+          "difficulty": "基础",
+          "question": "在超市购物车关联规则分析（如“啤酒与尿布”）中，用来判断“买 A 后买 B 是真正正相关还是仅仅因为 B 本身很热门”的核心指标是？",
+          "options": [
+            "支持度（Support）",
+            "提升度（Lift，需显著大于 1 才表明正相关）",
+            "网络延迟（Latency）",
+            "副本冗余因子（Replication Factor）"
+          ],
+          "answerIndex": 1,
+          "explanation": "Lift(A→B) = Confidence(A→B) / Support(B)。只有当 Lift > 1 时才说明 A 的出现确实提升了 B 的购买概率，而非巧合。"
+        },
+        {
+          "chapterId": "ch17",
+          "difficulty": "进阶",
+          "question": "无人驾驶汽车多传感器每秒可产生约 1 GB 数据，但核心障碍物识别与刹车避障决策必须优先在车端本地完成而非全部上传云端，最根本的原因是？",
+          "options": [
+            "因为云端数据中心不支持存储浮点数组",
+            "避障控制需要确定性的毫秒级强实时响应，无法承受公网传输抖动或断网风险",
+            "车端硬盘空间永远比云端数据中心更大",
+            "云端服务器禁止运行任何视觉识别模型"
+          ],
+          "answerIndex": 1,
+          "explanation": "高速行驶中几十毫秒的网络往返延迟或隧道断网都可能造成严重事故，因此采用“车端边缘强实时决策 + 云端离线训练升级”协同架构。"
         }
-      ],
-      "folder": "M5_apps",
-      "partTitle": "第四篇 大数据应用",
-      "pageEstimate": "60 页（课件约 22 页）",
-      "ownerRole": "成员 C（流图计算、行业应用与交互集成）"
+      ]
     }
   ]
 };
